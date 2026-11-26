@@ -321,7 +321,7 @@ DT_RoofEgg:
 DT_EggBomb:
 	ValidTargets: Ground, Water, GroundActor, WaterActor
 	ReloadDelay: 45
-	Range: 3c0
+	Range: 4c0
 	Report: eggthrow.wav
 	Projectile: Bullet
 		Speed: 150
@@ -352,7 +352,10 @@ DT_PluckedChicken:
 	MinRange: 4c0
 	Report: chicklaunch.wav
 	TargetActorCenter: true
-	Projectile: Bullet
+	Projectile: RevealingBullet
+		RevealRadius: 3c0
+		ImpactRevealRadius: 4c0
+		ImpactRevealDuration: 100
 		Speed: 180
 		LaunchAngle: 160
 		Blockable: false
@@ -451,3 +454,29 @@ EggRain:
 		Duration: 20
 		Intensity: 4
 		Multiplier: 1,1
+
+# Poulicoptère: the chickens pedalling the rotor drop droppings on whatever is below.
+DT_CopterDroppings:
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	ReloadDelay: 22
+	Range: 4c0
+	Report: fiente.wav
+	Projectile: Bullet
+		Speed: 200
+		Blockable: false
+		Image: dt_dropping
+		Inaccuracy: 128
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: GroundActor, WaterActor
+		Spread: 256
+		Damage: 2200
+		Versus:
+			None: 100
+			Wood: 30
+			Light: 45
+			Heavy: 20
+			Concrete: 15
+		DamageTypes: Prone50Percent, TriggerProne, DefaultDeath
+	Warhead@2Eff: CreateEffect
+		ValidTargets: Ground, Water, Air
+		ImpactSounds: eggsplat.wav

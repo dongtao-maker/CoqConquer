@@ -254,6 +254,10 @@ dt_chickcopter:
 		PassengerConditions:
 			dt_chicken: rotor-chicken
 			dt_grenadier: grenadier-aboard
+	Armament@DROPPINGS:
+		Weapon: DT_CopterDroppings
+		LocalOffset: 0,0,-213
+		RequiresCondition: rotor-chicken
 	Armament@BOMB1:
 		Weapon: DT_EggBomb
 		LocalOffset: 0,0,-213

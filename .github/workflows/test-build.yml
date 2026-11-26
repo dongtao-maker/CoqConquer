@@ -1,0 +1,28 @@
+name: Test Build
+
+# Compiles the game and checks the rules, without publishing anything.
+# Runs on pushes to the "test" branch.
+on:
+  push:
+    branches:
+    - test
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile and check rules
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+
+      - name: Install .NET 6.0
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Compile
+        run: make
+
+      - name: Check rules
+        run: make test
