@@ -381,6 +381,53 @@ dt_chickcopter:
 	icon:
 		Filename: coqconquer|icons/dt_chickcopter.png
 
+rd_woodtank:
+	Defaults:
+		Filename: coqconquer|units/rd_woodtank.png
+	idle:
+		Facings: 32
+	turret:
+		Start: 32
+		Facings: 32
+	move:
+		Start: 64
+		Length: 4
+		Facings: 32
+		Tick: 160
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: coqconquer|icons/rd_woodtank.png
+
+dt_chickcannon:
+	Defaults:
+		Filename: coqconquer|units/dt_chickcannon.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: coqconquer|icons/dt_chickcannon.png
+
+rd_hazelnut:
+	idle:
+		Filename: coqconquer|units/rd_hazelnut.png
+		ZOffset: 1023
+
+dt_plucked:
+	idle:
+		Filename: coqconquer|units/dt_plucked.png
+		ZOffset: 1023
+
+dt_gobble:
+	idle:
+		Filename: coqconquer|units/dt_gobble.png
+		Length: 6
+		Tick: 60
+		ZOffset: 1023
+
 dt_grenade:
 	idle:
 		Filename: coqconquer|units/dt_grenade.png

@@ -411,3 +411,37 @@ actor-dt-goldmine =
         Des poulets y creusent de l'or : rapporte
         de l'argent en continu, comme un derrick.
         3 au maximum.
+
+actor-rd-woodtank =
+    .name = Char-Écureuil géant
+    .description =
+        Grand char tout en bois : un buste et une queue d'écureuil
+        sculptés, et une énorme tête qui crache des noisettes.
+        Lent mais très solide.
+          Fort contre : véhicules, infanterie
+          Faible contre : aviation
+
+actor-dt-afld =
+    .name = Aéroport de la jungle
+    .description =
+        Piste en terre battue et cabane en bambou.
+        Produit le Canon à poulets.
+
+actor-dt-chickcannon =
+    .name = Canon à poulets
+    .description =
+        Chariot lent avec un canon vertical en bambou.
+        Appuie sur « Déployer », puis vise : un poulet déplumé
+        est propulsé très haut et plane jusqu'à sa cible
+        pour s'écraser en kamikaze. Très longue portée.
+          Fort contre : bâtiments, groupes d'unités
+          Faible contre : tout ce qui l'attaque de près
+
+actor-dt-schweppes =
+    .name = Schweppes
+    .description =
+        Héros : une dinde majestueuse. Son « glouglou »
+        envoie une onde de choc qui renverse l'infanterie,
+        et elle pique du bec. Se soigne toute seule.
+          Fort contre : infanterie
+          Faible contre : blindés

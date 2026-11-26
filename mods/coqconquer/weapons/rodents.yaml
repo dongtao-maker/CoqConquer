@@ -198,3 +198,33 @@ Avalanche:
 		Duration: 25
 		Intensity: 3
 		Multiplier: 1,1
+
+# Char-Écureuil: the wooden head spits volleys of hazelnuts.
+RD_HazelnutSpit:
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	ReloadDelay: 55
+	Range: 5c512
+	Burst: 3
+	BurstDelays: 5
+	Report: nutspit.wav
+	Projectile: Bullet
+		Speed: 380
+		Image: rd_hazelnut
+		LaunchAngle: 30
+		Blockable: false
+		Inaccuracy: 341
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: GroundActor, WaterActor
+		Spread: 128
+		Damage: 2600
+		Versus:
+			None: 60
+			Wood: 70
+			Light: 90
+			Heavy: 85
+			Concrete: 50
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: piffs
+		ImpactSounds: walnut.wav
+		ValidTargets: Ground, Water, Air

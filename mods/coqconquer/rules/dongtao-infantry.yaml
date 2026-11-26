@@ -233,3 +233,47 @@ dt_dongtaorhlelas:
 		Image: dt_dongtaorhlelas
 	Voiced:
 		VoiceSet: HeroChickenVoice
+
+# --- Schweppes the turkey (second Dong Tao hero): gobble shock waves + pecks.
+dt_schweppes:
+	Inherits: ^Soldier
+	Inherits@DT: ^DongTaoUnit
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	-GainsExperienceMultiplier:
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	Buildable:
+		Queue: Infantry
+		BuildPaletteOrder: 105
+		Prerequisites: ~infantry.dongtao, ~techcenter.dongtao
+		BuildLimit: 1
+		Description: actor-dt-schweppes.description
+	Valued:
+		Cost: 1800
+	Tooltip:
+		Name: actor-dt-schweppes.name
+	Health:
+		HP: 90000
+	Armor:
+		Type: Light
+	Mobile:
+		Speed: 64
+	RevealsShroud:
+		Range: 7c0
+	Armament@GOBBLE:
+		Weapon: DT_Gobble
+	Armament@PECK:
+		Weapon: DT_TurkeyPeck
+	AttackFrontal:
+	-Crushable:
+	-TakeCover:
+	-Passenger:
+	ChangesHealth:
+		PercentageStep: 1
+		Delay: 50
+		StartIfBelow: 100
+		DamageCooldown: 200
+	RenderSprites:
+		Image: dt_schweppes
+	Voiced:
+		VoiceSet: TurkeyVoice

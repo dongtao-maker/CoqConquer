@@ -707,6 +707,107 @@ dt_dongtaorhlelas:
 	icon:
 		Filename: coqconquer|icons/dt_dongtaorhlelas.png
 
+dt_schweppes:
+	Defaults:
+		Filename: coqconquer|units/dt_schweppes.png
+	stand:
+		Facings: 8
+	stand2:
+		Facings: 8
+	parachute:
+		Start: 4
+	run:
+		Start: 8
+		Length: 6
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	heal:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	throw:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	prone-stand:
+		Start: 88
+		Facings: 8
+	prone-stand2:
+		Start: 88
+		Facings: 8
+	prone-run:
+		Start: 96
+		Length: 4
+		Facings: 8
+		Tick: 100
+	liedown:
+		Start: 128
+		Length: 2
+		Facings: 8
+	standup:
+		Start: 144
+		Length: 2
+		Facings: 8
+	prone-shoot:
+		Start: 160
+		Length: 4
+		Facings: 8
+		Tick: 80
+	prone-throw:
+		Start: 160
+		Length: 4
+		Facings: 8
+		Tick: 80
+	idle:
+		Start: 192
+		Length: 6
+		Tick: 120
+	idle1:
+		Start: 192
+		Length: 6
+		Tick: 120
+	idle2:
+		Start: 198
+		Length: 6
+		Tick: 120
+	die1:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die2:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die3:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die4:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die5:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die6:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die-crushed:
+		Start: 211
+		Length: 1
+		Tick: 800
+	icon:
+		Filename: coqconquer|icons/dt_schweppes.png
+
 rd_guard:
 	Defaults:
 		Filename: coqconquer|units/rd_guard.png

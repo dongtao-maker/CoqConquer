@@ -86,3 +86,12 @@ FlyingSquirrelVoice:
 	Voices:
 		Select: fsqsel1,sqsel1
 		Action: sqack1
+
+TurkeyVoice:
+	DefaultVariant: .wav
+	Voices:
+		Select: turksel1,turksel2
+		Action: turkack1,turksel2
+		Die: turkdie1
+		Burned: turkdie1
+		Zapped: turkdie1

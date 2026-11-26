@@ -140,6 +140,23 @@ dt_goldmine:
 		Filename: coqconquer|icons/dt_goldmine.png
 		Offset: 0,0
 
+dt_afld:
+	Defaults:
+		Filename: coqconquer|buildings/dt_afld.png
+		Offset: 0,-10
+	idle:
+	damaged-idle:
+		Start: 1
+	dead:
+		Start: 1
+		Tick: 800
+	make:
+		Start: 2
+		Length: 10
+	icon:
+		Filename: coqconquer|icons/dt_afld.png
+		Offset: 0,0
+
 rd_powr:
 	Defaults:
 		Filename: coqconquer|buildings/rd_powr.png

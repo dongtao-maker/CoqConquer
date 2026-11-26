@@ -285,3 +285,44 @@ dt_chickcopter:
 		VoiceSet: DongTaoVehicleVoice
 	Selectable:
 		DecorationBounds: 1706, 1536
+
+# --- Canon à poulets: slow cart with a vertical bamboo mortar. Deploy it, then a plucked
+# Dong Tao is fired very high and glides to the target, crashing kamikaze-style.
+dt_chickcannon:
+	Inherits: ARTY
+	Inherits@DT: ^DongTaoUnit
+	Tooltip:
+		Name: actor-dt-chickcannon.name
+		GenericName: actor-dt-chickcannon.name
+	Buildable:
+		Queue: Aircraft
+		BuildPaletteOrder: 10
+		Prerequisites: ~aircraft.dongtao
+		Description: actor-dt-chickcannon.description
+	Valued:
+		Cost: 1200
+	Health:
+		HP: 25000
+	Mobile:
+		Speed: 40
+		PauseOnCondition: being-captured || deployed
+	GrantConditionOnDeploy:
+		DeployedCondition: deployed
+		UndeployOnMove: true
+		DeploySounds: catapult.wav
+	Armament:
+		Weapon: DT_PluckedChicken
+		LocalOffset: 0,0,900
+		RequiresCondition: deployed
+	AttackFrontal:
+		FacingTolerance: 512
+	WithDecoration@DEPLOYED:
+		Image: pips
+		Sequence: pip-red
+		Position: TopRight
+		Margin: 4, 3
+		RequiresCondition: deployed
+	RenderSprites:
+		Image: dt_chickcannon
+	Voiced:
+		VoiceSet: DongTaoVehicleVoice

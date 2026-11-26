@@ -355,3 +355,38 @@ rd_squadron:
 	-EjectOnDeath:
 	Voiced:
 		VoiceSet: FlyingSquirrelVoice
+
+# --- Char-Écureuil géant: tall wooden war cart, a carved squirrel bust and tail; the head spits hazelnuts.
+rd_woodtank:
+	Inherits: 3TNK
+	Inherits@RD: ^RodentUnit
+	Tooltip:
+		Name: actor-rd-woodtank.name
+		GenericName: actor-rd-woodtank.name
+	Buildable:
+		BuildPaletteOrder: 230
+		Prerequisites: ~vehicles.rodents, ~techcenter.rodents
+		Description: actor-rd-woodtank.description
+	Valued:
+		Cost: 1400
+	Health:
+		HP: 75000
+	Mobile:
+		Speed: 45
+		TurnSpeed: 12
+	Turreted:
+		TurnSpeed: 16
+	Armament:
+		Weapon: RD_HazelnutSpit
+		Recoil: 0
+		LocalOffset: 280,0,940
+	-WithMuzzleOverlay:
+	WithMoveAnimation:
+		MoveSequence: move
+	RenderSprites:
+		Image: rd_woodtank
+	-SpawnActorOnDeath:
+	Voiced:
+		VoiceSet: RodentVehicleVoice
+	Selectable:
+		DecorationBounds: 1450, 1800

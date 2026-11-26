@@ -35,6 +35,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
 			rd_proc: 15
@@ -74,6 +75,9 @@ Player:
 			dt_eggcatapult: 15
 			dt_criminal: 20
 			dt_chickcopter: 8
+			dt_chickcannon: 4
+			dt_schweppes: 2
+			rd_woodtank: 15
 			rd_scout: 5
 			rd_guard: 55
 			rd_acorn: 35
@@ -127,6 +131,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
 			rd_proc: 15
@@ -166,6 +171,9 @@ Player:
 			dt_eggcatapult: 15
 			dt_criminal: 20
 			dt_chickcopter: 8
+			dt_chickcannon: 4
+			dt_schweppes: 2
+			rd_woodtank: 15
 			rd_scout: 5
 			rd_guard: 55
 			rd_acorn: 35
@@ -219,6 +227,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
 			rd_proc: 15
@@ -258,6 +267,9 @@ Player:
 			dt_eggcatapult: 15
 			dt_criminal: 20
 			dt_chickcopter: 8
+			dt_chickcannon: 4
+			dt_schweppes: 2
+			rd_woodtank: 15
 			rd_scout: 5
 			rd_guard: 55
 			rd_acorn: 35
@@ -311,6 +323,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
 			rd_proc: 15
@@ -350,6 +363,9 @@ Player:
 			dt_eggcatapult: 15
 			dt_criminal: 20
 			dt_chickcopter: 8
+			dt_chickcannon: 4
+			dt_schweppes: 2
+			rd_woodtank: 15
 			rd_scout: 5
 			rd_guard: 55
 			rd_acorn: 35

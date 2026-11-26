@@ -344,6 +344,82 @@ DT_EggBomb:
 		Explosions: small_explosion
 		ImpactSounds: eggsplat.wav
 
+# Canon à poulets: a plucked Dong Tao fired very high, gliding to its target (kamikaze).
+DT_PluckedChicken:
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	ReloadDelay: 375
+	Range: 22c0
+	MinRange: 4c0
+	Report: chicklaunch.wav
+	TargetActorCenter: true
+	Projectile: Bullet
+		Speed: 180
+		LaunchAngle: 160
+		Blockable: false
+		Inaccuracy: 768
+		Image: dt_plucked
+		Shadow: true
+		TrailImage: smokey
+		TrailInterval: 3
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: GroundActor, WaterActor
+		Spread: 512
+		Damage: 25000
+		Versus:
+			None: 70
+			Wood: 100
+			Light: 80
+			Heavy: 60
+			Concrete: 70
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath
+	Warhead@2Smu: LeaveSmudge
+		SmudgeType: Crater
+		ValidTargets: Ground
+	Warhead@3Eff: CreateEffect
+		Explosions: artillery_explosion
+		ImpactSounds: chickcrash.wav
+		ValidTargets: Ground, Water, Air
+
+# Schweppes the turkey: "glouglou" shock wave around the target.
+DT_Gobble:
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	ReloadDelay: 45
+	Range: 3c512
+	Report: gobblewave.wav
+	Projectile: InstantHit
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: GroundActor, WaterActor
+		Spread: 1c0
+		Damage: 5000
+		Versus:
+			None: 120
+			Wood: 30
+			Light: 60
+			Heavy: 35
+			Concrete: 20
+		DamageTypes: Prone50Percent, TriggerProne, DefaultDeath
+	Warhead@2Eff: CreateEffect
+		Image: dt_gobble
+		Explosions: idle
+		ValidTargets: Ground, Water, Air
+
+DT_TurkeyPeck:
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	ReloadDelay: 20
+	Range: 1c512
+	Report: peck.wav
+	Projectile: InstantHit
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: GroundActor, WaterActor
+		Damage: 3500
+		Versus:
+			None: 100
+			Wood: 40
+			Light: 70
+			Heavy: 40
+			Concrete: 25
+		DamageTypes: DefaultDeath
+
 # Criminal Dong Tao: same as the Soviet Mammoth weapons, own cannon sound.
 DT_CriminalCannon:
 	Inherits: 120mm
