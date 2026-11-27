@@ -26,6 +26,7 @@ LEVEL_KEYS = {'Icon': 'Icons', 'Name': 'Names', 'Description': 'Descriptions', '
               'MissileWeapon': 'MissileWeapons', 'Actor': 'Actors', 'Condition': 'Conditions',
               'Duration': 'Durations', 'Dimensions': 'Dimensions', 'Footprint': 'Footprints',
               'GenericName': 'GenericNames'}
+AIRCRAFT = {'dt_kite', 'dt_chickcopter', 'rd_squadron', 'rd_flyingsquirrel'}
 EXTRA = {}
 
 
@@ -40,6 +41,7 @@ for _a in ('dt_altar', 'rd_summit'):
 add_extra('dt_afld', '\t--Production:\n\t--ProductionBar:')
 for _a in ('dt_harv', 'rd_harv'):
     add_extra(_a, '\tStoresResources:\n\t\tCapacity: 20\n\t-WithFacingSpriteBody:')
+add_extra('rd_whistle_camera', '\tRenderSpritesEditorOnly:\n\t\tImage: camera')
 for _a in ('dt_fact', 'rd_fact'):
     add_extra(_a, '\t--Valued:\n\t--Power:\n\t--Health:')   # keep Cameo's conyard values
 WEAPON_MAP = {'M60mg': 'ra1_allies_alliedapc_gun'}
@@ -256,6 +258,13 @@ def port_actor(name, block):
             pr.children['1'] = Node('1', '')
             new['Prerequisites'] = pr
         c.children = new
+    for k, c in out.children.items():
+        if k.split('@')[0] == 'Armament':
+            for sk in ('Cursor', 'OutsideRangeCursor'):
+                if sk in c.children and c.children[sk].value == 'heal':
+                    del c.children[sk]   # Cameo has no 'heal' cursor; use the default
+        if k.split('@')[0] == 'RevealsShroud' and name in AIRCRAFT:
+            c.children['Type'] = Node('Type', 'GroundPosition')
     for k in removals:
         if k[1:].split('@')[0] not in DROP_REMOVALS:
             out.children[k] = Node(k, '')
