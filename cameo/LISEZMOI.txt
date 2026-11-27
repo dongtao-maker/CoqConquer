@@ -1,0 +1,17 @@
+﻿Coq et Conquer dans Cameo
+=========================
+
+Ce dossier ajoute les Dong Tao et la Ligue des Rongeurs dans Cameo,
+à côté de toutes les factions déjà présentes.
+
+1. Installe le « .NET 10 SDK » (une seule fois) :
+   https://dotnet.microsoft.com/download/dotnet/10.0
+   -> colonne « SDK », « Windows x64 ».
+2. Double-clique sur INSTALLER-dans-Cameo.cmd
+   (il télécharge Cameo puis ajoute nos factions dans C:\Jeux\Cameo-CoqConquer).
+3. Dans C:\Jeux\Cameo-CoqConquer : double-clique sur make.cmd, attends la fin.
+4. Puis double-clique sur launch-game.cmd.
+   Au premier lancement, Cameo propose de télécharger les fichiers des jeux
+   d'origine : accepte.
+5. Dans le salon de partie, choisis la faction « Dong Tao » ou
+   « Ligue des Rongeurs » (catégorie « Coq et Conquer »).
