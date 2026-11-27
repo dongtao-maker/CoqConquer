@@ -10,6 +10,7 @@ import re
 import sys
 sys.path.insert(0, '/home/claude/tools')
 from cameolint import parse, Node  # noqa: E402
+from collections import OrderedDict  # noqa: E402
 
 SRC = '/home/claude/coqconquer/mods/coqconquer/rules'
 RES = '/home/claude/cameo-port/resolved'
@@ -21,6 +22,10 @@ DROP_REMOVALS = {'GainsExperienceMultiplier', 'SpawnActorOnDeath', 'HarvesterHus
 MERGE_WITH_RA = {'NukePower', 'SpawnActorPower', 'GrantExternalConditionPower', 'ParatroopersPower',
                  'AirstrikePower', 'Armament', 'Turreted', 'Cargo', 'Aircraft', 'AttackFrontal', 'AttackTurreted',
                  'WithSpriteTurret', 'GrantConditionOnDeploy', 'Building', 'Exit', 'CashTrickler'}
+LEVEL_KEYS = {'Icon': 'Icons', 'Name': 'Names', 'Description': 'Descriptions', 'BeaconPoster': 'BeaconPosters',
+              'MissileWeapon': 'MissileWeapons', 'Actor': 'Actors', 'Condition': 'Conditions',
+              'Duration': 'Durations', 'Dimensions': 'Dimensions', 'Footprint': 'Footprints',
+              'GenericName': 'GenericNames'}
 EXTRA = {}
 
 
@@ -33,6 +38,8 @@ for _a in ('dt_afld', 'dt_altar', 'rd_summit', 'rd_perch'):
 for _a in ('dt_altar', 'rd_summit'):
     add_extra(_a, '\tNukePower:\n\t\tBeaconPoster: atomic')
 add_extra('dt_afld', '\t--Production:\n\t--ProductionBar:')
+for _a in ('dt_harv', 'rd_harv'):
+    add_extra(_a, '\tStoresResources:\n\t\tCapacity: 20')
 for _a in ('dt_fact', 'rd_fact'):
     add_extra(_a, '\t--Valued:\n\t--Power:\n\t--Health:')   # keep Cameo's conyard values
 WEAPON_MAP = {'M60mg': 'ra1_allies_alliedapc_gun'}
@@ -231,6 +238,24 @@ def port_actor(name, block):
                     ex.children[sk] = sc.copy()
             else:
                 out.children[k] = c.copy()
+    # Cameo's engine fork uses level-based support powers (values keyed by level 1, 2, ...)
+    for k, c in out.children.items():
+        if not k.split('@')[0].endswith('Power'):
+            continue
+        new = OrderedDict()
+        for sk, sc in c.children.items():
+            target = LEVEL_KEYS.get(sk)
+            if target is None or (sk == target and sc.children):
+                new[sk] = sc
+                continue
+            n = Node(target, '')
+            n.children['1'] = Node('1', sc.value)
+            new[target] = n
+        if 'Prerequisites' not in new:
+            pr = Node('Prerequisites', '')
+            pr.children['1'] = Node('1', '')
+            new['Prerequisites'] = pr
+        c.children = new
     for k in removals:
         if k[1:].split('@')[0] not in DROP_REMOVALS:
             out.children[k] = Node(k, '')
