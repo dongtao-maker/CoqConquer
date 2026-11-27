@@ -143,3 +143,50 @@ notification-abomb-launch-detected = Lancement de super-arme détecté !
 notification-select-target = Choisissez une cible.
 notification-insufficient-power = Électricité insuffisante.
 ''')
+
+# ---- Cameo draws the world at twice Red Alert's resolution (48 px cells): scale our sprites x2 ----
+lines = open(OUT + '/yaml/sequences.yaml', encoding='utf-8').read().split('\n')
+out = []
+i = 0
+while i < len(lines):
+    ln = lines[i]
+    if ln and not ln.startswith(('\t', '#')) and ln.endswith(':'):
+        out.append(ln); i += 1
+        block = []
+        while i < len(lines) and (lines[i].startswith('\t') or lines[i] == ''):
+            block.append(lines[i]); i += 1
+        # Defaults filename
+        dfile = None
+        for j, b in enumerate(block):
+            if b == '\tDefaults:':
+                k = j + 1
+                while k < len(block) and block[k].startswith('\t\t'):
+                    m = re.match(r'^\t\tFilename: (.+)$', block[k])
+                    if m: dfile = m.group(1)
+                    k += 1
+        j = 0
+        while j < len(block):
+            b = block[j]
+            m = re.match(r'^\t([^\t:][^:]*):\s*$', b)
+            if m and m.group(1) not in ('Defaults',) and not b.startswith('\tInherits'):
+                name = m.group(1)
+                sub = []
+                j += 1
+                while j < len(block) and block[j].startswith('\t\t'):
+                    sub.append(block[j]); j += 1
+                fn = dfile
+                for s in sub:
+                    mm = re.match(r'^\t\tFilename: (.+)$', s)
+                    if mm: fn = mm.group(1)
+                has_scale = any(s.startswith('\t\tScale:') for s in sub)
+                if name == 'bib':
+                    sub = [re.sub(r'^\t\tOffset: (-?\d+),\s*(-?\d+)$', lambda q: '\t\tOffset: %d,%d' % (int(q.group(1)) * 2, int(q.group(2)) * 2), s) for s in sub]
+                elif fn and fn.startswith('coq_sprites|') and not has_scale:
+                    sub.append('\t\tScale: 2')
+                out.append(b); out += sub
+                continue
+            out.append(b); j += 1
+        continue
+    out.append(ln); i += 1
+open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write('\n'.join(out))
+print('sprites scaled x2 for Cameo')
