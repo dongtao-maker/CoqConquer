@@ -39,7 +39,7 @@ for _a in ('dt_altar', 'rd_summit'):
     add_extra(_a, '\tNukePower:\n\t\tBeaconPoster: atomic')
 add_extra('dt_afld', '\t--Production:\n\t--ProductionBar:')
 for _a in ('dt_harv', 'rd_harv'):
-    add_extra(_a, '\tStoresResources:\n\t\tCapacity: 20')
+    add_extra(_a, '\tStoresResources:\n\t\tCapacity: 20\n\t-WithFacingSpriteBody:')
 for _a in ('dt_fact', 'rd_fact'):
     add_extra(_a, '\t--Valued:\n\t--Power:\n\t--Health:')   # keep Cameo's conyard values
 WEAPON_MAP = {'M60mg': 'ra1_allies_alliedapc_gun'}
