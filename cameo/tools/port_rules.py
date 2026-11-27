@@ -21,7 +21,8 @@ DROP_REMOVALS = {'GainsExperienceMultiplier', 'SpawnActorOnDeath', 'HarvesterHus
                  'WithMuzzleOverlay'}
 MERGE_WITH_RA = {'NukePower', 'SpawnActorPower', 'GrantExternalConditionPower', 'ParatroopersPower',
                  'AirstrikePower', 'Armament', 'Turreted', 'Cargo', 'Aircraft', 'AttackFrontal', 'AttackTurreted',
-                 'WithSpriteTurret', 'GrantConditionOnDeploy', 'Building', 'Exit', 'CashTrickler'}
+                 'WithSpriteTurret', 'GrantConditionOnDeploy', 'Building', 'Exit', 'CashTrickler', 'Buildable',
+                 'Valued', 'Health', 'Armor', 'Mobile', 'Selectable', 'Power', 'RevealsShroud'}
 LEVEL_KEYS = {'Icon': 'Icons', 'Name': 'Names', 'Description': 'Descriptions', 'BeaconPoster': 'BeaconPosters',
               'MissileWeapon': 'MissileWeapons', 'Actor': 'Actors', 'Condition': 'Conditions',
               'Duration': 'Durations', 'Dimensions': 'Dimensions', 'Footprint': 'Footprints',
