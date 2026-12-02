@@ -190,3 +190,15 @@ while i < len(lines):
     out.append(ln); i += 1
 open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write('\n'.join(out))
 print('sprites scaled x2 for Cameo')
+
+
+# ---- Cameo balance on weapons: the acorn volley was too strong for its cheap carriers ----
+t = open(OUT + '/yaml/weapons.yaml', encoding='utf-8').read()
+def _nerf(m):
+    return m.group(1) + str(int(int(m.group(2)) * 3 // 4))
+blk = re.search(r'^RD_AcornVolley:\n(?:\t.*\n|\n)*', t, re.M)
+if blk:
+    nb = re.sub(r'(\t+Damage: )(\d+)', _nerf, blk.group(0))
+    t = t.replace(blk.group(0), nb)
+open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
+print('acorn volley balanced')

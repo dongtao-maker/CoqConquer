@@ -28,6 +28,18 @@ LEVEL_KEYS = {'Icon': 'Icons', 'Name': 'Names', 'Description': 'Descriptions', '
               'Duration': 'Durations', 'Dimensions': 'Dimensions', 'Footprint': 'Footprints',
               'GenericName': 'GenericNames'}
 AIRCRAFT = {'dt_kite', 'dt_chickcopter', 'rd_squadron', 'rd_flyingsquirrel'}
+# Final Cameo balance (applied after scaling): actor -> {'Trait.Field': value}
+BALANCE = {
+    'dt_farmer': {'Valued.Cost': 500}, 'rd_sapper': {'Valued.Cost': 500},
+    'dt_motherhen': {'Valued.Cost': 500}, 'rd_herbalist': {'Valued.Cost': 500},
+    'dt_afld': {'Valued.Cost': 1500},
+    'dt_chick': {'Valued.Cost': 100}, 'rd_scout': {'Valued.Cost': 150}, 'rd_acorn': {'Valued.Cost': 180},
+    'rd_guard': {'Valued.Cost': 120},
+    'rd_flyingsquirrel': {'Health.HP': 50000},
+    'dt_dongtaorhlelas': {'Valued.Cost': 3000}, 'dt_schweppes': {'Valued.Cost': 2500},
+    'rd_greatwhistler': {'Valued.Cost': 2500},
+    'dt_eggcatapult': {'Valued.Cost': 1000}, 'rd_conecatapult': {'Valued.Cost': 1100},
+}
 EXTRA = {}
 
 
@@ -43,6 +55,26 @@ add_extra('dt_afld', '\t--Production:\n\t--ProductionBar:')
 for _a in ('dt_harv', 'rd_harv'):
     add_extra(_a, '\tStoresResources:\n\t\tCapacity: 20\n\t-WithFacingSpriteBody:')
 add_extra('rd_whistle_camera', '\tRenderSpritesEditorOnly:\n\t\tImage: camera')
+ENGINEER = '''\tGrantConditionOnPrerequisite@GLOBALREUSABLEENGINEER:
+\t\tCondition: global-reusable-engineers
+\t\tPrerequisites: global-reusable-engineers
+\tCaptures:
+\t\tRequiresCondition: !global-reusable-engineers
+\t\tCaptureTypes: building, defense, tech
+\t\tPlayerExperience: 500
+\t\tConsumedByCapture: True
+\tCaptures@REUSABLE:
+\t\tRequiresCondition: global-reusable-engineers
+\t\tCaptureTypes: building, defense, tech
+\t\tPlayerExperience: 500
+\t\tCaptureDelay: 375
+\t\tConsumedByCapture: False
+\t\tEnterCursor: ability
+\t\tEnterBlockedCursor: move-blocked'''
+for _a in ('dt_farmer', 'rd_sapper'):
+    add_extra(_a, ENGINEER)
+for _a in ('dt_proc', 'rd_proc'):
+    add_extra(_a, '\tDockHost:\n\t\tDockAngle: 256\n\t\tDockOffset: 0, 1c0, 0\n\tFreeActor:\n\t\tSpawnOffset: 1,2\n\t\tFacing: 256')
 for _a in ('dt_fact', 'rd_fact'):
     add_extra(_a, '\t--Valued:\n\t--Power:\n\t--Health:')   # keep Cameo's conyard values
 WEAPON_MAP = {'M60mg': 'ra1_allies_alliedapc_gun'}
@@ -142,11 +174,39 @@ def load_blocks():
     return blocks
 
 
-def scale_hp(node):
+# Cameo's version of each Red Alert parent: (RA HP, RA cost) -> (Cameo HP, Cameo cost).
+# Our actors keep the same ratios to their RA parent as in the standalone game.
+CAMEO_SCALE = {
+    'APC': ((35000, 850), (50000, 1680)), 'APWR': ((70000, 500), (250000, 1000)),
+    'ARTY': ((10000, 850), (30000, 1240)), 'BARR': ((60000, 500), (200000, 1000)),
+    'TENT': ((60000, 500), (200000, 1000)), 'DOME': ((100000, 1500), (250000, 2500)),
+    'E6': ((2500, 400), (5000, 500)), 'GUN': ((40000, 800), (100000, 800)),
+    'AGUN': ((40000, 800), (62500, 500)), 'HARV': ((60000, 1100), (210000, 1560)),
+    'HBOX': ((40000, 750), (122500, 1300)), 'PBOX': ((40000, 600), (90000, 400)),
+    'HELI': ((12000, 2000), (35000, 2000)), 'HIND': ((10000, 1500), (100000, 1800)),
+    'HPAD': ((80000, 500), (300000, 1500)), 'JEEP': ((15000, 500), (40000, 510)),
+    'MEDI': ((6000, 200), (10000, 500)), 'MSLO': ((100000, 2500), (1000000, 10000)),
+    'POWR': ((40000, 300), (125000, 500)), 'PROC': ((90000, 1400), (300000, 3000)),
+    'SILO': ((30000, 150), (50000, 150)), 'STEK': ((80000, 1500), (500000, 5000)),
+    'ATEK': ((60000, 1500), (500000, 5000)), 'WEAP': ((150000, 2000), (400000, 2000)),
+    '1TNK': ((23000, 700), (75000, 1040)), '2TNK': ((46000, 850), (127000, 1280)),
+    '3TNK': ((60000, 1150), (172000, 1450)), '4TNK': ((90000, 2000), (375000, 2000)),
+}
+
+
+def scale_hp(node, ra_parent=None):
     h = node.children.get('Health')
+    sc = CAMEO_SCALE.get(ra_parent)
+    hp_factor = sc[1][0] / sc[0][0] if sc else HP_SCALE
     if h is not None and 'HP' in h.children:
         try:
-            h.children['HP'].value = str(int(h.children['HP'].value) * HP_SCALE)
+            h.children['HP'].value = str(int(round(int(h.children['HP'].value) * hp_factor / 500.0)) * 500)
+        except ValueError:
+            pass
+    v = node.children.get('Valued')
+    if sc and v is not None and 'Cost' in v.children:
+        try:
+            v.children['Cost'].value = str(int(round(int(v.children['Cost'].value) * sc[1][1] / sc[0][1] / 10.0)) * 10)
         except ValueError:
             pass
     for k, c in node.children.items():
@@ -173,6 +233,12 @@ def port_actor(name, block):
             parents.insert(0, REPLACE[v])
     if not parents:
         raise SystemExit('no parents for ' + name)
+    # veterancy (ranks) like the other Cameo units and defences
+    if name not in ('dt_mcv', 'rd_mcv', 'dt_harv', 'rd_harv'):
+        if any(p in parents for p in ('^CoqInfantry', '^CoqVehicle', '^CoqTank', '^CoqHelicopter', '^Tank')):
+            parents.append('^GainsExperienceRA')
+        elif '^CoqDefense' in parents:
+            parents.append('^GainsExperienceRABuilding')
     for i, p in enumerate(parents):
         out.children['Inherits' if i == 0 else 'Inherits@%d' % i] = Node('Inherits', p)
 
@@ -277,7 +343,11 @@ def port_actor(name, block):
     if name not in NO_SPRITES:
         rs = out.children.setdefault('RenderSprites', Node('RenderSprites', ''))
         rs.children['PlayerPalette'] = Node('PlayerPalette', 'player_rgba')
-    scale_hp(out)
+    rp = next((v for _, v in own_parents if not v.startswith('^')), None)
+    scale_hp(out, rp)
+    for tk, sub in BALANCE.get(name, {}).items():
+        t, f = tk.split('.')
+        out.children.setdefault(t, Node(t, '')).children[f] = Node(f, str(sub))
     return out
 
 
