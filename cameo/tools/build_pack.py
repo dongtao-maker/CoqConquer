@@ -153,7 +153,7 @@ notification-insufficient-power = Électricité insuffisante.
 # ---- Cameo-only: dance animations, musical wave effect, music ----
 for f in glob.glob('/home/claude/art/dance/*.png'):
     shutil.copy2(f, OUT + '/files/sprites/')
-shutil.copy2('/tmp/vid/coq_arhlelas.wav', OUT + '/files/sounds/coq_arhlelas.wav')
+shutil.copy2('/home/claude/cameo-port/extras/coq_arhlelas_loud.wav', OUT + '/files/sounds/coq_arhlelas.wav')  # +7 dB louder
 seqtxt = open(OUT + '/yaml/sequences.yaml', encoding='utf-8').read()
 for n in ('dt_dongtaorhlelas', 'dt_chicken', 'dt_grenadier', 'dt_chick', 'dt_motherhen', 'dt_dragonrooster'):
     m = re.search(r'^%s:\n' % n, seqtxt, re.M)
@@ -232,4 +232,15 @@ t = re.sub(r'^(\t+(?:Valid|Invalid)Targets: )(.+)$', _fix_targets, t, flags=re.M
 t += '\n' + open('/home/claude/cameo-port/extras/weapons-extras.yaml', encoding='utf-8').read()
 open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
 shutil.copy2('/home/claude/cameo-port/extras/extras.yaml', OUT + '/yaml/extras.yaml')
+shutil.copy2('/home/claude/cameo-port/extras/ai.yaml', OUT + '/yaml/ai.yaml')
+shutil.copy2('/home/claude/cameo-port/extras/bounds.yaml', OUT + '/yaml/bounds.yaml')
+
+# ---- chicken cannon: unlimited range (covers any map), faster chicken so long shots stay fun ----
+t = open(OUT + '/yaml/weapons.yaml', encoding='utf-8').read()
+blk = re.search(r'^DT_PluckedChicken:\n(?:\t.*\n)+', t, flags=re.M).group(0)
+nb = re.sub(r'^\tRange: .*$', '\tRange: 512c0', blk, flags=re.M)
+nb = re.sub(r'^(\t\tSpeed: ).*$', r'\g<1>420', nb, flags=re.M)
+t = t.replace(blk, nb)
+open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
+print('chicken cannon: range 512c0')
 print('target types fixed, extras added')

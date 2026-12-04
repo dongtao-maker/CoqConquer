@@ -434,7 +434,8 @@ actor-dt-chickcannon =
         Chariot lent avec un canon vertical en bambou.
         Appuie sur « Déployer », puis vise : un poulet déplumé
         est propulsé très haut et plane jusqu'à sa cible
-        pour s'écraser en kamikaze. Très longue portée.
+        pour s'écraser en kamikaze. Portée illimitée :
+        il peut tirer n'importe où sur la carte.
           Fort contre : bâtiments, groupes d'unités
           Faible contre : tout ce qui l'attaque de près
 

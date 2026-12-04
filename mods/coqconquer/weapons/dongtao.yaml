@@ -348,7 +348,7 @@ DT_EggBomb:
 DT_PluckedChicken:
 	ValidTargets: Ground, Water, GroundActor, WaterActor
 	ReloadDelay: 375
-	Range: 22c0
+	Range: 512c0
 	MinRange: 4c0
 	Report: chicklaunch.wav
 	TargetActorCenter: true
@@ -356,7 +356,7 @@ DT_PluckedChicken:
 		RevealRadius: 3c0
 		ImpactRevealRadius: 4c0
 		ImpactRevealDuration: 100
-		Speed: 180
+		Speed: 420
 		LaunchAngle: 160
 		Blockable: false
 		Inaccuracy: 768

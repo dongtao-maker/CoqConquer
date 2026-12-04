@@ -1,0 +1,103 @@
+# AI rows for Coq et Conquer (Dong Tao + Rodents), derived from the Red Alert packs.
+
+Player:
+	BaseBuilderBotModuleCA@generic:
+		BuildingIntervals:
+			dt_proc: 1500
+			rd_proc: 1500
+			dt_barr: 1500
+			rd_barr: 1500
+			dt_weap: 1500
+			rd_weap: 1500
+			dt_afld: 1500
+			rd_oak: 1500
+		BuildingDelays:
+			dt_radar: 3000
+			rd_radar: 3000
+			dt_temple: 6000
+			rd_cave: 6000
+			dt_altar: 9000
+			rd_summit: 9000
+		BuildingLimits:
+			dt_proc: 10
+			rd_proc: 10
+			dt_barr: 10
+			rd_barr: 10
+			dt_weap: 10
+			rd_weap: 10
+			dt_afld: 10
+			rd_oak: 10
+			dt_radar: 1
+			rd_radar: 1
+			dt_temple: 2
+			rd_cave: 2
+			dt_altar: 1
+			rd_summit: 1
+		BuildingFractions:
+			dt_fact: 5
+			rd_fact: 5
+			dt_proc: 15
+			rd_proc: 15
+			dt_barr: 15
+			rd_barr: 15
+			dt_weap: 15
+			rd_weap: 15
+			dt_afld: 15
+			rd_oak: 15
+			dt_radar: 1
+			rd_radar: 1
+			dt_temple: 5
+			rd_cave: 5
+			dt_altar: 1
+			rd_summit: 1
+			dt_nest: 15
+			rd_perch: 15
+			dt_mortar: 15
+			rd_conelauncher: 15
+			dt_firecracker: 10
+	UnitBuilderBotModuleCA@generic:
+		UnitDelays:
+			dt_mcv: 5000
+			rd_mcv: 5000
+		UnitIntervals:
+			dt_mcv: 2500
+			rd_mcv: 2500
+			dt_motherhen: 3000
+			rd_herbalist: 3000
+		UnitsToBuild:
+			dt_harv: 10
+			rd_harv: 10
+			dt_chick: 1
+			rd_scout: 1
+			dt_chicken: 5
+			rd_guard: 5
+			dt_grenadier: 5
+			rd_acorn: 5
+			dt_tractor: 5
+			rd_stump: 5
+			dt_criminal: 5
+			rd_woodtank: 5
+			dt_firecrackerlauncher: 3
+			dt_eggcatapult: 1
+			rd_conecatapult: 1
+			dt_chickcopter: 5
+			rd_flyingsquirrel: 5
+			rd_squadron: 5
+			dt_dragonrooster: 5
+			rd_driller: 5
+			dt_dongtaorhlelas: 1
+			dt_schweppes: 1
+			rd_greatwhistler: 1
+			dt_motherhen: 1
+			rd_herbalist: 1
+			dt_scooter: 5
+			dt_chickcannon: 3
+			dt_farmer: 1
+			rd_sapper: 1
+			dt_ricetruck: 1
+			rd_ram: 1
+		UnitLimits:
+			dt_harv: 20
+			rd_harv: 20
+			dt_motherhen: 5
+			rd_herbalist: 5

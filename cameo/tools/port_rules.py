@@ -309,7 +309,7 @@ def port_actor(name, block):
                 out.children[k] = c.copy()
     # Cameo's engine fork uses level-based support powers (values keyed by level 1, 2, ...)
     for k, c in out.children.items():
-        if not k.split('@')[0].endswith('Power'):
+        if not k.split('@')[0].endswith('Power') or k.split('@')[0] in ('Power', '-Power'):
             continue
         new = OrderedDict()
         for sk, sc in c.children.items():

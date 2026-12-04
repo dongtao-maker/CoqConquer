@@ -30,6 +30,7 @@ dt_dongtaorhlelas:
 		SoundFiles: coq_arhlelas.wav
 		RequiresCondition: dancing
 		AudibleThroughFog: true
+		Volume: 2
 	PeriodicExplosion@QUAKE:
 		Weapon: DT_ArhlelasQuake
 		RequiresCondition: dancing
@@ -96,3 +97,16 @@ dt_dragonrooster:
 		Name: dancebody
 		Sequence: dance
 		RequiresCondition: chicken-dance
+
+# --- Barracks: units made by the "Single" (classic) queue must be allowed out too ---
+dt_barr:
+	Exit@1:
+		ProductionTypes: Soldier, Infantry, RAInfantry
+	Exit@2:
+		ProductionTypes: Soldier, Infantry, RAInfantry
+
+rd_barr:
+	Exit@1:
+		ProductionTypes: Soldier, Infantry, RAInfantry
+	Exit@2:
+		ProductionTypes: Soldier, Infantry, RAInfantry
