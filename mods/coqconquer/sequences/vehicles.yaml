@@ -362,16 +362,75 @@ dt_chickcopter:
 		Filename: coqconquer|units/dt_chickcopter.png
 	idle:
 		Facings: 32
-	rotor:
+	fly-g0:
 		Start: 32
-		Length: 8
-		Tick: 50
+		Length: 16
+		Tick: 40
 		ZOffset: 1
-	slow-rotor:
-		Start: 40
+	fly-g1:
+		Start: 48
+		Length: 16
+		Tick: 40
 		ZOffset: 1
-	bare-rotor:
-		Start: 41
+	fly-g2:
+		Start: 64
+		Length: 16
+		Tick: 40
+		ZOffset: 1
+	fly-g3:
+		Start: 80
+		Length: 16
+		Tick: 40
+		ZOffset: 1
+	fly-g4:
+		Start: 96
+		Length: 16
+		Tick: 40
+		ZOffset: 1
+	park-g0-c0:
+		Start: 112
+		ZOffset: 1
+	park-g0-c1:
+		Start: 113
+		ZOffset: 1
+	park-g0-c2:
+		Start: 114
+		ZOffset: 1
+	park-g0-c3:
+		Start: 115
+		ZOffset: 1
+	park-g0-c4:
+		Start: 116
+		ZOffset: 1
+	park-g1-c0:
+		Start: 117
+		ZOffset: 1
+	park-g1-c1:
+		Start: 118
+		ZOffset: 1
+	park-g1-c2:
+		Start: 119
+		ZOffset: 1
+	park-g1-c3:
+		Start: 120
+		ZOffset: 1
+	park-g2-c0:
+		Start: 121
+		ZOffset: 1
+	park-g2-c1:
+		Start: 122
+		ZOffset: 1
+	park-g2-c2:
+		Start: 123
+		ZOffset: 1
+	park-g3-c0:
+		Start: 124
+		ZOffset: 1
+	park-g3-c1:
+		Start: 125
+		ZOffset: 1
+	park-g4-c0:
+		Start: 126
 		ZOffset: 1
 	open:
 		Start: 0

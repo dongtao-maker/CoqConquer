@@ -480,3 +480,10 @@ DT_CopterDroppings:
 	Warhead@2Eff: CreateEffect
 		ValidTargets: Ground, Water, Air
 		ImpactSounds: eggsplat.wav
+
+# Tour à pétards: longer reach than the mobile launcher
+DT_FirecrackerTower:
+	Inherits: DT_FirecrackerAA
+	Range: 11c0
+	Projectile: Missile
+		RangeLimit: 13c0

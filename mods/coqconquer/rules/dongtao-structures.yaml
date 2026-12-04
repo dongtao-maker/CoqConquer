@@ -121,10 +121,14 @@ dt_afld:
 		Range: 4c0
 	Exit@1:
 		RequiresCondition: !being-captured
-		SpawnOffset: -512,-256,0
-		ExitCell: 0,2
-		Facing: 512
+		SpawnOffset: 896,256,0
+		ExitCell: 3,1
+		Facing: 256
 	RallyPoint:
+	Reservable:
+	RepairsUnits:
+		HpPerStep: 1000
+		Interval: 10
 	Production:
 		Produces: Aircraft
 	ProductionBar:
@@ -172,7 +176,7 @@ dt_barr:
 		Prerequisite: infantry.dongtao
 	# Up to 4 chickens / egg grenadiers can sit on the roof and attack from there.
 	Cargo:
-		Types: Infantry
+		Types: ChickenRider
 		MaxWeight: 4
 		PassengerConditions:
 			dt_chicken: roof-chicken

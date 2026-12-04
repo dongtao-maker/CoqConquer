@@ -79,6 +79,8 @@ dt_chicken:
 		Weapon: DT_Droppings
 	Voiced:
 		VoiceSet: ChickenVoice
+	Passenger:
+		CargoType: ChickenRider
 
 # --- Coq grenadier (egg thrower) -------------------------------------
 dt_grenadier:
@@ -111,6 +113,8 @@ dt_grenadier:
 		Weapon: DT_RoofEgg
 	Voiced:
 		VoiceSet: ChickenVoice
+	Passenger:
+		CargoType: ChickenRider
 
 # --- Mere poule (medic) ----------------------------------------------
 dt_motherhen:

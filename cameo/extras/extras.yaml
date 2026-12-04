@@ -1,0 +1,98 @@
+# Coq et Conquer for Cameo - extras that use Cameo-only traits (Attacque Superior DLL).
+
+# --- Dong Tao Rhlelas: "Arhlélas" dance -------------------------------------------
+# With at least 2 Dong Tao around him he can deploy: everybody (all chicken breeds nearby)
+# dances to the music, while musical shock waves shake the ground in rhythm.
+
+dt_dongtaorhlelas:
+	ExternalCondition@CHICKENSNEAR:
+		Condition: chickens-near
+	GrantTimedConditionOnDeploy@DANCE:
+		DeployedCondition: dancing
+		DeployedTicks: 607
+		CooldownTicks: 2250
+		StartsFullyCharged: true
+		RequiresCondition: chickens-near >= 2
+		ShowSelectionBar: true
+	Mobile:
+		PauseOnCondition: disabled || blinded || dancing
+	WithInfantryBody:
+		RequiresCondition: !dancing
+	WithSpriteBody@DANCE:
+		Name: dancebody
+		Sequence: dance
+		RequiresCondition: dancing
+	ProximityExternalCondition@DANCE:
+		Condition: chicken-dance
+		Range: 9c0
+		RequiresCondition: dancing
+	AmbientSound@MUSIC:
+		SoundFiles: coq_arhlelas.wav
+		RequiresCondition: dancing
+		AudibleThroughFog: true
+	PeriodicExplosion@QUAKE:
+		Weapon: DT_ArhlelasQuake
+		RequiresCondition: dancing
+
+dt_chicken:
+	ExternalCondition@DANCE:
+		Condition: chicken-dance
+	Mobile:
+		PauseOnCondition: disabled || blinded || chicken-dance
+	WithInfantryBody:
+		RequiresCondition: !chicken-dance
+	WithSpriteBody@DANCE:
+		Name: dancebody
+		Sequence: dance
+		RequiresCondition: chicken-dance
+	ProximityExternalCondition@NEARHERO:
+		Condition: chickens-near
+		Range: 9c0
+
+dt_grenadier:
+	ExternalCondition@DANCE:
+		Condition: chicken-dance
+	Mobile:
+		PauseOnCondition: disabled || blinded || chicken-dance
+	WithInfantryBody:
+		RequiresCondition: !chicken-dance
+	WithSpriteBody@DANCE:
+		Name: dancebody
+		Sequence: dance
+		RequiresCondition: chicken-dance
+
+dt_chick:
+	ExternalCondition@DANCE:
+		Condition: chicken-dance
+	Mobile:
+		PauseOnCondition: disabled || blinded || chicken-dance
+	WithInfantryBody:
+		RequiresCondition: !chicken-dance
+	WithSpriteBody@DANCE:
+		Name: dancebody
+		Sequence: dance
+		RequiresCondition: chicken-dance
+
+dt_motherhen:
+	ExternalCondition@DANCE:
+		Condition: chicken-dance
+	Mobile:
+		PauseOnCondition: disabled || blinded || chicken-dance
+	WithInfantryBody:
+		RequiresCondition: !chicken-dance
+	WithSpriteBody@DANCE:
+		Name: dancebody
+		Sequence: dance
+		RequiresCondition: chicken-dance
+
+dt_dragonrooster:
+	ExternalCondition@DANCE:
+		Condition: chicken-dance
+	Mobile:
+		PauseOnCondition: disabled || blinded || chicken-dance
+	WithInfantryBody:
+		RequiresCondition: !chicken-dance
+	WithSpriteBody@DANCE:
+		Name: dancebody
+		Sequence: dance
+		RequiresCondition: chicken-dance

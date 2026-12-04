@@ -82,6 +82,7 @@ dt_ricetruck:
 	Valued:
 		Cost: 700
 	Cargo:
+		Types: Infantry, ChickenRider
 		MaxWeight: 5
 	RenderSprites:
 		Image: dt_ricetruck
@@ -229,9 +230,9 @@ dt_chickcopter:
 		Range: 6c0
 		Type: GroundPosition
 	Buildable:
-		Queue: Vehicle
-		BuildPaletteOrder: 85
-		Prerequisites: ~vehicles.dongtao, dt_radar
+		Queue: Aircraft
+		BuildPaletteOrder: 20
+		Prerequisites: dt_afld, ~aircraft.dongtao
 		Description: actor-dt-chickcopter.description
 	Valued:
 		Cost: 800
@@ -245,10 +246,10 @@ dt_chickcopter:
 		Speed: 110
 		TurnSpeed: 24
 		AltitudeVelocity: 0c58
-		PauseOnCondition: !rotor-chicken
+		PauseOnCondition: rotor-chicken + grenadier-aboard < 4
 	Cargo:
-		Types: Infantry
-		MaxWeight: 6
+		Types: ChickenRider
+		MaxWeight: 4
 		AfterUnloadDelay: 40
 		InitialUnits: dt_chicken, dt_chicken, dt_chicken, dt_chicken
 		PassengerConditions:
@@ -267,20 +268,84 @@ dt_chickcopter:
 		LocalOffset: 0,0,-213
 		FireDelay: 12
 		RequiresCondition: grenadier-aboard >= 2
+	Armament@BOMB3:
+		Weapon: DT_EggBomb
+		LocalOffset: 0,0,-213
+		FireDelay: 24
+		RequiresCondition: grenadier-aboard >= 3
+	Armament@BOMB4:
+		Weapon: DT_EggBomb
+		LocalOffset: 0,0,-213
+		FireDelay: 36
+		RequiresCondition: grenadier-aboard >= 4
 	AttackAircraft:
 		FacingTolerance: 512
 		PersistentTargeting: false
 		AttackType: Hover
 		OpportunityFire: False
-	WithIdleOverlay@ROTORAIR:
-		Sequence: rotor
-		RequiresCondition: rotor-chicken && airborne
-	WithIdleOverlay@ROTORGROUND:
-		Sequence: slow-rotor
-		RequiresCondition: rotor-chicken && !airborne
-	WithIdleOverlay@ROTORBARE:
-		Sequence: bare-rotor
-		RequiresCondition: !rotor-chicken
+	# rotor riders: the 4 blade tips show exactly who is aboard (coqs grenadiers first, then Dong Tao)
+	WithIdleOverlay@FLY0:
+		Sequence: fly-g0
+		RequiresCondition: airborne && grenadier-aboard == 0
+	WithIdleOverlay@FLY1:
+		Sequence: fly-g1
+		RequiresCondition: airborne && grenadier-aboard == 1
+	WithIdleOverlay@FLY2:
+		Sequence: fly-g2
+		RequiresCondition: airborne && grenadier-aboard == 2
+	WithIdleOverlay@FLY3:
+		Sequence: fly-g3
+		RequiresCondition: airborne && grenadier-aboard == 3
+	WithIdleOverlay@FLY4:
+		Sequence: fly-g4
+		RequiresCondition: airborne && grenadier-aboard == 4
+	WithIdleOverlay@PARK00:
+		Sequence: park-g0-c0
+		RequiresCondition: !airborne && grenadier-aboard == 0 && rotor-chicken == 0
+	WithIdleOverlay@PARK01:
+		Sequence: park-g0-c1
+		RequiresCondition: !airborne && grenadier-aboard == 0 && rotor-chicken == 1
+	WithIdleOverlay@PARK02:
+		Sequence: park-g0-c2
+		RequiresCondition: !airborne && grenadier-aboard == 0 && rotor-chicken == 2
+	WithIdleOverlay@PARK03:
+		Sequence: park-g0-c3
+		RequiresCondition: !airborne && grenadier-aboard == 0 && rotor-chicken == 3
+	WithIdleOverlay@PARK04:
+		Sequence: park-g0-c4
+		RequiresCondition: !airborne && grenadier-aboard == 0 && rotor-chicken == 4
+	WithIdleOverlay@PARK10:
+		Sequence: park-g1-c0
+		RequiresCondition: !airborne && grenadier-aboard == 1 && rotor-chicken == 0
+	WithIdleOverlay@PARK11:
+		Sequence: park-g1-c1
+		RequiresCondition: !airborne && grenadier-aboard == 1 && rotor-chicken == 1
+	WithIdleOverlay@PARK12:
+		Sequence: park-g1-c2
+		RequiresCondition: !airborne && grenadier-aboard == 1 && rotor-chicken == 2
+	WithIdleOverlay@PARK13:
+		Sequence: park-g1-c3
+		RequiresCondition: !airborne && grenadier-aboard == 1 && rotor-chicken == 3
+	WithIdleOverlay@PARK20:
+		Sequence: park-g2-c0
+		RequiresCondition: !airborne && grenadier-aboard == 2 && rotor-chicken == 0
+	WithIdleOverlay@PARK21:
+		Sequence: park-g2-c1
+		RequiresCondition: !airborne && grenadier-aboard == 2 && rotor-chicken == 1
+	WithIdleOverlay@PARK22:
+		Sequence: park-g2-c2
+		RequiresCondition: !airborne && grenadier-aboard == 2 && rotor-chicken == 2
+	WithIdleOverlay@PARK30:
+		Sequence: park-g3-c0
+		RequiresCondition: !airborne && grenadier-aboard == 3 && rotor-chicken == 0
+	WithIdleOverlay@PARK31:
+		Sequence: park-g3-c1
+		RequiresCondition: !airborne && grenadier-aboard == 3 && rotor-chicken == 1
+	WithIdleOverlay@PARK40:
+		Sequence: park-g4-c0
+		RequiresCondition: !airborne && grenadier-aboard == 4 && rotor-chicken == 0
+	Repairable:
+		RepairActors: dt_afld
 	RenderSprites:
 		Image: dt_chickcopter
 	-SpawnActorOnDeath:

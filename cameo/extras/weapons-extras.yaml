@@ -1,0 +1,31 @@
+# Coq et Conquer for Cameo - extra weapons.
+
+# Musical shock wave of the Arhlélas dance: every 2 beats (110 BPM), damages enemies only.
+DT_ArhlelasQuake:
+	ReloadDelay: 27
+	Range: 4c0
+	ValidTargets: Ground, Water, Air
+	Projectile: InstantHit
+	Warhead@1Dam: SpreadDamage
+		Spread: 1c512
+		Falloff: 100, 60, 30, 0
+		Damage: 9000
+		ValidRelationships: Enemy, Neutral
+		ValidTargets: Ground, Water
+		Versus:
+			None: 100
+			Wood: 60
+			Light: 70
+			Medium: 55
+			Heavy: 40
+			Concrete: 35
+			Brick: 35
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Image: dt_wave
+		Explosions: idle
+		ValidTargets: Ground, Water, Air
+	Warhead@3Shake: ShakeScreen
+		Duration: 8
+		Intensity: 2
+		Multiplier: 1,1

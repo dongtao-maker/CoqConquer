@@ -39,7 +39,7 @@ dt_firecracker:
 	RenderSprites:
 		Image: dt_firecracker
 	Armament:
-		Weapon: DT_FirecrackerAA
+		Weapon: DT_FirecrackerTower
 	SpawnActorsOnSell:
 		ActorTypes: dt_chicken, dt_chicken, dt_chick, dt_farmer
 		GuaranteedActorTypes: dt_chicken

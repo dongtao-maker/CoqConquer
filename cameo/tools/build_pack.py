@@ -134,6 +134,12 @@ open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write('\n'.join(res))
 print('weapons scaled')
 
 # ---- extra fluent texts needed by Red Alert based support powers ----
+_ftl = open(SRC + '/fluent/rules.ftl', encoding='utf-8').read()
+_ftl = _ftl.replace('''        écrase l'infanterie. Poulets proches : +15 % de dégâts.''', '''        écrase l'infanterie. Poulets proches : +15 % de dégâts.
+        Déploiement (avec au moins 2 Dong Tao autour de lui) :
+        il danse sur « Arhlélas » avec tous les poulets proches,
+        et la musique fait trembler le sol chez l'ennemi.''')
+open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(_ftl)
 with open(OUT + '/translations/en.ftl', 'a', encoding='utf-8') as f:
     f.write('''
 ## Coq et Conquer: support power notifications (not present in Cameo)
@@ -143,6 +149,18 @@ notification-abomb-launch-detected = Lancement de super-arme détecté !
 notification-select-target = Choisissez une cible.
 notification-insufficient-power = Électricité insuffisante.
 ''')
+
+# ---- Cameo-only: dance animations, musical wave effect, music ----
+for f in glob.glob('/home/claude/art/dance/*.png'):
+    shutil.copy2(f, OUT + '/files/sprites/')
+shutil.copy2('/tmp/vid/coq_arhlelas.wav', OUT + '/files/sounds/coq_arhlelas.wav')
+seqtxt = open(OUT + '/yaml/sequences.yaml', encoding='utf-8').read()
+for n in ('dt_dongtaorhlelas', 'dt_chicken', 'dt_grenadier', 'dt_chick', 'dt_motherhen', 'dt_dragonrooster'):
+    m = re.search(r'^%s:\n' % n, seqtxt, re.M)
+    assert m, n
+    seqtxt = seqtxt[:m.end()] + '\tdance:\n\t\tFilename: coq_sprites|%s_dance.png\n\t\tLength: 8\n\t\tTick: 136\n' % n + seqtxt[m.end():]
+seqtxt += '\ndt_wave:\n\tidle:\n\t\tFilename: coq_sprites|dt_wave.png\n\t\tLength: 12\n\t\tTick: 60\n\t\tZOffset: 1023\n'
+open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write(seqtxt)
 
 # ---- Cameo draws the world at twice Red Alert's resolution (48 px cells): scale our sprites x2 ----
 lines = open(OUT + '/yaml/sequences.yaml', encoding='utf-8').read().split('\n')
@@ -202,3 +220,16 @@ if blk:
     t = t.replace(blk.group(0), nb)
 open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
 print('acorn volley balanced')
+
+
+# ---- Cameo names its target types Ground / Water / Air (Red Alert: GroundActor / WaterActor / AirborneActor) ----
+t = open(OUT + '/yaml/weapons.yaml', encoding='utf-8').read()
+def _fix_targets(m):
+    items = [x.strip() for x in m.group(2).split(',')]
+    items = [{'GroundActor': 'Ground', 'WaterActor': 'Water', 'AirborneActor': 'Air'}.get(x, x) for x in items]
+    return m.group(1) + ', '.join(dict.fromkeys(items))
+t = re.sub(r'^(\t+(?:Valid|Invalid)Targets: )(.+)$', _fix_targets, t, flags=re.M)
+t += '\n' + open('/home/claude/cameo-port/extras/weapons-extras.yaml', encoding='utf-8').read()
+open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
+shutil.copy2('/home/claude/cameo-port/extras/extras.yaml', OUT + '/yaml/extras.yaml')
+print('target types fixed, extras added')

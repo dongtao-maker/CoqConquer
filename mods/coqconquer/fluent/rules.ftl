@@ -15,7 +15,7 @@ actor-dt-nest =
 actor-dt-firecracker =
     .name = Tour à pétards
     .description =
-        Défense antiaérienne.
+        Défense antiaérienne à longue portée.
           Fort contre : aviation
           Ne peut pas tirer au sol
 
@@ -398,10 +398,10 @@ actor-dt-criminal =
 actor-dt-chickcopter =
     .name = Poulicoptère
     .description =
-        Hélicoptère en bambou soulevé par 4 poulets Đông Tảo
-        attachés au bout des pales. Débarque-les : il ne vole plus !
-        Transporte des poulets ; avec des coqs grenadiers à bord,
-        il bombarde le sol avec des œufs-grenades.
+        Hélicoptère en bambou construit à l'aérodrome.
+        Il ne vole qu'avec exactement 4 passagers (Dong Tao
+        ou coqs grenadiers) attachés au bout des pales.
+        Chaque coq grenadier à bord lâche des œufs-grenades.
           Fort contre : infanterie (avec grenadiers)
           Faible contre : défense antiaérienne
 
@@ -424,8 +424,9 @@ actor-rd-woodtank =
 actor-dt-afld =
     .name = Aéroport de la jungle
     .description =
-        Piste en terre battue et cabane en bambou.
-        Produit le Canon à poulets.
+        Piste en terre battue, cabane en bambou et petit héliport.
+        Produit le Canon à poulets et le Poulicoptère,
+        et répare les Poulicoptères posés sur son héliport.
 
 actor-dt-chickcannon =
     .name = Canon à poulets
