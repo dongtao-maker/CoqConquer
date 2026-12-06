@@ -31,7 +31,7 @@ dt_fact:
 rd_fact:
 	Defaults:
 		Filename: coqconquer|buildings/rd_fact.png
-		Offset: 0,-2
+		Offset: 0,-19
 	idle:
 	damaged-idle:
 		Start: 1
@@ -183,6 +183,34 @@ rd_powr:
 		Offset: 0,0
 	icon:
 		Filename: coqconquer|icons/rd_powr.png
+		Offset: 0,0
+
+rd_bigpowr:
+	Defaults:
+		Filename: coqconquer|buildings/rd_bigpowr.png
+		Offset: 0,-7
+	idle:
+		Length: 8
+		Tick: 90
+	damaged-idle:
+		Start: 8
+		Length: 8
+		Tick: 160
+	dead:
+		Start: 8
+		Tick: 800
+	make:
+		Start: 16
+		Length: 10
+	bib:
+		Filename: bib2.tem
+		TilesetFilenames:
+			SNOW: bib2.sno
+			DESERT: bib2.des
+		Length: *
+		Offset: 0,0
+	icon:
+		Filename: coqconquer|icons/rd_bigpowr.png
 		Offset: 0,0
 
 dt_barr:
@@ -486,7 +514,7 @@ rd_weap:
 rd_oak:
 	Defaults:
 		Filename: coqconquer|buildings/rd_oak.png
-		Offset: 0,-14
+		Offset: 0,-18
 	idle:
 	damaged-idle:
 		Start: 1

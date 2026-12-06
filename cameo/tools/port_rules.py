@@ -83,7 +83,7 @@ B = '^CoqBuilding'
 # actor -> Cameo parents (our own ^DongTaoUnit etc. are kept automatically)
 PARENTS = {
     'dt_fact': [B, '^Conyard'], 'rd_fact': [B, '^Conyard'],
-    'dt_powr': [B, '^PowerPlant'], 'rd_powr': [B, '^PowerPlant'], 'dt_bigpowr': [B, '^PowerPlant'],
+    'dt_powr': [B, '^PowerPlant'], 'rd_powr': [B, '^PowerPlant'], 'dt_bigpowr': [B, '^PowerPlant'], 'rd_bigpowr': [B, '^PowerPlant'],
     'dt_goldmine': [B], 'dt_hatch': [B, '^StoresResources'],
     'dt_afld': [B, '^IsAircraftFactory'], 'rd_oak': [B, '^IsAircraftFactory'],
     'dt_proc': [B, '^Refinery'], 'rd_proc': [B, '^Refinery'],

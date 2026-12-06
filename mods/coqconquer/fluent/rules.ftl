@@ -213,13 +213,20 @@ faction-rodents =
         Héros : Le Grand Siffleur
 
 actor-rd-fact =
-    .name = Grand Terrier
+    .name = Grand Sapin
 
 actor-rd-powr =
     .name = Roue à écureuil
     .description =
         Des écureuils courent dans une roue.
         Fournit de l'énergie.
+
+actor-rd-bigpowr =
+    .name = Grande roue à écureuils
+    .description =
+        Une roue géante où toute une équipe d'écureuils
+        court sans s'arrêter, reliée à une dynamo.
+        Fournit deux fois plus d'énergie que la petite roue.
 
 actor-rd-proc =
     .name = Réserve de noisettes
@@ -344,7 +351,8 @@ actor-rd-mcv =
     .name = Grand Sapin roulant
     .description =
         Un grand sapin sur son traîneau, plein d'écureuils.
-        Se déploie en Grand Terrier.
+        Se déploie : il plante ses racines et reste
+        un sapin immense, le cœur de ta base.
 
 actor-rd-harv =
     .name = Chariot à glands

@@ -11,7 +11,7 @@ Player:
 	BaseBuilderBotModule@rush:
 		ConstructionYardTypes: dt_fact, rd_fact
 		RefineryTypes: dt_proc, rd_proc
-		PowerTypes: dt_powr, dt_bigpowr, rd_powr
+		PowerTypes: dt_powr, dt_bigpowr, rd_powr, rd_bigpowr
 		BarracksTypes: dt_barr, rd_barr
 		VehiclesFactoryTypes: dt_weap, rd_weap
 		ProductionTypes: dt_barr, rd_barr, dt_weap, rd_weap, rd_oak
@@ -35,6 +35,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			rd_bigpowr: 3
 			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
@@ -103,11 +104,11 @@ Player:
 		ConstructionYardTypes: dt_fact, rd_fact
 		AirUnitsTypes: rd_flyingsquirrel, rd_squadron
 		ExcludeFromSquadsTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_kite, dt_chick, rd_scout
-		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
+		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, rd_bigpowr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
 	BaseBuilderBotModule@normal:
 		ConstructionYardTypes: dt_fact, rd_fact
 		RefineryTypes: dt_proc, rd_proc
-		PowerTypes: dt_powr, dt_bigpowr, rd_powr
+		PowerTypes: dt_powr, dt_bigpowr, rd_powr, rd_bigpowr
 		BarracksTypes: dt_barr, rd_barr
 		VehiclesFactoryTypes: dt_weap, rd_weap
 		ProductionTypes: dt_barr, rd_barr, dt_weap, rd_weap, rd_oak
@@ -131,6 +132,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			rd_bigpowr: 3
 			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
@@ -199,11 +201,11 @@ Player:
 		ConstructionYardTypes: dt_fact, rd_fact
 		AirUnitsTypes: rd_flyingsquirrel, rd_squadron
 		ExcludeFromSquadsTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_kite, dt_chick, rd_scout
-		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
+		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, rd_bigpowr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
 	BaseBuilderBotModule@turtle:
 		ConstructionYardTypes: dt_fact, rd_fact
 		RefineryTypes: dt_proc, rd_proc
-		PowerTypes: dt_powr, dt_bigpowr, rd_powr
+		PowerTypes: dt_powr, dt_bigpowr, rd_powr, rd_bigpowr
 		BarracksTypes: dt_barr, rd_barr
 		VehiclesFactoryTypes: dt_weap, rd_weap
 		ProductionTypes: dt_barr, rd_barr, dt_weap, rd_weap, rd_oak
@@ -227,6 +229,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			rd_bigpowr: 3
 			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
@@ -295,11 +298,11 @@ Player:
 		ConstructionYardTypes: dt_fact, rd_fact
 		AirUnitsTypes: rd_flyingsquirrel, rd_squadron
 		ExcludeFromSquadsTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_kite, dt_chick, rd_scout
-		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
+		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, rd_bigpowr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
 	BaseBuilderBotModule@naval:
 		ConstructionYardTypes: dt_fact, rd_fact
 		RefineryTypes: dt_proc, rd_proc
-		PowerTypes: dt_powr, dt_bigpowr, rd_powr
+		PowerTypes: dt_powr, dt_bigpowr, rd_powr, rd_bigpowr
 		BarracksTypes: dt_barr, rd_barr
 		VehiclesFactoryTypes: dt_weap, rd_weap
 		ProductionTypes: dt_barr, rd_barr, dt_weap, rd_weap, rd_oak
@@ -323,6 +326,7 @@ Player:
 			rd_summit: 1
 		BuildingFractions:
 			dt_bigpowr: 3
+			rd_bigpowr: 3
 			dt_afld: 2
 			dt_goldmine: 3
 			dt_proc: 15
@@ -391,4 +395,4 @@ Player:
 		ConstructionYardTypes: dt_fact, rd_fact
 		AirUnitsTypes: rd_flyingsquirrel, rd_squadron
 		ExcludeFromSquadsTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_kite, dt_chick, rd_scout
-		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher
+		ProtectionTypes: dt_harv, rd_harv, dt_mcv, rd_mcv, dt_fact, rd_fact, dt_powr, dt_bigpowr, rd_powr, rd_bigpowr, dt_proc, rd_proc, dt_barr, rd_barr, dt_weap, rd_weap, dt_radar, rd_radar, dt_hatch, dt_temple, rd_cave, dt_altar, rd_summit, rd_oak, dt_nest, dt_firecracker, dt_mortar, rd_perch, rd_conelauncher

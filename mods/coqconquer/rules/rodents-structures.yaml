@@ -34,6 +34,23 @@ rd_powr:
 		ActorTypes: rd_guard, rd_guard, rd_scout, rd_sapper
 		GuaranteedActorTypes: rd_guard
 
+# --- Grande roue a ecureuils (advanced power plant) -----------------
+rd_bigpowr:
+	Inherits: APWR
+	Tooltip:
+		Name: actor-rd-bigpowr.name
+	Buildable:
+		Prerequisites: rd_radar, ~structures.rodents
+		Description: actor-rd-bigpowr.description
+	Power:
+		Amount: 200
+	RenderSprites:
+		Image: rd_bigpowr
+	ProvidesPrerequisite@buildingname:
+	SpawnActorsOnSell:
+		ActorTypes: rd_guard, rd_guard, rd_scout, rd_sapper
+		GuaranteedActorTypes: rd_guard
+
 # --- Reserve de noisettes (refinery + winter stock bonus) ------------
 rd_proc:
 	Inherits: PROC

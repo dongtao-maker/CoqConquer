@@ -182,6 +182,11 @@ rd_barr:
 		Bounds: 2081, 1900, -43, -171
 		DecorationBounds: 2081, 1900, -43, -171
 
+rd_bigpowr:
+	Selectable:
+		Bounds: 3256, 2668, 0, -235
+		DecorationBounds: 3256, 2668, 0, -235
+
 rd_cave:
 	Selectable:
 		Bounds: 3256, 3392, 0, -576
@@ -204,8 +209,8 @@ rd_driller:
 
 rd_fact:
 	Selectable:
-		Bounds: 3256, 2849, 0, -107
-		DecorationBounds: 3256, 2849, 0, -107
+		Bounds: 3211, 4749, -21, -832
+		DecorationBounds: 3211, 4749, -21, -832
 
 rd_flyingsquirrel:
 	Selectable:
@@ -239,8 +244,8 @@ rd_mcv:
 
 rd_oak:
 	Selectable:
-		Bounds: 2171, 3211, 0, -576
-		DecorationBounds: 2171, 3211, 0, -576
+		Bounds: 2171, 3663, 0, -704
+		DecorationBounds: 2171, 3663, 0, -704
 
 rd_perch:
 	Selectable:

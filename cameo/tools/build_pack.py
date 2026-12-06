@@ -34,6 +34,24 @@ def vline(m):
     names = [n.strip() for n in m.group(2).split(',')]
     return m.group(1) + ','.join(('coq_' + n) if n in sounds else n for n in names)
 t = re.sub(r'^(\t\t\w+: )(.+)$', vline, t, flags=re.M)
+# Cameo crashes when a unit asks for a voice its set lacks (e.g. "Poisoned" when gassed):
+# give every set every voice Cameo may ask for, falling back to a sound the set already has.
+ACT = ['Attack', 'Move', 'AttackMove', 'Capture', 'Repair', 'Demolish', 'Build', 'Harvest', 'Kill', 'Feedback', 'PsyCrush']
+DIE = ['Death', 'Burned', 'Zapped', 'Poisoned', 'Virus']
+out = []
+for blk in re.split(r'\n(?=\S)', t):
+    keys = dict(re.findall(r'^\t\t(\w+): (.+)$', blk, flags=re.M))
+    if not keys:
+        out.append(blk); continue
+    first = next(iter(keys.values()))
+    add = {}
+    sel = keys.get('Select', first); act = keys.get('Action', sel); die = keys.get('Die', act)
+    for k, v in [('Select', sel), ('Action', act), ('Die', die)] + [(k, act) for k in ACT] + [(k, die) for k in DIE]:
+        if k not in keys and k not in add:
+            add[k] = v
+    blk = blk.rstrip('\n') + ''.join('\n\t\t%s: %s' % kv for kv in add.items()) + '\n'
+    out.append(blk)
+t = '\n'.join(out)
 open(OUT + '/yaml/voices.yaml', 'w', encoding='utf-8').write(t)
 
 # weapons
