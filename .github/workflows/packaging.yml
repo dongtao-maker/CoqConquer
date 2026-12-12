@@ -180,7 +180,10 @@ jobs:
         run: |
           unzip -o -q ../cameo/coqconquer-cameo-kit.zip -d .
           sed -i 's/^PACKAGING_INSTALLER_NAME=.*/PACKAGING_INSTALLER_NAME="CoqConquer-Cameo"/' mod.config
-          sed -i 's/^PACKAGING_DISPLAY_NAME=.*/PACKAGING_DISPLAY_NAME="Cameo - Coq et Conquer"/' mod.config
+          sed -i 's/^PACKAGING_DISPLAY_NAME=.*/PACKAGING_DISPLAY_NAME="Coq et Conquer (Cameo)"/' mod.config
+          cp ../packaging/artwork/icon_*.png packaging/artwork/
+          sed -i 's|\$DESKTOP\\OpenRA - \${PACKAGING_DISPLAY_NAME}.lnk|$DESKTOP\\${PACKAGING_DISPLAY_NAME}.lnk|g' packaging/windows/buildpackage.nsi
+          grep -n 'DESKTOP' packaging/windows/buildpackage.nsi
           sed -i 's/^PACKAGING_WINDOWS_LAUNCHER_NAME=.*/PACKAGING_WINDOWS_LAUNCHER_NAME="CameoCoqConquer"/' mod.config
           sed -i 's/^PACKAGING_WINDOWS_INSTALL_DIR_NAME=.*/PACKAGING_WINDOWS_INSTALL_DIR_NAME="Cameo Coq et Conquer"/' mod.config
           sed -i 's/^PACKAGING_WINDOWS_REGISTRY_KEY=.*/PACKAGING_WINDOWS_REGISTRY_KEY="CameoCoqConquer"/' mod.config
