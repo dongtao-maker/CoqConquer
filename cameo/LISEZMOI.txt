@@ -1,4 +1,4 @@
-﻿Coq et Conquer 1.3 dans Cameo
+﻿Coq et Conquer 1.4 dans Cameo
 =============================
 
 Ce dossier ajoute les Dong Tao et la Ligue des Rongeurs dans Cameo,
@@ -13,7 +13,8 @@ Première installation
    (il télécharge Cameo puis ajoute nos factions dans C:\Jeux\Cameo-CoqConquer).
 3. Dans C:\Jeux\Cameo-CoqConquer : double-clique sur make.cmd,
    tape « all » puis Entrée, et attends la fin (plusieurs minutes).
-4. Pour jouer : double-clique sur JOUER-Cameo.cmd.
+4. Pour jouer : raccourci « Cameo - Coq et Conquer » sur le Bureau
+   (ou JOUER-Cameo.cmd dans ce dossier).
    Au premier lancement, Cameo propose de télécharger les fichiers des jeux
    d'origine : accepte.
 5. Dans le salon de partie, choisis la faction « Dong Tao » ou

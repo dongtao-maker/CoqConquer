@@ -33,11 +33,14 @@ echo Etape 2/2 : ajout des Dong Tao et des Rongeurs dans Cameo...
 tar -xf "%KIT%" -C "%DEST%"
 if errorlevel 1 goto err
 echo.
+echo Creation du raccourci "Cameo - Coq et Conquer" sur le Bureau...
+powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Cameo - Coq et Conquer.lnk'); $s.TargetPath='%DEST%\launch-game.cmd'; $s.WorkingDirectory='%DEST%'; $s.Save()"
+echo.
 echo ==================================================
 echo   Termine ! Cameo est dans : %DEST%
 echo ==================================================
-echo Ensuite : double-clique sur make.cmd dans ce dossier,
-echo puis sur launch-game.cmd.
+echo Ensuite : double-clique sur make.cmd dans ce dossier, tape all puis Entree.
+echo Quand c'est fini, lance le jeu avec le raccourci "Cameo - Coq et Conquer" du Bureau.
 echo.
 explorer "%DEST%"
 pause

@@ -29,7 +29,7 @@ jobs:
           gh release view "${TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
           gh release create "${TAG}" --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "Coq et Conquer ${TAG}" \
-            --notes "Windows : CoqConquer-...-x64.exe (installateur). Linux : CoqConquer-...-x86_64.AppImage. Mac : CoqConquer-....dmg (clic droit > Ouvrir au premier lancement)."
+            --notes "Windows : CoqConquer-...-x64.exe (installateur). Linux : CoqConquer-...-x86_64.AppImage. Mac : CoqConquer-....dmg (clic droit > Ouvrir au premier lancement). Version Cameo (Dong Tao et Rongeurs dans Cameo, Windows) : CoqConquer-...-Cameo.zip, lire LISEZMOI.txt dedans."
 
   linux:
     name: Linux AppImages
@@ -128,3 +128,22 @@ jobs:
         shell: bash
         run: |
           gh release upload --clobber "${GIT_TAG}" build/windows/*
+
+  cameo:
+    name: Cameo version (zip)
+    needs: release
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+
+      - name: Package and upload the Cameo version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="$(tr -d '[:space:]' < RELEASE_VERSION)"; fi
+          DIR="CoqConquer-${TAG}-Cameo"
+          mkdir -p "build/${DIR}"
+          cp cameo/INSTALLER-dans-Cameo.cmd cameo/METTRE-A-JOUR-et-JOUER.cmd cameo/JOUER-Cameo.cmd cameo/LISEZMOI.txt cameo/coqconquer-cameo-kit.zip "build/${DIR}/"
+          (cd build && zip -qr "${DIR}.zip" "${DIR}")
+          gh release upload --clobber "${TAG}" "build/${DIR}.zip" --repo "${{ github.repository }}"
