@@ -29,7 +29,7 @@ jobs:
           gh release view "${TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
           gh release create "${TAG}" --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "Coq et Conquer ${TAG}" \
-            --notes "Windows : CoqConquer-...-x64.exe = Coq et Conquer dans Cameo (installateur ; icone Coq et Conquer (Cameo) sur le Bureau). Jeu autonome : CoqConquer-Autonome-...-x64.exe (Windows), CoqConquer-...-x86_64.AppImage (Linux), CoqConquer-....dmg (Mac)."
+            --notes "Coq et Conquer dans Cameo : CoqConquer-...-x64.exe (Windows, icone Coq et Conquer (Cameo) sur le Bureau), CoqConquer-....dmg (Mac, clic droit > Ouvrir au premier lancement), CoqConquer-...-x86_64.AppImage (Linux). Jeu autonome : fichiers CoqConquer-Autonome-..."
 
   linux:
     name: Linux AppImages
@@ -59,6 +59,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
+          for f in build/linux/CoqConquer-*; do mv "$f" "${f/CoqConquer-/CoqConquer-Autonome-}"; done
           gh release upload --clobber "${GIT_TAG}" build/linux/*
 
   macos:
@@ -95,6 +96,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
+          for f in build/macos/CoqConquer-*; do mv "$f" "${f/CoqConquer-/CoqConquer-Autonome-}"; done
           gh release upload --clobber "${GIT_TAG}" build/macos/*
 
   windows:
@@ -179,18 +181,7 @@ jobs:
           sudo apt-get install -y nsis wine64
 
       - name: Add Dong Tao and Rodents to Cameo
-        working-directory: cameo-src
-        run: |
-          unzip -o -q ../cameo/coqconquer-cameo-kit.zip -d .
-          sed -i 's/^PACKAGING_INSTALLER_NAME=.*/PACKAGING_INSTALLER_NAME="CoqConquer"/' mod.config
-          sed -i 's/^PACKAGING_DISPLAY_NAME=.*/PACKAGING_DISPLAY_NAME="Coq et Conquer (Cameo)"/' mod.config
-          cp ../packaging/artwork/icon_*.png packaging/artwork/
-          sed -i 's|\$DESKTOP\\OpenRA - \${PACKAGING_DISPLAY_NAME}.lnk|$DESKTOP\\${PACKAGING_DISPLAY_NAME}.lnk|g' packaging/windows/buildpackage.nsi
-          grep -n 'DESKTOP' packaging/windows/buildpackage.nsi
-          sed -i 's/^PACKAGING_WINDOWS_LAUNCHER_NAME=.*/PACKAGING_WINDOWS_LAUNCHER_NAME="CameoCoqConquer"/' mod.config
-          sed -i 's/^PACKAGING_WINDOWS_INSTALL_DIR_NAME=.*/PACKAGING_WINDOWS_INSTALL_DIR_NAME="Cameo Coq et Conquer"/' mod.config
-          sed -i 's/^PACKAGING_WINDOWS_REGISTRY_KEY=.*/PACKAGING_WINDOWS_REGISTRY_KEY="CameoCoqConquer"/' mod.config
-          grep -E '^PACKAGING_(INSTALLER|DISPLAY|WINDOWS)' mod.config
+        run: bash cameo/prepare-cameo.sh cameo-src
 
       - name: Package Installer
         working-directory: cameo-src
@@ -205,3 +196,89 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload --clobber "${TAG}" cameo-src/build/windows/CoqConquer-${TAG}-x64.exe --repo "${{ github.repository }}"
+
+  cameo-linux:
+    name: Cameo version (Linux AppImage)
+    needs: release
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+
+      - name: Clone Cameo (tested version)
+        uses: actions/checkout@v6
+        with:
+          repository: cameo-mod/Cameo-mod
+          ref: 208f57b6677a20a40a15fdf323eaea224b60ab4d
+          path: cameo-src
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Prepare Environment
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="$(tr -d '[:space:]' < RELEASE_VERSION)"; fi
+          echo "TAG=${TAG}" >> ${GITHUB_ENV}
+          sudo apt-get update
+          sudo apt-get install -y libfuse2 zsync desktop-file-utils
+
+      - name: Add Dong Tao and Rodents to Cameo
+        run: bash cameo/prepare-cameo.sh cameo-src
+
+      - name: Package
+        working-directory: cameo-src
+        run: |
+          make engine
+          mkdir -p build/linux
+          ./packaging/linux/buildpackage.sh "${TAG}" "${PWD}/build/linux"
+          ls -la build/linux
+
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload --clobber "${TAG}" cameo-src/build/linux/* --repo "${{ github.repository }}"
+
+  cameo-macos:
+    name: Cameo version (macOS Disk Image)
+    needs: release
+    runs-on: macos-14
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+
+      - name: Clone Cameo (tested version)
+        uses: actions/checkout@v6
+        with:
+          repository: cameo-mod/Cameo-mod
+          ref: 208f57b6677a20a40a15fdf323eaea224b60ab4d
+          path: cameo-src
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Prepare Environment
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="$(tr -d '[:space:]' < RELEASE_VERSION)"; fi
+          echo "TAG=${TAG}" >> ${GITHUB_ENV}
+
+      - name: Add Dong Tao and Rodents to Cameo
+        run: bash cameo/prepare-cameo.sh cameo-src
+
+      - name: Package
+        working-directory: cameo-src
+        run: |
+          make engine
+          mkdir -p build/macos
+          ./packaging/macos/buildpackage.sh "${TAG}" "${PWD}/build/macos"
+          ls -la build/macos
+
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload --clobber "${TAG}" cameo-src/build/macos/* --repo "${{ github.repository }}"
