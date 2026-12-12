@@ -29,7 +29,7 @@ jobs:
           gh release view "${TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
           gh release create "${TAG}" --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "Coq et Conquer ${TAG}" \
-            --notes "Windows : CoqConquer-...-x64.exe (installateur). Linux : CoqConquer-...-x86_64.AppImage. Mac : CoqConquer-....dmg (clic droit > Ouvrir au premier lancement). Version Cameo (Dong Tao et Rongeurs dans Cameo, Windows) : CoqConquer-Cameo-...-x64.exe (installateur). Pour les bricoleurs : CoqConquer-...-Cameo.zip."
+            --notes "Windows : CoqConquer-...-x64.exe = Coq et Conquer dans Cameo (installateur ; icone Coq et Conquer (Cameo) sur le Bureau). Jeu autonome : CoqConquer-Autonome-...-x64.exe (Windows), CoqConquer-...-x86_64.AppImage (Linux), CoqConquer-....dmg (Mac)."
 
   linux:
     name: Linux AppImages
@@ -127,6 +127,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
+          # Windows: the main "CoqConquer-<version>-x64.exe" is the Cameo version (see cameo-windows);
+          # the standalone game is published as "CoqConquer-Autonome-...".
+          for f in build/windows/CoqConquer-*; do mv "$f" "${f/CoqConquer-/CoqConquer-Autonome-}"; done
           gh release upload --clobber "${GIT_TAG}" build/windows/*
 
   cameo:
@@ -179,7 +182,7 @@ jobs:
         working-directory: cameo-src
         run: |
           unzip -o -q ../cameo/coqconquer-cameo-kit.zip -d .
-          sed -i 's/^PACKAGING_INSTALLER_NAME=.*/PACKAGING_INSTALLER_NAME="CoqConquer-Cameo"/' mod.config
+          sed -i 's/^PACKAGING_INSTALLER_NAME=.*/PACKAGING_INSTALLER_NAME="CoqConquer"/' mod.config
           sed -i 's/^PACKAGING_DISPLAY_NAME=.*/PACKAGING_DISPLAY_NAME="Coq et Conquer (Cameo)"/' mod.config
           cp ../packaging/artwork/icon_*.png packaging/artwork/
           sed -i 's|\$DESKTOP\\OpenRA - \${PACKAGING_DISPLAY_NAME}.lnk|$DESKTOP\\${PACKAGING_DISPLAY_NAME}.lnk|g' packaging/windows/buildpackage.nsi
@@ -201,4 +204,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload --clobber "${TAG}" cameo-src/build/windows/CoqConquer-Cameo-${TAG}-x64.exe --repo "${{ github.repository }}"
+          gh release upload --clobber "${TAG}" cameo-src/build/windows/CoqConquer-${TAG}-x64.exe --repo "${{ github.repository }}"
