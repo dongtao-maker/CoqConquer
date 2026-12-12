@@ -1,4 +1,4 @@
-﻿Coq et Conquer 1.4 dans Cameo
+﻿Coq et Conquer dans Cameo   
 =============================
 
 Ce dossier ajoute les Dong Tao et la Ligue des Rongeurs dans Cameo,
