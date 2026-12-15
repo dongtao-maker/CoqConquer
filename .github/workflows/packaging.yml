@@ -26,10 +26,53 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="$(tr -d '[:space:]' < RELEASE_VERSION)"; fi
-          gh release view "${TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
-          gh release create "${TAG}" --repo "${{ github.repository }}" --target "${{ github.sha }}" \
-            --title "Coq et Conquer ${TAG}" \
-            --notes "Coq et Conquer dans Cameo : CoqConquer-...-x64.exe (Windows, icone Coq et Conquer (Cameo) sur le Bureau), CoqConquer-....dmg (Mac, clic droit > Ouvrir au premier lancement), CoqConquer-...-x86_64.AppImage (Linux). Jeu autonome : fichiers CoqConquer-Autonome-..."
+          OWNER="${GITHUB_REPOSITORY_OWNER}"; REPO="${GITHUB_REPOSITORY#*/}"
+          cat > notes.md <<EOF
+          ## Coq et Conquer ${TAG}
+
+          | Appareil | Fichier à télécharger |
+          |---|---|
+          | **Windows** | \`CoqConquer-${TAG}-x64.exe\` : installe le jeu et met l'icône « Coq et Conquer (Cameo) » sur le Bureau |
+          | **Mac** | \`CoqConquer-${TAG}.dmg\` : au premier lancement, clic droit sur l'appli puis « Ouvrir » |
+          | **Linux** | \`CoqConquer-${TAG}-x86_64.AppImage\` : rends-le exécutable puis double-clique |
+          | **Android (tactile)** | \`CoqConquer-${TAG}-Android.apk\` : ouvre-le sur le téléphone et autorise l'installation |
+          | **iPhone / iPad (tactile)** | ouvre https://${OWNER}.github.io/${REPO}/ dans Safari, puis Partager > « Sur l'écran d'accueil » |
+
+          Les versions Windows, Mac et Linux sont Coq et Conquer dans Cameo. Les versions Android et iPhone sont l'édition tactile : les mêmes factions, faites pour jouer au doigt, contre l'ordinateur ou à deux avec un code.
+
+          Autres fichiers : \`CoqConquer-${TAG}-Cameo.zip\` (kit à ajouter à un Cameo existant) et \`CoqConquer-Autonome-...\` (l'ancien jeu autonome, sans Cameo).
+          EOF
+          sed -i 's/^          //' notes.md
+          if gh release view "${TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --repo "${{ github.repository }}" --notes-file notes.md
+          else
+            gh release create "${TAG}" --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Coq et Conquer ${TAG}" --notes-file notes.md
+          fi
+
+  android:
+    name: Android APK (touch edition)
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build and upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="$(tr -d '[:space:]' < RELEASE_VERSION)"; fi
+          mkdir -p mobile/android/app/src/main/assets
+          cp -r mobile/www mobile/android/app/src/main/assets/www
+          export APP_VERSION_NAME="${TAG}" APP_VERSION_CODE="$((1000 + GITHUB_RUN_NUMBER))"
+          gradle -p mobile/android --no-daemon assembleRelease
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk "CoqConquer-${TAG}-Android.apk"
+          gh release upload --clobber "${TAG}" "CoqConquer-${TAG}-Android.apk"
 
   linux:
     name: Linux AppImages
