@@ -1,0 +1,107 @@
+# Coq et Conquer 1.7 (Cameo): weapons of the new units. Versus tables come from balance17 (rebalance17.py).
+
+DT_FireworkRocket:
+	ValidTargets: Ground, Water, Air
+	ReloadDelay: 56
+	Range: 6c512
+	Report: coq_crackers.wav
+	Projectile: Missile
+		Speed: 341
+		Image: DRAGON
+		HorizontalRateOfTurn: 40
+		RangeLimit: 8c0
+		Inaccuracy: 128
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Ground, Water, Air
+		Spread: 128
+		Damage: 16000
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		ValidTargets: Ground, Water, Air
+		Explosions: small_explosion
+		ImpactSounds: coq_crackers.wav
+
+DT_RocketPod:
+	ValidTargets: Ground, Water
+	ReloadDelay: 60
+	Burst: 2
+	BurstDelays: 8
+	Range: 7c0
+	Report: coq_crackers.wav
+	Projectile: Missile
+		Speed: 384
+		Image: DRAGON
+		HorizontalRateOfTurn: 32
+		RangeLimit: 9c0
+		Inaccuracy: 128
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Ground, Water
+		Spread: 128
+		Damage: 15000
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		ValidTargets: Ground, Water, Air
+		Explosions: small_explosion
+		ImpactSounds: coq_crackers.wav
+
+RD_LogThrow:
+	ValidTargets: Ground, Water, Air
+	ReloadDelay: 56
+	Range: 6c0
+	Report: coq_sling.wav
+	Projectile: Missile
+		Speed: 300
+		Image: rd_hazelnut
+		HorizontalRateOfTurn: 32
+		RangeLimit: 8c0
+		Inaccuracy: 128
+		Shadow: true
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Ground, Water, Air
+		Spread: 128
+		Damage: 16000
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		ValidTargets: Ground, Water, Air
+		Explosions: piffs
+		ImpactSounds: coq_walnut.wav
+
+RD_NutFlak:
+	ValidTargets: Air
+	ReloadDelay: 12
+	Burst: 2
+	BurstDelays: 3
+	Range: 8c0
+	Report: coq_nutspit.wav
+	Projectile: Bullet
+		Speed: 1c0
+		Image: rd_hazelnut
+		Blockable: false
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Air
+		Spread: 192
+		Damage: 9000
+		DamageTypes: ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		ValidTargets: Air, Ground, Water
+		Explosions: small_explosion_air
+
+RD_PineBolt:
+	ValidTargets: Air
+	ReloadDelay: 24
+	Burst: 2
+	BurstDelays: 6
+	Range: 10c0
+	Report: coq_sling.wav
+	Projectile: Bullet
+		Speed: 1c0
+		Image: rd_hazelnut
+		Blockable: false
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Air
+		Spread: 192
+		Damage: 12000
+		DamageTypes: ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		ValidTargets: Air, Ground, Water
+		Explosions: small_explosion_air

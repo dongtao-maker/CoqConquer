@@ -1,0 +1,264 @@
+# Coq et Conquer 1.7: new units (Cameo)
+
+dt_rocketrooster:
+	Defaults:
+		Filename: coqconquer|units/dt_rocketrooster.png
+	stand:
+		Facings: 8
+	stand2:
+		Facings: 8
+	parachute:
+		Start: 4
+	run:
+		Start: 8
+		Length: 6
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	heal:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	throw:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	prone-stand:
+		Start: 88
+		Facings: 8
+	prone-stand2:
+		Start: 88
+		Facings: 8
+	prone-run:
+		Start: 96
+		Length: 4
+		Facings: 8
+		Tick: 100
+	liedown:
+		Start: 128
+		Length: 2
+		Facings: 8
+	standup:
+		Start: 144
+		Length: 2
+		Facings: 8
+	prone-shoot:
+		Start: 160
+		Length: 4
+		Facings: 8
+		Tick: 80
+	prone-throw:
+		Start: 160
+		Length: 4
+		Facings: 8
+		Tick: 80
+	idle:
+		Start: 192
+		Length: 6
+		Tick: 120
+	idle1:
+		Start: 192
+		Length: 6
+		Tick: 120
+	idle2:
+		Start: 198
+		Length: 6
+		Tick: 120
+	die1:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die2:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die3:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die4:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die5:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die6:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die-crushed:
+		Start: 211
+		Length: 1
+		Tick: 800
+	icon:
+		Filename: coqconquer|icons/dt_rocketrooster.png
+
+rd_beaver:
+	Defaults:
+		Filename: coqconquer|units/rd_beaver.png
+	stand:
+		Facings: 8
+	stand2:
+		Facings: 8
+	parachute:
+		Start: 4
+	run:
+		Start: 8
+		Length: 6
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	heal:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	throw:
+		Start: 56
+		Length: 4
+		Facings: 8
+		Tick: 80
+	prone-stand:
+		Start: 88
+		Facings: 8
+	prone-stand2:
+		Start: 88
+		Facings: 8
+	prone-run:
+		Start: 96
+		Length: 4
+		Facings: 8
+		Tick: 100
+	liedown:
+		Start: 128
+		Length: 2
+		Facings: 8
+	standup:
+		Start: 144
+		Length: 2
+		Facings: 8
+	prone-shoot:
+		Start: 160
+		Length: 4
+		Facings: 8
+		Tick: 80
+	prone-throw:
+		Start: 160
+		Length: 4
+		Facings: 8
+		Tick: 80
+	idle:
+		Start: 192
+		Length: 6
+		Tick: 120
+	idle1:
+		Start: 192
+		Length: 6
+		Tick: 120
+	idle2:
+		Start: 198
+		Length: 6
+		Tick: 120
+	die1:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die2:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die3:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die4:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die5:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die6:
+		Start: 204
+		Length: 8
+		Tick: 80
+	die-crushed:
+		Start: 211
+		Length: 1
+		Tick: 800
+	icon:
+		Filename: coqconquer|icons/rd_beaver.png
+
+dt_rocketcart:
+	Defaults:
+		Filename: coqconquer|units/dt_rocketcart.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: coqconquer|icons/dt_rocketcart.png
+
+rd_nutflak:
+	Defaults:
+		Filename: coqconquer|units/rd_nutflak.png
+	idle:
+		Facings: 32
+	turret:
+		Start: 32
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: coqconquer|icons/rd_nutflak.png
+
+rd_pinetower:
+	Defaults:
+		Filename: coqconquer|buildings/rd_pinetower.png
+		Offset: 0,-24
+	idle:
+	dead:
+		Start: 0
+		Tick: 800
+	make:
+		Start: 1
+		Length: 10
+	turret:
+		Start: 11
+		Facings: 32
+	recoil:
+		Start: 43
+		Facings: 32
+	damaged-turret:
+		Start: 75
+		Facings: 32
+	damaged-recoil:
+		Start: 107
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	bib:
+		Filename: mbAGUN.tem
+		TilesetFilenames:
+			SNOW: mbAGUN.sno
+			DESERT: mbAGUN.des
+		Offset: 0,0
+	icon:
+		Filename: coqconquer|icons/rd_pinetower.png
+		Offset: 0,0

@@ -55,6 +55,7 @@ Player:
 			dt_mortar: 15
 			rd_conelauncher: 15
 			dt_firecracker: 10
+			rd_pinetower: 10
 	UnitBuilderBotModuleCA@generic:
 		UnitDelays:
 			dt_mcv: 5000
@@ -83,8 +84,8 @@ Player:
 			dt_chickcopter: 5
 			rd_flyingsquirrel: 5
 			rd_squadron: 5
-			dt_dragonrooster: 5
-			rd_driller: 5
+			dt_dragonrooster: 3
+			rd_driller: 2
 			dt_dongtaorhlelas: 1
 			dt_schweppes: 1
 			rd_greatwhistler: 1
@@ -96,7 +97,14 @@ Player:
 			rd_sapper: 1
 			dt_ricetruck: 1
 			rd_ram: 1
+			dt_rocketrooster: 3
+			rd_beaver: 3
+			dt_rocketcart: 3
+			rd_nutflak: 1
 		UnitLimits:
+			dt_chick: 2
+			rd_scout: 2
+			rd_nutflak: 4
 			dt_harv: 20
 			rd_harv: 20
 			dt_motherhen: 5

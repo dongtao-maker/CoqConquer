@@ -1,0 +1,229 @@
+# Coq et Conquer 1.7 (Cameo): new units.
+
+# --- Coq-fusée: anti-tank chicken with a bamboo firework tube (also hits aircraft) ---
+dt_rocketrooster:
+	Inherits: ^CoqInfantry
+	Inherits@1: ^DongTaoUnit
+	Inherits@2: ^DongTaoChicken
+	Inherits@3: ^AutoTargetAllAssaultMove
+	Inherits@4: ^GainsExperienceRA
+	Selectable:
+		Bounds: 768, 853, 0, -256
+		DecorationBounds: 512, 768, 0, -341
+	Health:
+		HP: 17000
+	Armor:
+		Type: None
+	RevealsShroud:
+		Range: 5c0
+	Mobile:
+		Speed: 50
+		Locomotor: foot
+	Valued:
+		Cost: 450
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	Buildable:
+		Queue: Infantry, RAInfantry
+		BuildPaletteOrder: 35
+		Prerequisites: ~infantry.dongtao
+		Description: actor-dt-rocketrooster.description
+	Tooltip:
+		Name: actor-dt-rocketrooster.name
+	Armament:
+		Weapon: DT_FireworkRocket
+		LocalOffset: 300,-120,520
+	AttackFrontal:
+	RenderSprites:
+		Image: dt_rocketrooster
+		PlayerPalette: player_rgba
+	Armament@GARRISONED:
+		Name: garrisoned
+		Weapon: DT_FireworkRocket
+	Voiced:
+		VoiceSet: ChickenVoice
+	Passenger:
+		CargoType: ChickenRider
+
+# --- Pousse-pousse à fusées: fast tank destroyer ---
+dt_rocketcart:
+	Inherits: ^CoqVehicle
+	Inherits@1: ^DongTaoUnit
+	Inherits@2: ^AutoTargetGroundAssaultMove
+	Inherits@3: ^GainsExperienceRA
+	Selectable:
+		Bounds: 1024, 1024
+	Mobile:
+		Locomotor: wheeled
+		TurnSpeed: 24
+		Speed: 105
+	Valued:
+		Cost: 900
+	Health:
+		HP: 60000
+	Armor:
+		Type: Light
+	RevealsShroud:
+		Range: 7c0
+	Buildable:
+		Queue: Vehicle, RAVehicle
+		BuildPaletteOrder: 45
+		Prerequisites: ~vehicles.dongtao
+		Description: actor-dt-rocketcart.description
+	Tooltip:
+		Name: actor-dt-rocketcart.name
+	Armament:
+		Weapon: DT_RocketPod
+		LocalOffset: 300,0,500
+	AttackFrontal:
+		FacingTolerance: 64
+	RenderSprites:
+		Image: dt_rocketcart
+		PlayerPalette: player_rgba
+	Voiced:
+		VoiceSet: DongTaoVehicleVoice
+
+# --- Castor bûcheron: anti-tank beaver, throws sharpened logs (also at aircraft) ---
+rd_beaver:
+	Inherits: ^CoqInfantry
+	Inherits@1: ^RodentUnit
+	Inherits@2: ^Burrows
+	Inherits@3: ^AutoTargetAllAssaultMove
+	Inherits@4: ^GainsExperienceRA
+	Selectable:
+		Bounds: 768, 853, 0, -256
+		DecorationBounds: 512, 768, 0, -341
+	Health:
+		HP: 18000
+	Armor:
+		Type: None
+	RevealsShroud:
+		Range: 5c0
+	Mobile:
+		Speed: 48
+		Locomotor: foot
+	Valued:
+		Cost: 450
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	Buildable:
+		Queue: Infantry, RAInfantry
+		BuildPaletteOrder: 35
+		Prerequisites: ~infantry.rodents
+		Description: actor-rd-beaver.description
+	Tooltip:
+		Name: actor-rd-beaver.name
+	Armament:
+		Weapon: RD_LogThrow
+		LocalOffset: 200,0,700
+	AttackFrontal:
+	RenderSprites:
+		Image: rd_beaver
+		PlayerPalette: player_rgba
+	Armament@GARRISONED:
+		Name: garrisoned
+		Weapon: RD_LogThrow
+	Voiced:
+		VoiceSet: MarmotVoice
+
+# --- Lance-noisettes antiaérien: the Rodents' anti-air vehicle ---
+rd_nutflak:
+	Inherits: ^CoqTank
+	Inherits@1: ^AutoTargetAllAssaultMove
+	Inherits@2: ^RodentUnit
+	Inherits@3: ^GainsExperienceRA
+	Selectable:
+		Bounds: 1024, 1024
+	Mobile:
+		Locomotor: wheeled
+		TurnSpeed: 24
+		Speed: 100
+	Buildable:
+		Queue: Vehicle, RAVehicle
+		BuildPaletteOrder: 50
+		Prerequisites: ~vehicles.rodents
+		Description: actor-rd-nutflak.description
+	Valued:
+		Cost: 900
+	Health:
+		HP: 55000
+	Armor:
+		Type: Medium
+	RevealsShroud:
+		Range: 8c0
+	Turreted:
+		TurnSpeed: 40
+	Armament:
+		Weapon: RD_NutFlak
+		LocalOffset: 700,180,700, 700,-180,700
+		MuzzleSequence: muzzle
+	AttackTurreted:
+	WithMuzzleOverlay:
+	WithSpriteTurret:
+	Tooltip:
+		Name: actor-rd-nutflak.name
+	RenderSprites:
+		Image: rd_nutflak
+		PlayerPalette: player_rgba
+	Voiced:
+		VoiceSet: RodentVehicleVoice
+
+# --- Sapin vigie: the Rodents' anti-air defence (squirrel crossbow at the top of a fir) ---
+rd_pinetower:
+	Inherits: ^CoqDefense
+	Inherits@1: ^AntiAirDefenseTemplate
+	Inherits@2: ^AutoTargetAir
+	Inherits@3: ^GainsExperienceRABuilding
+	HitShape:
+		UseTargetableCellsOffsets: true
+		Type: Rectangle
+			TopLeft: -512, -512
+			BottomRight: 512, 512
+	Selectable:
+		Bounds: 1024, 1024
+		DecorationBounds: 1024, 1365, 0, -170
+	Building:
+		Dimensions: 1,1
+		Footprint: x
+	Buildable:
+		Queue: Defence, RADefence
+		BuildPaletteOrder: 90
+		Prerequisites: rd_radar, ~structures.rodents
+		Description: actor-rd-pinetower.description
+	Valued:
+		Cost: 700
+	Health:
+		HP: 75000
+	Armor:
+		Type: Heavy
+	RevealsShroud:
+		MinRange: 5c0
+		Range: 8c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 5c0
+	Turreted:
+		TurnSpeed: 60
+		InitialFacing: 832
+		RealignDelay: -1
+		RequiresCondition: !build-incomplete
+	WithSpriteTurret:
+		RequiresCondition: !build-incomplete
+		Recoils: false
+	Armament:
+		Weapon: RD_PineBolt
+		LocalOffset: 400,0,1100
+		MuzzleSequence: muzzle
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+	WithMuzzleOverlay:
+	Power:
+		Amount: -50
+	Tooltip:
+		Name: actor-rd-pinetower.name
+	RenderSprites:
+		Image: rd_pinetower
+		PlayerPalette: player_rgba
+	SpawnActorsOnSell:
+		ActorTypes: rd_guard, rd_guard, rd_scout, rd_sapper
+		GuaranteedActorTypes: rd_guard

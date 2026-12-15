@@ -26,7 +26,14 @@ for f in ('units', 'vehicles', 'buildings'):
     t = re.sub(r'coqconquer\|(units|buildings)/', 'coq_sprites|', t)
     t = re.sub(r'coqconquer\|icons/', 'coq_icons|', t)
     seq.append('# ---- from %s.yaml ----\n' % f + t)
+_n17 = open('/home/claude/art/new17/sequences.yaml', encoding='utf-8').read()
+_n17 = re.sub(r'coqconquer\|(units|buildings)/', 'coq_sprites|', _n17)
+_n17 = re.sub(r'coqconquer\|icons/', 'coq_icons|', _n17)
+seq.append('# ---- 1.7 new units ----\n' + _n17)
 open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write('\n'.join(seq))
+for _d, _t in (('units', 'sprites'), ('buildings', 'sprites'), ('icons', 'icons')):
+    for f in glob.glob('/home/claude/art/new17/%s/*.png' % _d):
+        shutil.copy2(f, OUT + '/files/%s/' % _t)
 
 # voices: entries are bare names with DefaultVariant .wav
 t = open(SRC + '/audio/voices.yaml', encoding='utf-8').read()
@@ -262,3 +269,135 @@ t = t.replace(blk, nb)
 open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
 print('chicken cannon: range 512c0')
 print('target types fixed, extras added')
+
+# ---- Cameo death types go up to die8 (die7 = electricity, e.g. Tesla): an infantry image
+# lacking one crashes the game for everyone in the match. Copy die1 into the missing ones. ----
+lines = open(OUT + '/yaml/sequences.yaml', encoding='utf-8').read().split('\n')
+out, i, added = [], 0, 0
+while i < len(lines):
+    l = lines[i]
+    if l and not l[0].isspace() and l.rstrip().endswith(':'):
+        j = i + 1
+        while j < len(lines) and (not lines[j] or lines[j][0].isspace()):
+            j += 1
+        block = lines[i:j]
+        names = {b.strip()[:-1].split(':')[0] for b in block if re.match(r'^\t[^\t#]', b)}
+        names = {re.match(r'^\t([^:\t]+):', b).group(1) for b in block if re.match(r'^\t[^\t#][^:]*:', b)}
+        # body of die1
+        d1 = None
+        for k, b in enumerate(block):
+            if re.match(r'^\tdie1:', b):
+                e = k + 1
+                while e < len(block) and block[e].startswith('\t\t'):
+                    e += 1
+                d1 = block[k + 1:e]
+        while block and block[-1] == '':
+            block.pop()
+        if d1 is not None:
+            for n in ('die2', 'die3', 'die4', 'die5', 'die6', 'die7', 'die8'):
+                if n not in names:
+                    block += ['\t%s:' % n] + d1
+                    added += 1
+        out += block + ['']
+        i = j
+    else:
+        out.append(l); i += 1
+open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write('\n'.join(out))
+print('death sequences added:', added)
+
+# ---- 1.5.1 balance pass: Cameo units have ~3x the HP of classic Red Alert, so several of our
+# vehicles were made of paper. Bring them to Cameo level; rice truck becomes a heavy-tank APC. ----
+def _blk(text, actor):
+    m = re.search(r'^%s:\n(?:(?:\t.*|)\n)*?(?=^\S|\Z)' % re.escape(actor), text, flags=re.M)
+    return m.group(0)
+
+def set_key(text, actor, trait, key, value):
+    b = _blk(text, actor)
+    tm = re.search(r'^(\t%s:[^\n]*\n)((?:\t\t.*\n)*)' % re.escape(trait), b, flags=re.M)
+    if not tm:
+        raise SystemExit('balance: %s has no trait %s' % (actor, trait))
+    body = tm.group(2)
+    if re.search(r'^\t\t%s:' % re.escape(key), body, flags=re.M):
+        nbody = re.sub(r'^(\t\t%s:).*$' % re.escape(key), lambda m: m.group(1) + ' ' + str(value), body, count=1, flags=re.M)
+    else:
+        nbody = body + '\t\t%s: %s\n' % (key, value)
+    return text.replace(b, b.replace(tm.group(0), tm.group(1) + nbody, 1), 1)
+
+def drop_trait(text, actor, trait):
+    b = _blk(text, actor)
+    nb = re.sub(r'^\t%s:[^\n]*\n(?:\t\t.*\n)*' % re.escape(trait), '', b, flags=re.M)
+    return text.replace(b, nb, 1)
+
+def drop_key(text, actor, trait, key):
+    b = _blk(text, actor)
+    tm = re.search(r'^(\t%s:[^\n]*\n)((?:\t\t.*\n)*)' % re.escape(trait), b, flags=re.M)
+    nbody = re.sub(r'^\t\t%s:.*\n' % re.escape(key), '', tm.group(2), flags=re.M)
+    return text.replace(b, b.replace(tm.group(0), tm.group(1) + nbody, 1), 1)
+
+BAL = {
+    'dongtao-vehicles.yaml': [
+        # Camion rizière: transport armed and armoured like a heavy tank
+        ('dt_ricetruck', 'Health', 'HP', 172000), ('dt_ricetruck', 'Valued', 'Cost', 1500),
+        ('dt_ricetruck', 'Mobile', 'Speed', 80), ('dt_ricetruck', 'Mobile', 'TurnSpeed', 14),
+        ('dt_ricetruck', 'Armament', 'Weapon', 'ra1_soviets_heavytank_105mm'),
+        ('dt_ricetruck', 'AttackFrontal', 'FacingTolerance', 64),
+        ('dt_tractor', 'Health', 'HP', 160000),
+        ('dt_eggcatapult', 'Health', 'HP', 45000),
+        ('dt_chickcannon', 'Health', 'HP', 90000), ('dt_chickcannon', 'Mobile', 'Speed', 56),
+        ('dt_chickcannon', 'Mobile', 'PauseOnCondition', 'being-captured'),
+    ],
+    'rodents-units.yaml': [
+        ('rd_ram', 'Health', 'HP', 100000), ('rd_stump', 'Health', 'HP', 110000),
+        ('rd_conecatapult', 'Health', 'HP', 45000),
+        ('rd_sapper', 'Health', 'HP', 10000), ('rd_herbalist', 'Health', 'HP', 15000),
+    ],
+    'dongtao-infantry.yaml': [
+        ('dt_farmer', 'Health', 'HP', 10000), ('dt_motherhen', 'Health', 'HP', 15000),
+    ],
+}
+for f, edits in BAL.items():
+    p = OUT + '/yaml/' + f
+    t = open(p, encoding='utf-8').read()
+    for a, tr, k, v in edits:
+        t = set_key(t, a, tr, k, v)
+    if f == 'dongtao-vehicles.yaml':
+        # Canon à poulets: no more deploy step; it fires as soon as it is given a target
+        t = drop_trait(t, 'dt_chickcannon', 'GrantConditionOnDeploy')
+        t = drop_trait(t, 'dt_chickcannon', 'WithDecoration@DEPLOYED')
+        t = drop_key(t, 'dt_chickcannon', 'Armament', 'RequiresCondition')
+    open(p, 'w', encoding='utf-8').write(t)
+
+t = open(OUT + '/yaml/weapons.yaml', encoding='utf-8').read()
+t = set_key(t, 'DT_TractorGun', 'Warhead@1Dam', 'Damage', 20000)
+# chicken flight: 420 made a cross-map shot last ~50 s and the target was long gone
+t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Speed', 1400)
+t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Inaccuracy', 384)
+t = set_key(t, 'DT_PluckedChicken', 'Warhead@1Dam', 'Spread', 768)
+open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
+
+t = open(OUT + '/translations/en.ftl', encoding='utf-8').read()
+t = t.replace("""        Appuie sur « Déployer », puis vise : un poulet déplumé
+        est propulsé""", """        Donne-lui une cible : un poulet déplumé
+        est propulsé""")
+t = re.sub(r'(actor-dt-ricetruck =\n    \.name = .*\n    \.description =\n)(?:        .*\n)+',
+           r"\g<1>        Blindé lourd armé d'un canon de char,\n        transporte 5 fantassins.\n          Fort contre : véhicules, infanterie\n          Faible contre : aviation\n", t)
+open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
+print('balance 1.5.1 applied')
+
+# ---- 1.7: new units (rules, weapons, texts) and the balance pass ----
+shutil.copy2('/home/claude/cameo-port/extras/new17-rules.yaml', OUT + '/yaml/new17-rules.yaml')
+shutil.copy2('/home/claude/cameo-port/extras/new17-weapons.yaml', OUT + '/yaml/new17-weapons.yaml')
+with open(OUT + '/translations/en.ftl', 'a', encoding='utf-8') as f:
+    f.write(open('/home/claude/cameo-port/extras/new17.ftl', encoding='utf-8').read())
+c = open(OUT + '/content.yaml', encoding='utf-8').read()
+if 'new17-rules.yaml' not in c:
+    c = c.replace('\tContentPacks|CoqConquer/yaml/ai.yaml\n', '\tContentPacks|CoqConquer/yaml/new17-rules.yaml\n\tContentPacks|CoqConquer/yaml/ai.yaml\n')
+    c = c.replace('\tContentPacks|CoqConquer/yaml/weapons.yaml\n', '\tContentPacks|CoqConquer/yaml/weapons.yaml\n\tContentPacks|CoqConquer/yaml/new17-weapons.yaml\n')
+    open(OUT + '/content.yaml', 'w', encoding='utf-8').write(c)
+t = open(OUT + '/translations/en.ftl', encoding='utf-8').read()
+t = t.replace('''Portée illimitée :
+        il peut tirer n'importe où sur la carte.''', '''Portée immense :
+        48 cases, presque toute la carte.''')
+open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
+import subprocess
+subprocess.check_call(['python3', '/home/claude/tools/rebalance17.py'])
