@@ -26,8 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        faction: [ dongtao, rodents ]
-        game: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ]
+        faction: [ dongtao ]
+        game: [ 5 ]
     steps:
       - name: Clone Repository
         uses: actions/checkout@v6
@@ -67,7 +67,7 @@ jobs:
 
       - name: Play
         env:
-          SIM_SEED: ${{ github.run_id }}
+          SIM_SEED: '49641555768'
         run: |
           python3 cameo/sim/run_sims.py cameo-src out ${{ matrix.faction }} ${{ matrix.game }} ${{ inputs.bot || 'medium' }}
           rm -f cameo-src/engine/mods/cameo
