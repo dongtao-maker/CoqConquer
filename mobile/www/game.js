@@ -1236,7 +1236,35 @@ function resize() {
   canvas.width = VW * DPR; canvas.height = VH * DPR;
   mini.width = MW * 2; mini.height = MH * 2;
 }
-function viewW() { return VW - 158; }  // sidebar on the right
+function viewW() { return VW - sideWidth(); }  // sidebar on the right
+// ---- sidebar size: drag the tab on its edge to resize, tap it to fold the sidebar away
+let SIDE_W = 210, sideOpen = true;
+try { const v = JSON.parse(localStorage.getItem('coq-side') || 'null'); if (v) { SIDE_W = v.w; sideOpen = v.open; } } catch (e) {}
+function sideMax() { return Math.max(160, Math.min(440, (window.innerWidth || 800) * .5)); }
+function sideWidth() { return sideOpen ? clamp(SIDE_W, 120, sideMax()) : 0; }
+function applySide() {
+  const w = sideWidth();
+  document.documentElement.style.setProperty('--side', w + 'px');
+  $('#side').classList.toggle('closed', !sideOpen);
+  $('#items').style.gridTemplateColumns = `repeat(${w >= 300 ? 3 : 2}, 1fr)`;
+  $('#side-handle').textContent = sideOpen ? '›' : '‹';
+  try { localStorage.setItem('coq-side', JSON.stringify({ w: SIDE_W, open: sideOpen })); } catch (e) {}
+  if (G) clampCam();
+}
+(() => {
+  const h = $('#side-handle');
+  let st = null;
+  h.addEventListener('pointerdown', (ev) => { ev.preventDefault(); h.setPointerCapture(ev.pointerId); st = { x: ev.clientX, w: sideWidth() || 120, moved: false }; });
+  h.addEventListener('pointermove', (ev) => {
+    if (!st) return;
+    const dx = st.x - ev.clientX;
+    if (Math.abs(dx) > 6) st.moved = true;
+    if (st.moved) { sideOpen = true; SIDE_W = clamp(st.w + dx, 120, sideMax()); applySide(); }
+  });
+  const up = () => { if (st && !st.moved) { sideOpen = !sideOpen; applySide(); } st = null; };
+  h.addEventListener('pointerup', up); h.addEventListener('pointercancel', () => { st = null; });
+  applySide();
+})();
 function centerOn(x, y) { G.cam.x = x - viewW() / 2 / G.cam.z; G.cam.y = y - VH / 2 / G.cam.z; clampCam(); }
 function clampCam() {
   const z = G.cam.z;
@@ -1813,7 +1841,7 @@ function start() {
   toast(`Tu joues ${FAC_NAME[chosenFac]}. Construis un ${DEFS[chosenFac + '_powr'].name.toLowerCase()} pour commencer !`);
   try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
 }
-window.addEventListener('resize', () => { resize(); if (G) clampCam(); });
+window.addEventListener('resize', () => { resize(); applySide(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.over && !NET) { G.paused = true; $('#pause').classList.remove('hidden'); } });
 
 
