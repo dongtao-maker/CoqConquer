@@ -21,7 +21,8 @@ import run_ai_match_batch as H  # noqa: E402
 RTF = [f.strip() for f in re.search(r'RandomTournament:.*?RandomFactionMembers: ([^#\n]+)',
        (src / 'mods/cameo/ContentPacks/Core/yaml/faction.yaml').read_text(encoding='utf-8'), re.S).group(1).split(',') if f.strip()]
 rng = random.Random(f'{faction}-{game}-{os.environ.get("SIM_SEED", "1")}')
-enemy = rng.choice(RTF)
+usable = [f for f in RTF if (H.starting_unit_group(f, 'light') or H.starting_unit_group(f, 'none') or (None,))[0]]
+enemy = rng.choice(usable)  # the harness cannot pre-place a faction with no light/none start group
 ours_first = game % 2 == 0
 a, b = (faction, enemy) if ours_first else (enemy, faction)
 variant = f'sim_{faction}_{game:02d}'
@@ -102,8 +103,11 @@ for line in (support / 'Logs' / H.MATCH_LOG).read_text(errors='replace').splitli
     except ValueError: pass
 res['records'] = recs
 for r in recs:
-    if r.get('faction') == faction and res['result'] == 'unknown' and r.get('outcome') in ('won', 'lost'):
-        res['result'] = 'win' if r['outcome'] == 'won' else 'loss'
+    pl = r.get('player', {})
+    if pl.get('faction') == faction and res['result'] == 'unknown' and pl.get('outcome') in ('won', 'lost'):
+        res['result'] = 'win' if pl['outcome'] == 'won' else 'loss'
+        if pl['outcome'] == 'lost' and all(o.get('outcome') == 'lost' for o in r.get('opponents', [])):
+            res['result'] = 'draw'
 exc = sorted((support / 'Logs').glob('exception-*.log'))
 if exc:
     res['exception'] = exc[0].read_text(errors='replace')[:4000]
