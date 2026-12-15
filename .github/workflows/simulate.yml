@@ -1,0 +1,84 @@
+name: Simulations IA (Cameo)
+
+# Headless AI-vs-AI games: Dong Tao / Rodents against a Random Tournament Faction (RTF).
+# Runs on a push to a branch named sim/... or by hand.
+on:
+  push:
+    branches: [ 'sim/**' ]
+    paths: [ 'cameo/**', '.github/workflows/simulate.yml' ]
+  workflow_dispatch:
+    inputs:
+      games:
+        description: 'Parties par faction'
+        default: '10'
+      bot:
+        description: 'IA (medium = normale)'
+        default: 'medium'
+
+permissions:
+  contents: read
+
+jobs:
+  game:
+    name: ${{ matrix.faction }} ${{ matrix.game }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        faction: [ dongtao, rodents ]
+        game: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ]
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+
+      - name: Clone Cameo (tested version)
+        uses: actions/checkout@v6
+        with:
+          repository: cameo-mod/Cameo-mod
+          ref: 208f57b6677a20a40a15fdf323eaea224b60ab4d
+          path: cameo-src
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache engine
+        uses: actions/cache@v4
+        with:
+          path: cameo-src/engine
+          key: cameo-engine-f47bf432-sim-v1
+
+      - name: Add Dong Tao and Rodents to Cameo
+        run: bash cameo/prepare-cameo.sh cameo-src
+
+      - name: Build (with Cameo match logs)
+        working-directory: cameo-src
+        run: |
+          make engine
+          dotnet build CameoMod.sln -c Release -p:TargetPlatform=linux-x64 -p:CameoDevLogging=true -v q -nologo
+          dotnet build OpenRA.Mods.Cameo.Dev/OpenRA.Mods.Cameo.Dev.csproj -c Release -p:TargetPlatform=linux-x64 -p:CameoDevLogging=true -v q -nologo || echo "dev build failed"
+          ls engine/bin | grep -E "Null|Cameo" || true
+          if [ -f engine/bin/OpenRA.Mods.Cameo.Dev.dll ]; then
+            ln -sfn "$PWD/mods/cameo" engine/mods/cameo
+            python3 -I -B tools/ai/generate_cameo_dev_manifest.py mods/cameo engine/mods/cameo-dev/mod.yaml || rm -rf engine/mods/cameo-dev
+          fi
+
+      - name: Play
+        env:
+          SIM_SEED: ${{ github.run_id }}
+        run: |
+          python3 cameo/sim/run_sims.py cameo-src out ${{ matrix.faction }} ${{ matrix.game }} ${{ inputs.bot || 'medium' }}
+          rm -f cameo-src/engine/mods/cameo
+
+      - name: Save result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-${{ matrix.faction }}-${{ matrix.game }}
+          path: |
+            out/result-*.json
+            out/support-*/Logs/*.log
+            out/support-*/Logs/*.jsonl
+          if-no-files-found: ignore
