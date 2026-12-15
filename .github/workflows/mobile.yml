@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Push to gh-pages
         run: |
+          echo "window.GAME_VERSION = '$(tr -d '[:space:]' < mobile/VERSION)';" > mobile/www/version.js
           cd mobile/www
           touch .nojekyll
           git init -q -b gh-pages

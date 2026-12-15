@@ -67,6 +67,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then TAG="${GITHUB_REF#refs/tags/}"; else TAG="$(tr -d '[:space:]' < RELEASE_VERSION)"; fi
+          echo "window.GAME_VERSION = '${TAG}';" > mobile/www/version.js
           mkdir -p mobile/android/app/src/main/assets
           cp -r mobile/www mobile/android/app/src/main/assets/www
           export APP_VERSION_NAME="${TAG}" APP_VERSION_CODE="$((1000 + GITHUB_RUN_NUMBER))"
