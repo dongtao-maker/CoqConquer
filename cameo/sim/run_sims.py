@@ -113,4 +113,7 @@ if exc:
     res['exception'] = exc[0].read_text(errors='replace')[:4000]
 res['tail'] = ''.join(tail[-40:])
 (out / f'result-{faction}-{game:02d}.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
+if res.get('exception') or p.returncode not in (0, None):
+    print('=== EXCEPTION ===\n' + res.get('exception', '(no exception log)')[:3500], flush=True)
+    print('=== TAIL ===\n' + res['tail'][-2500:], flush=True)
 print(json.dumps({k: v for k, v in res.items() if k not in ('meta', 'tail', 'exception')}), flush=True)
