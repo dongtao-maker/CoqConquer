@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coq et Conquer">
+<meta name="theme-color" content="#2b1d0e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Coq et Conquer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <span id="money">0</span>
+    <span id="power">⚡ 0</span>
+    <button id="btn-menu" title="Pause">⏸</button>
+  </div>
+  <div id="actions">
+    <button id="btn-all">Tous</button>
+    <button id="btn-amove">⚔ Attaque</button>
+    <button id="btn-base">Base</button>
+    <button id="btn-desel">✕</button>
+  </div>
+  <div id="side">
+    <div id="tabs">
+      <button data-tab="bldg" class="on">Bâtiments</button>
+      <button data-tab="unit">Unités</button>
+    </div>
+    <div id="items"></div>
+    <div id="hint"></div>
+  </div>
+  <canvas id="mini"></canvas>
+  <div id="placebar" class="hidden">
+    <span>Touche la carte pour poser le bâtiment</span>
+    <button id="btn-place-ok">Poser</button>
+    <button id="btn-place-cancel">Annuler</button>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<div id="title" class="screen">
+  <h1>Coq et Conquer</h1>
+  <p class="sub">Édition mobile</p>
+  <div class="row">
+    <span class="lbl">Ton camp</span>
+    <button class="pick on" data-fac="dt"><img src="assets/icon/dt_chicken.png" alt=""><br>Đông Tảo</button>
+    <button class="pick" data-fac="rd"><img src="assets/icon/rd_guard.png" alt=""><br>Rongeurs</button>
+  </div>
+  <div class="row">
+    <span class="lbl">Ordinateur</span>
+    <button class="diff" data-d="0">Facile</button>
+    <button class="diff on" data-d="1">Normal</button>
+    <button class="diff" data-d="2">Difficile</button>
+  </div>
+  <button id="btn-play" class="big">Jouer</button>
+  <button id="btn-help" class="link">Comment jouer ?</button>
+  <p id="loading">Chargement…</p>
+</div>
+
+<div id="help" class="screen hidden">
+  <h2>Comment jouer</h2>
+  <ul>
+    <li>Glisse un doigt pour te déplacer sur la carte, pince avec deux doigts pour zoomer.</li>
+    <li>Touche une de tes unités pour la choisir. Garde le doigt appuyé puis glisse pour en encadrer plusieurs.</li>
+    <li>Touche le sol pour les envoyer, touche un ennemi pour l'attaquer.</li>
+    <li>« ⚔ Attaque » : la prochaine destination se fera en attaquant tout ce qui croise la route.</li>
+    <li>Construis tes bâtiments depuis l'onglet Bâtiments, puis pose-les près de ta base.</li>
+    <li>Les charrettes ramassent le riz (ou les glands) et le rapportent au grenier : c'est ton argent.</li>
+    <li>Garde assez de moulins pour l'énergie, sinon tout se construit deux fois plus lentement.</li>
+    <li>Pour gagner, détruis tous les bâtiments ennemis.</li>
+  </ul>
+  <button id="btn-help-close" class="big">Compris</button>
+</div>
+
+<div id="pause" class="screen hidden">
+  <h2>Pause</h2>
+  <button id="btn-resume" class="big">Reprendre</button>
+  <button id="btn-sound" class="big">Son : oui</button>
+  <button id="btn-quit" class="big">Quitter la partie</button>
+</div>
+
+<div id="end" class="screen hidden">
+  <h2 id="end-title"></h2>
+  <p id="end-text"></p>
+  <button id="btn-again" class="big">Rejouer</button>
+</div>
+
+<script src="assets/meta.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Coq et Conquer",
+  "short_name": "Coq et Conquer",
+  "description": "Poulets Đông Tảo contre Ligue des Rongeurs : jeu de stratégie au doigt.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1a1006",
+  "theme_color": "#2b1d0e",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
