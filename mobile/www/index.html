@@ -60,7 +60,10 @@
     <button class="diff on" data-d="1">Normal</button>
     <button class="diff" data-d="2">Difficile</button>
   </div>
-  <button id="btn-play" class="big">Jouer</button>
+  <div class="row">
+    <button id="btn-play" class="big">Jouer contre l'ordinateur</button>
+    <button id="btn-multi" class="big">Jouer avec un ami</button>
+  </div>
   <button id="btn-help" class="link">Comment jouer ?</button>
   <p id="loading">Chargement…</p>
 </div>
@@ -76,8 +79,24 @@
     <li>Les charrettes ramassent le riz (ou les glands) et le rapportent au grenier : c'est ton argent.</li>
     <li>Garde assez de moulins pour l'énergie, sinon tout se construit deux fois plus lentement.</li>
     <li>Pour gagner, détruis tous les bâtiments ennemis.</li>
+    <li>Pour jouer avec un ami : l'un choisit « Créer une partie » et donne le code à 4 lettres, l'autre choisit « Rejoindre » et le tape. Ça marche entre Android et iPhone, à condition d'avoir Internet. Celui qui crée la partie doit garder le jeu ouvert à l'écran.</li>
   </ul>
   <button id="btn-help-close" class="big">Compris</button>
+</div>
+
+<div id="mp" class="screen hidden">
+  <h2>Jouer avec un ami</h2>
+  <p class="sub">Chacun sur son téléphone, connectés à Internet (le Wi-Fi marche le mieux). Ton camp est celui choisi sur l'écran d'accueil.</p>
+  <div class="row">
+    <button id="btn-host" class="big">Créer une partie</button>
+  </div>
+  <div id="mp-code" class="code hidden"></div>
+  <div class="row">
+    <input id="mp-input" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+    <button id="btn-join" class="big">Rejoindre</button>
+  </div>
+  <p id="mp-status"></p>
+  <button id="btn-mp-back" class="link">Retour</button>
 </div>
 
 <div id="pause" class="screen hidden">

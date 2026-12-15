@@ -47,3 +47,7 @@ button.big { font-size: 20px; padding: 10px 34px; background: #9c4a12; border-co
 button.link { background: none; border: none; text-decoration: underline; color: #e8c88a; }
 #help ul { text-align: left; max-width: 640px; line-height: 1.4; font-size: 15px; }
 #loading { font-size: 13px; color: #bba; margin: 0; }
+
+#mp-code { font-size: 44px; letter-spacing: 10px; font-weight: bold; color: #fff; background: #2b1d0e; border: 2px solid #ffb060; border-radius: 10px; padding: 4px 18px; user-select: text; -webkit-user-select: text; }
+#mp-input { font: inherit; font-size: 22px; width: 130px; text-align: center; letter-spacing: 6px; text-transform: uppercase; padding: 8px; border-radius: 8px; border: 2px solid #8a6a3a; background: #1a1006; color: #fff; user-select: text; -webkit-user-select: text; }
+#mp-status { min-height: 20px; max-width: 560px; color: #e8c88a; font-size: 15px; margin: 0; }

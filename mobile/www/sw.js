@@ -1,5 +1,5 @@
 // Offline cache for the home-screen version: files are cached the first time they are loaded.
-const CACHE = 'coqconquer-mobile-v1';
+const CACHE = 'coqconquer-mobile-v2';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'index.html', 'style.css', 'game.js', 'assets/meta.js', 'manifest.json', 'icon-192.png'])));
   self.skipWaiting();
