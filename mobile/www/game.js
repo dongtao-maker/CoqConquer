@@ -14,12 +14,15 @@ const VS = {
   cannon: { none: .35, light: .9, heavy: 1, bldg: .75 },
   arc:    { none: 1, light: .8, heavy: .55, bldg: 1 },
   egg:    { none: .7, light: 1, heavy: .9, bldg: .9 },
+  stomp:  { none: .45, light: 1.1, heavy: .8, bldg: .5 },
+  bomb:   { none: .6, light: .9, heavy: .8, bldg: 1.4 },
+  aa:     { none: .1, light: 1, heavy: .6, bldg: .1, air: 1 },
 };
 // u: unit, b: building. Ranges and sight in cells, speed in cells per second, times in seconds.
 const DEFS = {
   // ---- Đông Tảo units
   dt_chick:      { fac: 'dt', kind: 'inf', name: 'Poussin', hp: 55, armor: 'none', speed: 1.9, cost: 60, time: 4, from: 'barr',
-                   range: 1.3, dmg: 7, rof: .55, wc: 'melee', sight: 5, voice: 'chick', snd: 'peck', desc: 'Pas cher et rapide, il picore en bande.' },
+                   range: 1.3, dmg: 7, rof: .55, wc: 'melee', detect: true, sight: 5, voice: 'chick', snd: 'peck', desc: 'Pas cher et rapide, il picore en bande.' },
   dt_chicken:    { fac: 'dt', kind: 'inf', name: 'Poulet Đông Tảo', hp: 130, armor: 'none', speed: 1.3, cost: 100, time: 5, from: 'barr',
                    range: 4, dmg: 11, rof: .8, wc: 'small', sight: 6, voice: 'chicken', snd: 'kick', proj: 'dt_dropping', desc: 'Fantassin de base. Fort contre l\'infanterie.' },
   dt_grenadier:  { fac: 'dt', kind: 'inf', name: 'Coq grenadier', hp: 110, armor: 'none', speed: 1.2, cost: 180, time: 7, from: 'barr', req: 'proc',
@@ -28,27 +31,63 @@ const DEFS = {
                    range: 4.5, dmg: 9, rof: .3, wc: 'small', sight: 7, voice: 'dtveh', snd: 'scootmg', desc: 'Très rapide, mitraille l\'infanterie.' },
   dt_tractor:    { fac: 'dt', kind: 'veh', name: 'Tracteur blindé', hp: 650, armor: 'heavy', speed: 1.4, cost: 700, time: 12, from: 'weap', turret: true,
                    range: 5, dmg: 62, rof: 1.8, wc: 'cannon', sight: 6, voice: 'dtveh', snd: 'tractgun', desc: 'Char solide. Fort contre les véhicules.' },
-  dt_eggcatapult:{ fac: 'dt', kind: 'veh', name: 'Catapulte à œufs', hp: 220, armor: 'light', speed: 1.2, cost: 800, time: 13, from: 'weap', req: 'radar',
+  dt_eggcatapult:{ fac: 'dt', kind: 'veh', name: 'Catapulte à œufs', hp: 220, armor: 'light', speed: 1.2, cost: 800, time: 13, from: 'weap', req: 'tech',
                    range: 10, minRange: 3, dmg: 95, rof: 4, wc: 'arc', splash: 1.4, arc: true, sight: 7, voice: 'dtveh', snd: 'catapult', hit: 'eggsplat', proj: 'dt_grenade', projScale: 2, desc: 'Artillerie à longue portée. Fragile de près.' },
   dt_ricetruck:  { fac: 'dt', kind: 'veh', name: 'Camion rizière', hp: 1000, armor: 'heavy', speed: 1.15, cost: 1250, time: 18, from: 'weap', req: 'radar',
-                   range: 5.5, dmg: 95, rof: 2.2, wc: 'cannon', sight: 6, voice: 'dtveh', snd: 'bigcannon', desc: 'Blindé lourd. Le plus costaud des poulets.' },
+                   range: 5.5, dmg: 95, rof: 2.2, wc: 'cannon', cargo: 5, sight: 6, voice: 'dtveh', snd: 'bigcannon', desc: 'Blindé lourd qui transporte 5 fantassins (touche le camion avec des fantassins choisis).' },
+  dt_motherhen:  { fac: 'dt', kind: 'inf', name: 'Mère poule', hp: 100, armor: 'none', speed: 1.3, cost: 250, time: 7, from: 'barr',
+                   heal: 9, sight: 6, voice: 'chicken', desc: 'Soigne l\'infanterie proche. Sans arme.' },
+  dt_farmer:     { fac: 'dt', kind: 'inf', name: 'Fermier', hp: 80, armor: 'none', speed: 1.4, cost: 400, time: 8, from: 'barr',
+                   eng: true, sight: 5, voice: 'chicken', desc: 'Envoie-le sur un bâtiment ennemi pour le capturer, ou sur un des tiens pour le réparer.' },
+  dt_dragonrooster:{ fac: 'dt', kind: 'inf', name: 'Coq dragon', hp: 280, armor: 'none', speed: 1.6, cost: 600, time: 10, from: 'barr', req: 'tech',
+                   range: 1.4, dmg: 75, rof: 1.2, wc: 'stomp', sight: 6, voice: 'chicken', snd: 'kick', desc: 'Coq d\'élite qui piétine les véhicules.' },
+  dt_schweppes:  { fac: 'dt', kind: 'inf', name: 'Schweppes', hp: 900, armor: 'none', speed: 1.3, cost: 1500, time: 20, from: 'barr', req: 'radar', hero: true,
+                   range: 2.5, dmg: 45, rof: 1.8, wc: 'small', splash: 1.5, regen: 6, sight: 7, voice: 'chicken', snd: 'peck', desc: 'HÉROS. Une dinde majestueuse : son glouglou renverse l\'infanterie. Se soigne toute seule. Une seule à la fois.' },
+  dt_dongtaorhlelas:{ fac: 'dt', kind: 'inf', name: 'Dong TaoRhlélas', hp: 1400, armor: 'none', speed: 1.4, cost: 2000, time: 25, from: 'barr', req: 'tech', hero: true,
+                   range: 2, dmg: 60, rof: 1.4, wc: 'small', splash: 1.6, aa: true, aura: 'dmg', sight: 8, voice: 'chicken', snd: 'kick', desc: 'HÉROS. Le doyen légendaire : tape du pied, picore les avions, et ses poulets proches frappent 15 % plus fort. Un seul à la fois.' },
+  dt_firecrackerlauncher:{ fac: 'dt', kind: 'veh', name: 'Lance-pétards', hp: 320, armor: 'light', speed: 1.8, cost: 600, time: 10, from: 'weap', req: 'radar',
+                   range: 6, dmg: 16, rof: .6, wc: 'small', aa: true, sight: 7, voice: 'dtveh', snd: 'crackers', desc: 'Fusées-pétards contre les avions et l\'infanterie.' },
+  dt_criminal:   { fac: 'dt', kind: 'veh', name: 'Criminal Dong Tao', hp: 2200, armor: 'heavy', speed: .8, cost: 2600, time: 30, from: 'weap', req: 'tech', turret: true,
+                   range: 6, dmg: 115, rof: 2, wc: 'cannon', aa: true, regen: 4, sight: 7, voice: 'dtveh', snd: 'bigcannon', desc: 'Char géant à double canon et roquettes. Se répare tout seul.' },
+  dt_mcv:        { fac: 'dt', kind: 'veh', name: 'Charrette du chef', hp: 1000, armor: 'heavy', speed: 1, cost: 2500, time: 25, from: 'weap', req: 'proc', mcv: 'dt_fact',
+                   sight: 5, voice: 'dtveh', desc: 'Se déploie en Cour de ferme pour fonder une nouvelle base (bouton Déployer).' },
+  dt_kite:       { fac: 'dt', kind: 'air', name: 'Cerf-volant de guet', hp: 140, armor: 'light', speed: 3.5, cost: 350, time: 8, from: 'air',
+                   sight: 10, voice: 'dtveh', desc: 'Éclaireur volant sans arme : voit très loin.' },
+  dt_chickcopter:{ fac: 'dt', kind: 'air', name: 'Poulicoptère', hp: 520, armor: 'light', speed: 2.6, cost: 1400, time: 16, from: 'air',
+                   range: 1.6, dmg: 50, rof: 1.4, wc: 'egg', splash: 1, arc: true, sight: 7, voice: 'dtveh', snd: 'eggthrow', hit: 'eggsplat', proj: 'dt_grenade', desc: 'Hélicoptère en bambou avec 4 coqs grenadiers qui lâchent des œufs.' },
+  dt_chickcannon:{ fac: 'dt', kind: 'veh', name: 'Canon à poulets', hp: 320, armor: 'light', speed: .9, cost: 1100, time: 16, from: 'air',
+                   range: 40, minRange: 6, dmg: 170, rof: 9, wc: 'arc', splash: 1.8, arc: true, sight: 6, voice: 'dtveh', snd: 'catapult', hit: 'eggsplat', proj: 'dt_plucked', projScale: 2, desc: 'Propulse un poulet déplumé sur n\'importe quel ennemi visible de la carte.' },
   dt_harv:       { fac: 'dt', kind: 'veh', name: 'Charrette à buffle', hp: 650, armor: 'heavy', speed: 1.2, cost: 900, time: 12, from: 'weap', harv: true,
                    sight: 4, voice: 'dtveh', desc: 'Ramasse le riz et le rapporte au grenier.' },
   // ---- Rodent units
   rd_scout:      { fac: 'rd', kind: 'inf', name: 'Écureuil éclaireur', hp: 60, armor: 'none', speed: 2.2, cost: 70, time: 4, from: 'barr',
                    range: 3.5, dmg: 6, rof: .45, wc: 'small', sight: 7, voice: 'squirrel', snd: 'acorns', proj: 'rd_hazelnut', desc: 'Rapide et pas cher.' },
   rd_guard:      { fac: 'rd', kind: 'inf', name: 'Marmotte de garde', hp: 150, armor: 'none', speed: 1.2, cost: 100, time: 5, from: 'barr',
-                   range: 4, dmg: 12, rof: .85, wc: 'small', sight: 6, voice: 'marmot', snd: 'sling', proj: 'rd_hazelnut', desc: 'Fantassin de base, solide. Fort contre l\'infanterie.' },
+                   range: 4, dmg: 12, rof: .85, wc: 'small', burrow: true, sight: 6, voice: 'marmot', snd: 'sling', proj: 'rd_hazelnut', desc: 'Fantassin de base, solide. Fort contre l\'infanterie.' },
   rd_acorn:      { fac: 'rd', kind: 'inf', name: 'Lanceur de glands', hp: 95, armor: 'none', speed: 1.5, cost: 170, time: 7, from: 'barr', req: 'proc',
-                   range: 5, dmg: 38, rof: 2, wc: 'egg', splash: .7, arc: true, sight: 6, voice: 'squirrel', snd: 'nutspit', hit: 'walnut', proj: 'rd_hazelnut', projScale: 1.6, desc: 'Gros glands. Fort contre les véhicules.' },
+                   range: 5, dmg: 38, rof: 2, wc: 'egg', splash: .7, arc: true, aa: true, sight: 6, voice: 'squirrel', snd: 'nutspit', hit: 'walnut', proj: 'rd_hazelnut', projScale: 1.6, desc: 'Gros glands. Fort contre les véhicules.' },
   rd_ram:        { fac: 'rd', kind: 'veh', name: 'Tronc-bélier', hp: 300, armor: 'light', speed: 2.6, cost: 340, time: 8, from: 'weap',
-                   range: 4.5, dmg: 10, rof: .35, wc: 'small', sight: 7, voice: 'rdveh', snd: 'acorns', desc: 'Rapide, arrose l\'infanterie de glands.' },
+                   range: 4.5, dmg: 10, rof: .35, wc: 'small', cargo: 5, sight: 7, voice: 'rdveh', snd: 'acorns', desc: 'Rapide, arrose l\'infanterie de glands et transporte 5 fantassins.' },
   rd_stump:      { fac: 'rd', kind: 'veh', name: 'Souche blindée', hp: 600, armor: 'heavy', speed: 1.5, cost: 680, time: 12, from: 'weap', turret: true,
                    range: 5, dmg: 58, rof: 1.7, wc: 'cannon', sight: 6, voice: 'rdveh', snd: 'tractgun', desc: 'Char rapide pour sa taille. Fort contre les véhicules.' },
-  rd_conecatapult:{ fac: 'rd', kind: 'veh', name: 'Catapulte à pommes de pin', hp: 220, armor: 'light', speed: 1.2, cost: 820, time: 13, from: 'weap', req: 'radar',
+  rd_conecatapult:{ fac: 'rd', kind: 'veh', name: 'Catapulte à pommes de pin', hp: 220, armor: 'light', speed: 1.2, cost: 820, time: 13, from: 'weap', req: 'tech',
                    range: 10, minRange: 3, dmg: 100, rof: 4.2, wc: 'arc', splash: 1.5, arc: true, sight: 7, voice: 'rdveh', snd: 'catapult', hit: 'coconut', proj: 'rd_hazelnut', projScale: 2.4, desc: 'Artillerie à longue portée. Fragile de près.' },
   rd_woodtank:   { fac: 'rd', kind: 'veh', name: 'Char-Écureuil géant', hp: 1100, armor: 'heavy', speed: 1, cost: 1350, time: 19, from: 'weap', turret: true, req: 'radar',
                    range: 5.5, dmg: 100, rof: 2.3, wc: 'cannon', sight: 6, voice: 'rdveh', snd: 'bigcannon', desc: 'Énorme char en bois. Lent mais redoutable.' },
+  rd_herbalist:  { fac: 'rd', kind: 'inf', name: 'Marmotte herboriste', hp: 100, armor: 'none', speed: 1.2, cost: 250, time: 7, from: 'barr',
+                   heal: 9, sight: 6, voice: 'marmot', desc: 'Soigne l\'infanterie proche avec des herbes de montagne. Sans arme.' },
+  rd_sapper:     { fac: 'rd', kind: 'inf', name: 'Marmotte sapeuse', hp: 80, armor: 'none', speed: 1.3, cost: 400, time: 8, from: 'barr',
+                   eng: true, sight: 5, voice: 'marmot', desc: 'Envoie-la sur un bâtiment ennemi pour le capturer, ou sur un des tiens pour le réparer.' },
+  rd_driller:    { fac: 'rd', kind: 'inf', name: 'Marmotte foreuse', hp: 170, armor: 'none', speed: 1.4, cost: 600, time: 10, from: 'barr', req: 'tech',
+                   range: 1.3, dmg: 85, rof: 1.5, wc: 'stomp', stealth: true, sight: 6, voice: 'marmot', snd: 'walnut', desc: 'Creuse sous terre, invisible, et surgit sous les véhicules.' },
+  rd_greatwhistler:{ fac: 'rd', kind: 'inf', name: 'Le Grand Siffleur', hp: 1300, armor: 'none', speed: 1.3, cost: 2000, time: 25, from: 'barr', req: 'tech', hero: true,
+                   range: 3, dmg: 35, rof: 1.2, wc: 'small', splash: 2, slow: true, aura: 'speed', detect: true, sight: 8, voice: 'marmot', snd: 'alarm', desc: 'HÉROS. La marmotte géante : son sifflet ralentit les ennemis, les rongeurs proches courent plus vite. Repère les unités cachées. Un seul à la fois.' },
+  rd_mcv:        { fac: 'rd', kind: 'veh', name: 'Grand Sapin roulant', hp: 1000, armor: 'heavy', speed: 1, cost: 2500, time: 25, from: 'weap', req: 'proc', mcv: 'rd_fact',
+                   sight: 5, voice: 'rdveh', desc: 'Se déploie en Grand Sapin pour fonder une nouvelle base (bouton Déployer).' },
+  rd_flyingsquirrel:{ fac: 'rd', kind: 'air', name: 'Écureuil volant', hp: 240, armor: 'light', speed: 4, cost: 700, time: 10, from: 'air',
+                   range: 3.5, dmg: 12, rof: .45, wc: 'small', sight: 8, voice: 'squirrel', snd: 'acorns', desc: 'Volant rapide de harcèlement. Fort contre l\'infanterie et les récolteurs.' },
+  rd_squadron:   { fac: 'rd', kind: 'air', name: 'Escadrille de polatouches', hp: 420, armor: 'light', speed: 3, cost: 1300, time: 16, from: 'air', req: 'tech',
+                   range: 1.6, dmg: 130, rof: 3, wc: 'bomb', splash: 1.2, arc: true, sight: 7, voice: 'squirrel', snd: 'nutspit', hit: 'coconut', proj: 'rd_hazelnut', projScale: 2.2, desc: 'Largue de lourdes noix sur les bâtiments.' },
   rd_harv:       { fac: 'rd', kind: 'veh', name: 'Chariot à glands', hp: 650, armor: 'heavy', speed: 1.2, cost: 900, time: 12, from: 'weap', harv: true,
                    sight: 4, voice: 'rdveh', desc: 'Ramasse les glands et les rapporte à la réserve.' },
   // ---- buildings (w×h cells); role: fact/powr/proc/barr/weap/tower/radar
@@ -57,23 +96,52 @@ const DEFS = {
   dt_proc:  { fac: 'dt', b: 'proc', name: 'Grenier à riz', hp: 1000, w: 3, h: 3, cost: 1400, time: 14, sight: 5, power: -30, req: 'powr', desc: 'Stocke le riz. Livré avec une charrette.' },
   dt_barr:  { fac: 'dt', b: 'barr', name: 'Poulailler', hp: 600, w: 2, h: 2, cost: 400, time: 8, sight: 5, power: -20, req: 'powr', desc: 'Forme l\'infanterie.' },
   dt_weap:  { fac: 'dt', b: 'weap', name: 'Atelier de bambou', hp: 1100, w: 3, h: 3, cost: 1500, time: 16, sight: 5, power: -30, req: 'proc', desc: 'Fabrique les véhicules.' },
-  dt_radar: { fac: 'dt', b: 'radar', name: 'Pagode de guet', hp: 700, w: 2, h: 2, cost: 900, time: 11, sight: 9, power: -40, req: 'weap', desc: 'Débloque l\'artillerie et le blindé lourd.' },
+  dt_radar: { fac: 'dt', b: 'radar', name: 'Pagode de guet', hp: 700, w: 2, h: 2, cost: 900, time: 11, sight: 9, power: -40, req: 'weap', detect: 10, power2: 'Chant de l\'aube', charge: 120, desc: 'Niveau 2. Repère les unités cachées. Chant de l\'aube : tes unités dans la zone vont 25 % plus vite pendant 20 s.' },
   dt_nest:  { fac: 'dt', b: 'tower', name: 'Nid de garde', hp: 700, w: 1, h: 1, cost: 600, time: 9, sight: 7, power: -25, req: 'barr',
               range: 6, dmg: 18, rof: .55, wc: 'small', snd: 'scootmg', desc: 'Tour de défense.' },
+  dt_wall:  { fac: 'dt', b: 'wall', name: 'Haie de bambou', hp: 500, w: 1, h: 1, cost: 40, time: 0, sight: 1, power: 0, wall: true, desc: 'Mur pas cher. Pose-en autant que tu veux, puis « Annuler ».' },
+  dt_firecracker: { fac: 'dt', b: 'tower', name: 'Tour à pétards', hp: 600, w: 1, h: 1, cost: 700, time: 10, sight: 9, power: -30, req: 'radar',
+              range: 9, dmg: 45, rof: 1, wc: 'aa', airOnly: true, snd: 'crackers', desc: 'Défense antiaérienne à longue portée. Ne tire pas au sol.' },
+  dt_mortar: { fac: 'dt', b: 'tower', name: 'Mortier à noix de coco', hp: 800, w: 1, h: 1, cost: 700, time: 10, sight: 6, power: -30, req: 'weap',
+              range: 5, dmg: 75, rof: 2.2, wc: 'cannon', snd: 'coconut', desc: 'Défense antichar à courte portée.' },
+  dt_bigpowr: { fac: 'dt', b: 'powr', name: 'Grand moulin à eau', hp: 900, w: 3, h: 3, cost: 700, time: 12, sight: 4, power: 200, req: 'radar', desc: 'Deux fois plus d\'énergie qu\'un moulin.' },
+  dt_goldmine: { fac: 'dt', b: 'eco', name: 'Mine d\'or', hp: 700, w: 2, h: 2, cost: 1200, time: 14, sight: 4, power: -20, req: 'proc', income: 4, max: 3, desc: 'Des poulets y creusent de l\'or : rapporte de l\'argent en continu. 3 au maximum.' },
+  dt_hatch: { fac: 'dt', b: 'eco', name: 'Couvoir impérial', hp: 500, w: 1, h: 1, cost: 1500, time: 14, sight: 3, power: -10, req: 'radar', income: 1.5, max: 2, desc: 'Les précieux œufs rapportent de l\'argent. 2 au maximum.' },
+  dt_afld:  { fac: 'dt', b: 'air', name: 'Aéroport de la jungle', hp: 1000, w: 3, h: 2, cost: 600, time: 10, sight: 5, power: -20, req: 'weap', desc: 'Produit le cerf-volant, le Poulicoptère et le Canon à poulets.' },
+  dt_temple: { fac: 'dt', b: 'tech', name: 'Temple du Coq d\'Or', hp: 1200, w: 2, h: 2, cost: 1500, time: 18, sight: 5, power: -100, req: 'radar', desc: 'Débloque le niveau 3 : Coq dragon, Catapulte, Criminal Dong Tao et le héros Dong TaoRhlélas.' },
+  dt_altar: { fac: 'dt', b: 'super', name: 'Autel de l\'Aube', hp: 1200, w: 2, h: 2, cost: 2500, time: 25, sight: 4, power: -100, req: 'tech', max: 1, charge: 300,
+              power2: 'Pluie d\'œufs', desc: 'Déclenche la Pluie d\'œufs toutes les 5 minutes : gros dégâts sur la zone visée. 1 au maximum.' },
   rd_fact:  { fac: 'rd', b: 'fact', name: 'Grand Sapin', hp: 1600, w: 3, h: 3, sight: 6, power: 20 },
   rd_powr:  { fac: 'rd', b: 'powr', name: 'Roue à écureuil', hp: 450, w: 2, h: 2, cost: 300, time: 7, sight: 4, power: 100, desc: 'Donne de l\'énergie à la base.' },
-  rd_proc:  { fac: 'rd', b: 'proc', name: 'Réserve de noisettes', hp: 1000, w: 3, h: 3, cost: 1400, time: 14, sight: 5, power: -30, req: 'powr', desc: 'Stocke les glands. Livrée avec un chariot.' },
+  rd_proc:  { fac: 'rd', b: 'proc', name: 'Réserve de noisettes', hp: 1000, w: 3, h: 3, cost: 1400, time: 14, sight: 5, power: -30, req: 'powr', income: 1, desc: 'Stocke les glands et rapporte un peu chaque seconde (réserve d\'hiver). Livrée avec un chariot.' },
   rd_barr:  { fac: 'rd', b: 'barr', name: 'Terrier de garde', hp: 600, w: 2, h: 2, cost: 400, time: 8, sight: 5, power: -20, req: 'powr', desc: 'Forme l\'infanterie.' },
   rd_weap:  { fac: 'rd', b: 'weap', name: 'Scierie', hp: 1100, w: 3, h: 3, cost: 1500, time: 16, sight: 5, power: -30, req: 'proc', desc: 'Fabrique les véhicules.' },
-  rd_radar: { fac: 'rd', b: 'radar', name: 'Rocher du guetteur', hp: 700, w: 2, h: 2, cost: 900, time: 11, sight: 9, power: -40, req: 'weap', desc: 'Débloque l\'artillerie et le char géant.' },
+  rd_radar: { fac: 'rd', b: 'radar', name: 'Rocher du guetteur', hp: 700, w: 2, h: 2, cost: 900, time: 11, sight: 9, power: -40, req: 'weap', power2: 'Sifflement d\'alerte', charge: 90, desc: 'Niveau 2. Sifflement d\'alerte : dévoile une zone et les unités cachées pendant 20 s.' },
   rd_perch: { fac: 'rd', b: 'tower', name: 'Nid perché', hp: 700, w: 1, h: 1, cost: 600, time: 9, sight: 7, power: -25, req: 'barr',
-              range: 6, dmg: 18, rof: .55, wc: 'small', snd: 'acorns', proj: 'rd_hazelnut', desc: 'Tour de défense.' },
+              range: 6, dmg: 18, rof: .55, wc: 'small', aa: true, stealth: true, snd: 'acorns', proj: 'rd_hazelnut', desc: 'Nid anti-infanterie camouflé : invisible tant qu\'il ne tire pas. Tire aussi sur les avions.' },
+  rd_palisade: { fac: 'rd', b: 'wall', name: 'Palissade de rondins', hp: 500, w: 1, h: 1, cost: 40, time: 0, sight: 1, power: 0, wall: true, desc: 'Mur pas cher. Pose-en autant que tu veux, puis « Annuler ».' },
+  rd_conelauncher: { fac: 'rd', b: 'tower', name: 'Lance-pignes', hp: 800, w: 1, h: 1, cost: 700, time: 10, sight: 6, power: -30, req: 'weap',
+              range: 5.5, dmg: 70, rof: 2.1, wc: 'cannon', snd: 'catapult', proj: 'rd_hazelnut', desc: 'Défense antichar.' },
+  rd_bigpowr: { fac: 'rd', b: 'powr', name: 'Grande roue à écureuils', hp: 900, w: 3, h: 3, cost: 700, time: 12, sight: 4, power: 200, req: 'radar', desc: 'Deux fois plus d\'énergie que la petite roue.' },
+  rd_oak:   { fac: 'rd', b: 'air', name: 'Grand Chêne', hp: 1000, w: 2, h: 2, cost: 600, time: 10, sight: 6, power: -20, req: 'weap', desc: 'Nid des écureuils volants et des escadrilles.' },
+  rd_cave:  { fac: 'rd', b: 'tech', name: 'Grotte d\'hibernation', hp: 1200, w: 3, h: 3, cost: 1500, time: 18, sight: 5, power: -100, req: 'radar', desc: 'Débloque le niveau 3 : Marmotte foreuse, Catapulte, Escadrille et le Grand Siffleur.' },
+  rd_summit: { fac: 'rd', b: 'super', name: 'Sommet enneigé', hp: 1200, w: 2, h: 2, cost: 2500, time: 25, sight: 4, power: -100, req: 'tech', max: 1, charge: 300,
+              power2: 'Avalanche', desc: 'Déclenche une Avalanche toutes les 5 minutes : un mur de neige écrase la zone visée. 1 au maximum.' },
 };
 const ORDER = {
-  dt: { bldg: ['dt_powr', 'dt_proc', 'dt_barr', 'dt_weap', 'dt_radar', 'dt_nest'],
-        unit: ['dt_chick', 'dt_chicken', 'dt_grenadier', 'dt_scooter', 'dt_tractor', 'dt_eggcatapult', 'dt_ricetruck', 'dt_harv'] },
-  rd: { bldg: ['rd_powr', 'rd_proc', 'rd_barr', 'rd_weap', 'rd_radar', 'rd_perch'],
-        unit: ['rd_scout', 'rd_guard', 'rd_acorn', 'rd_ram', 'rd_stump', 'rd_conecatapult', 'rd_woodtank', 'rd_harv'] },
+  dt: { base: ['dt_powr', 'dt_proc', 'dt_barr', 'dt_weap', 'dt_radar', 'dt_bigpowr', 'dt_afld', 'dt_goldmine', 'dt_hatch', 'dt_temple', 'dt_altar'],
+        def: ['dt_wall', 'dt_nest', 'dt_mortar', 'dt_firecracker'],
+        inf: ['dt_chick', 'dt_chicken', 'dt_grenadier', 'dt_motherhen', 'dt_farmer', 'dt_dragonrooster', 'dt_schweppes', 'dt_dongtaorhlelas'],
+        veh: ['dt_harv', 'dt_scooter', 'dt_tractor', 'dt_ricetruck', 'dt_firecrackerlauncher', 'dt_eggcatapult', 'dt_criminal', 'dt_mcv', 'dt_kite', 'dt_chickcopter', 'dt_chickcannon'] },
+  rd: { base: ['rd_powr', 'rd_proc', 'rd_barr', 'rd_weap', 'rd_radar', 'rd_bigpowr', 'rd_oak', 'rd_cave', 'rd_summit'],
+        def: ['rd_palisade', 'rd_perch', 'rd_conelauncher'],
+        inf: ['rd_scout', 'rd_guard', 'rd_acorn', 'rd_herbalist', 'rd_sapper', 'rd_driller', 'rd_greatwhistler'],
+        veh: ['rd_harv', 'rd_ram', 'rd_stump', 'rd_woodtank', 'rd_conecatapult', 'rd_mcv', 'rd_flyingsquirrel', 'rd_squadron'] },
+};
+// which building plays each role, for the "you need X first" messages
+const ROLE_TYPE = {
+  dt: { fact: 'dt_fact', powr: 'dt_powr', proc: 'dt_proc', barr: 'dt_barr', weap: 'dt_weap', radar: 'dt_radar', tower: 'dt_nest', air: 'dt_afld', tech: 'dt_temple', super: 'dt_altar' },
+  rd: { fact: 'rd_fact', powr: 'rd_powr', proc: 'rd_proc', barr: 'rd_barr', weap: 'rd_weap', radar: 'rd_radar', tower: 'rd_perch', air: 'rd_oak', tech: 'rd_cave', super: 'rd_summit' },
 };
 const VOICES = {
   chick: { sel: ['chksel1', 'chksel2'], ack: ['chkack1'], die: ['chkdie1'] },
@@ -176,7 +244,7 @@ function newGame(fac, diff, guestFac) {
     occ: new Int32Array(MW * MH),      // building id occupying the cell
     vis: new Uint8Array(MW * MH),      // player 0: 0 unexplored, 1 explored, 2 visible
     cam: { x: 0, y: 0, z: 1.6 },
-    sel: [], amove: false, place: null, tab: 'bldg',
+    sel: [], amove: false, place: null, tab: 'base',
     players: [], R, ev: [], resDirty: new Set(),
   };
   const efac = guestFac || (fac === 'dt' ? 'rd' : 'dt');
@@ -204,7 +272,7 @@ function newGame(fac, diff, guestFac) {
   buildSidebar();
 }
 function mkPlayer(id, fac, ai) {
-  return { id, fac, ai, money: id === 0 ? 3000 : 3000, power: 0, powerUse: 0, q: { bldg: null, barr: [], weap: [] }, aiState: { wave: 0, next: 30, buildIdx: 0, tick: 0 }, alive: true, home: [0, 0], lost: 0, killed: 0 };
+  return { id, fac, ai, money: id === 0 ? 3000 : 3000, power: 0, powerUse: 0, q: { bldg: null, barr: [], weap: [], air: [] }, superT: 0, radarT: 0, aiState: { wave: 0, next: 30, buildIdx: 0, tick: 0 }, alive: true, home: [0, 0], lost: 0, killed: 0 };
 }
 function baseZoom() { return clamp(Math.min(VW, VH) / (13 * CELL), 1.2, 3); }
 
@@ -406,13 +474,13 @@ function orderMove(units, wx, wy, attackMove) {
     const ox = u.def.kind === 'inf' ? ((i % 3) - 1) * 6 : 0;
     u.order = { t: attackMove ? 'amove' : 'move', x: s[0] * CELL + 12 + ox, y: s[1] * CELL + 12, tx: s[0], ty: s[1] };
     u.target = null;
-    u.path = findPath(Math.floor(u.x / CELL), Math.floor(u.y / CELL), s[0], s[1]);
+    u.path = u.def.kind === 'air' ? null : findPath(Math.floor(u.x / CELL), Math.floor(u.y / CELL), s[0], s[1]);
     if (u.def.harv) u.hstate = null;
   });
 }
 function orderAttack(units, target) {
   for (const u of units) {
-    if (u.def.harv) continue;
+    if (u.def.harv || !canTarget(u, target)) continue;
     u.order = { t: 'attack', id: target.id };
     u.target = target; u.path = null; u.repath = 0;
   }
@@ -421,7 +489,12 @@ function orderAttack(units, target) {
 // ---------------------------------------------------------------- simulation
 function update(dt) {
   G.t += dt;
-  for (const p of G.players) updateProduction(p, dt);
+  G.heroes = G.ents.filter((e) => e.unit && e.hp > 0 && (e.def.aura || e.def.slow));
+  G.detectors = G.ents.filter((e) => e.hp > 0 && e.def.detect);
+  G.reveals = (G.reveals || []).filter((r) => r.until > G.t);
+  for (const p of G.players) { updateProduction(p, dt); chargePowers(p, dt); }
+  for (const st of G.strikes || []) updateStrike(st, dt);
+  if (G.strikes) G.strikes = G.strikes.filter((st) => !st.done);
   for (const e of G.ents) {
     if (e.hp <= 0) continue;
     if (e.unit) updateUnit(e, dt); else updateBuilding(e, dt);
@@ -433,10 +506,11 @@ function update(dt) {
   G.fx = G.fx.filter((f) => f.t < f.life);
   // remove the dead
   let removed = false;
-  for (const e of G.ents) if (e.hp <= 0 && !e.gone) { onDeath(e); removed = true; }
+  for (const e of G.ents) { if (e.hp <= 0 && !e.gone) { onDeath(e); removed = true; } else if (e.boarded) removed = true; }
   if (removed) {
-    G.ents = G.ents.filter((e) => !e.gone);
-    G.sel = G.sel.filter((e) => !e.gone);
+    for (const e of G.ents) if (e.boarded) G.byId.delete(e.id);
+    G.ents = G.ents.filter((e) => !e.gone && !e.boarded);
+    G.sel = G.sel.filter((e) => !e.gone && !e.boarded);
   }
   if ((G.t * 4 | 0) !== ((G.t - dt) * 4 | 0)) updateVision();
   for (const p of G.players) if (p.ai) runAI(p, dt);
@@ -445,6 +519,8 @@ function update(dt) {
 function onDeath(e) {
   e.gone = true;
   G.byId.delete(e.id);
+  if (e.vanish) return;
+  if (e.load) { G.players[e.owner].lost += e.load.length; e.load = []; }
   if (e.bldg) {
     for (let y = 0; y < e.h; y++) for (let x = 0; x < e.w; x++) if (G.occ[idx(e.cx + x, e.cy + y)] === e.id) G.occ[idx(e.cx + x, e.cy + y)] = 0;
     for (let k = 0; k < e.w * e.h; k++) addFx({ k: 'boom', x: e.cx * CELL + Math.random() * e.w * CELL, y: e.cy * CELL + Math.random() * e.h * CELL, t: -Math.random() * .6, life: .7, r: 16 });
@@ -459,18 +535,21 @@ function onDeath(e) {
 }
 function updateBuilding(e, dt) {
   if (e.built < 1) { e.built = Math.min(1, e.built + dt / 1.2); return; }
+  if (e.def.income) G.players[e.owner].money += e.def.income * dt;
   if (e.def.b !== 'tower') return;
   e.cd -= dt * (lowPower(G.players[e.owner]) ? .5 : 1);
   e.scan -= dt;
-  if (e.target && (e.target.hp <= 0 || edgeDist(e.x, e.y, e.target) > e.def.range * CELL)) e.target = null;
+  if (e.revealT > 0) e.revealT -= dt;
+  if (e.target && (e.target.hp <= 0 || edgeDist(e.x, e.y, e.target) > e.def.range * CELL || hiddenFrom(e.target, e.owner))) e.target = null;
   if (!e.target && e.scan <= 0) { e.scan = .4; e.target = findEnemy(e, e.def.range); }
+  if (e.target) e.tface = Math.atan2(e.target.x - e.x, e.target.y - e.y);
   if (e.target && e.cd <= 0) { fire(e, e.target); e.cd = e.def.rof; }
 }
 function findEnemy(e, rangeCells, preferUnits = true) {
   const R = rangeCells * CELL;
   let best = null, bd = 1e9;
   for (const o of G.ents) {
-    if (o.hp <= 0 || o.owner === e.owner) continue;
+    if (o.hp <= 0 || o.owner === e.owner || !canTarget(e, o) || hiddenFrom(o, e.owner)) continue;
     const d = edgeDist(e.x, e.y, o);
     if (d > R) continue;
     const score = d + (o.bldg && preferUnits ? 200 : 0) + (o.def.harv ? 40 : 0);
@@ -482,18 +561,25 @@ function updateUnit(u, dt) {
   const d = u.def;
   u.cd -= dt;
   u.anim += dt;
+  if (d.regen && u.hp < d.hp) u.hp = Math.min(d.hp, u.hp + d.regen * dt);
+  if (u.revealT > 0) u.revealT -= dt;
+  if (u.boostT > 0) u.boostT -= dt;
+  if (d.burrow) u.still = u.moving || u.cd > d.rof - .3 ? 0 : (u.still || 0) + dt;
   if (d.harv) { updateHarvester(u, dt); return; }
+  if (d.heal) healNearby(u, dt);
+  if (u.order.t === 'eng' || u.order.t === 'enter') { updateApproach(u, dt); return; }
+  if (d.kind === 'air') { updateAir(u, dt); return; }
   const o = u.order;
   // pick targets: idle units defend themselves, attack-move units engage what they meet
   u.scan -= dt;
-  if ((o.t === 'idle' || o.t === 'amove' || o.t === 'guard') && u.scan <= 0) {
+  if (d.dmg && (o.t === 'idle' || o.t === 'amove' || o.t === 'guard') && u.scan <= 0) {
     u.scan = .5;
     const en = findEnemy(u, o.t === 'amove' ? d.sight : Math.max(d.range + 1.5, d.sight - 1));
     if (en) { u.prevOrder = o.t === 'amove' ? o : null; u.order = { t: 'attack', id: en.id, auto: true, ox: u.x, oy: u.y }; u.target = en; u.path = null; }
   }
   if (u.order.t === 'attack') {
     const t = G.byId.get(u.order.id);
-    if (!t || t.hp <= 0) { resumeAfterAttack(u); return; }
+    if (!t || t.hp <= 0 || !canTarget(u, t) || hiddenFrom(t, u.owner)) { resumeAfterAttack(u); return; }
     // auto-engaged idle units do not chase far from where they stood
     if (u.order.auto && !u.prevOrder && dist(u.x, u.y, u.order.ox, u.order.oy) > 8 * CELL) { u.order = { t: 'move', x: u.order.ox, y: u.order.oy }; u.path = findPath(cellOf(u.x), cellOf(u.y), cellOf(u.order.x), cellOf(u.order.y)); return; }
     const ed = edgeDist(u.x, u.y, t);
@@ -526,6 +612,126 @@ function updateUnit(u, dt) {
   }
   u.moving = false;
 }
+// ---- special units
+function canTarget(a, t) {
+  const d = a.def;
+  if (!d.dmg) return false;
+  if (t.def.kind === 'air') return !!d.aa;
+  return !d.airOnly;
+}
+function speedMul(u) {
+  let k = u.boostT > 0 ? 1.25 : 1;
+  for (const h of G.heroes || []) {
+    if (h.def.aura === 'speed' && h.owner === u.owner && h !== u && dist(h.x, h.y, u.x, u.y) < 4 * CELL) k *= 1.2;
+    if (h.def.slow && h.owner !== u.owner && dist(h.x, h.y, u.x, u.y) < 3 * CELL) k *= .6;
+  }
+  return k;
+}
+function healNearby(u, dt) {
+  let any = false;
+  for (const o of G.ents) if (o.unit && o !== u && o.owner === u.owner && o.hp > 0 && o.hp < o.def.hp && o.def.kind === 'inf' && dist(o.x, o.y, u.x, u.y) < 2.5 * CELL) { o.hp = Math.min(o.def.hp, o.hp + u.def.heal * dt); any = true; }
+  if (any) u.shootT = .2;
+  // idle healers walk to the closest wounded soldier nearby
+  if (u.order.t === 'idle' && (u.scan -= dt) <= 0) {
+    u.scan = 1;
+    let best = null, bd = u.def.sight * CELL;
+    for (const o of G.ents) if (o.unit && o !== u && o.owner === u.owner && o.hp > 0 && o.hp < o.def.hp * .9 && o.def.kind === 'inf') { const dd = dist(o.x, o.y, u.x, u.y); if (dd > 2 * CELL && dd < bd) { bd = dd; best = o; } }
+    if (best) orderMove([u], best.x, best.y, false);
+  }
+}
+// engineers walking to a building, infantry walking to a transport
+function updateApproach(u, dt) {
+  const t = G.byId.get(u.order.id);
+  if (!t || t.hp <= 0) { finishMove(u); return; }
+  const near = u.order.t === 'enter' ? dist(u.x, u.y, t.x, t.y) < 18 : edgeDist(u.x, u.y, t) < 10;
+  if (near) {
+    if (u.order.t === 'enter') {
+      t.load = t.load || [];
+      if (t.load.length >= t.def.cargo || t.owner !== u.owner) { finishMove(u); return; }
+      t.load.push(u); u.boarded = true; u.order = { t: 'idle' }; u.path = null;
+      return;
+    }
+    if (t.owner !== u.owner) captureBuilding(t, u.owner);
+    else { t.hp = t.def.hp; notify(u.owner, t.def.name + ' réparé'); }
+    u.vanish = true; u.hp = 0;
+    return;
+  }
+  u.repath = (u.repath || 0) - dt;
+  if (!u.path || !u.path.length || u.repath <= 0) {
+    u.repath = 1.2;
+    const tx = t.bldg ? clamp(cellOf(u.x), t.cx - 1, t.cx + t.w) : cellOf(t.x), ty = t.bldg ? clamp(cellOf(u.y), t.cy - 1, t.cy + t.h) : cellOf(t.y);
+    u.path = findPath(cellOf(u.x), cellOf(u.y), tx, ty, 3000);
+  }
+  followPath(u, dt);
+  if (!u.path || !u.path.length) stepTo(u, t.x, t.y, dt);
+}
+function captureBuilding(b, owner) {
+  const old = b.owner;
+  b.owner = owner; b.target = null;
+  recalcPower(old); recalcPower(owner);
+  notify(owner, b.def.name + ' capturé !', 'crackers');
+  notify(old, 'Un ennemi a capturé ton ' + b.def.name.toLowerCase() + ' !', 'alarm');
+  G.players[old].lost++;
+}
+function unload(t) {
+  if (!t.load || !t.load.length) return;
+  for (const u of t.load) {
+    const c = nearestFree(cellOf(t.x), cellOf(t.y) + 1, 4) || [cellOf(t.x), cellOf(t.y)];
+    u.x = c[0] * CELL + 12 + (Math.random() - .5) * 8; u.y = c[1] * CELL + 12; u.boarded = false; u.order = { t: 'idle' }; u.path = null; u.hp = Math.max(1, u.hp);
+    G.ents.push(u); G.byId.set(u.id, u);
+  }
+  t.load = [];
+}
+function deployMcv(u) {
+  const cx = cellOf(u.x) - 1, cy = cellOf(u.y) - 1, d = DEFS[u.def.mcv];
+  for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
+    const X = cx + x, Y = cy + y;
+    if (!inMap(X, Y) || X < 1 || Y < 1 || X >= MW - 1 || Y >= MH - 1 || G.terrain[idx(X, Y)] !== 0 || G.occ[idx(X, Y)]) return false;
+    for (const o of G.ents) if (o.unit && o !== u && o.hp > 0 && o.def.kind !== 'air' && cellOf(o.x) === X && cellOf(o.y) === Y) return false;
+  }
+  u.vanish = true; u.hp = 0;
+  spawnBuilding(u.def.mcv, u.owner, cx, cy);
+  return true;
+}
+// aircraft ignore the ground: they fly straight
+function updateAir(u, dt) {
+  const d = u.def, o = u.order;
+  u.scan -= dt;
+  if (d.dmg && (o.t === 'idle' || o.t === 'amove') && u.scan <= 0) {
+    u.scan = .5;
+    const en = findEnemy(u, d.sight);
+    if (en) { u.prevOrder = o.t === 'amove' ? o : null; u.order = { t: 'attack', id: en.id, auto: true, ox: u.x, oy: u.y }; }
+  }
+  if (u.order.t === 'attack') {
+    const t = G.byId.get(u.order.id);
+    if (!t || t.hp <= 0 || !canTarget(u, t) || hiddenFrom(t, u.owner)) { resumeAfterAttack(u); return; }
+    if (edgeDist(u.x, u.y, t) <= d.range * CELL) {
+      const want = Math.atan2(t.x - u.x, t.y - u.y);
+      u.face = turn(u.face, want, 6 * dt); u.tface = u.face;
+      if (u.cd <= 0) { fire(u, t); u.cd = d.rof; }
+      flyTo(u, t.x + Math.sin(G.t * 1.7 + u.id) * 14, t.y + Math.cos(G.t * 1.7 + u.id) * 14, dt, .35);
+    } else flyTo(u, t.x, t.y, dt);
+    return;
+  }
+  if (o.t === 'move' || o.t === 'amove') { if (dist(u.x, u.y, o.x, o.y) < 6) finishMove(u); else flyTo(u, o.x, o.y, dt); return; }
+  u.moving = false;
+}
+function flyTo(u, x, y, dt, k = 1) {
+  const want = Math.atan2(x - u.x, y - u.y);
+  u.face = turn(u.face, want, 4 * dt); u.tface = u.face;
+  const sp = u.def.speed * CELL * dt * k * speedMul(u), dd = dist(u.x, u.y, x, y), m = Math.min(1, sp / Math.max(dd, .001));
+  u.x = clamp(u.x + (x - u.x) * m, 4, MW * CELL - 4); u.y = clamp(u.y + (y - u.y) * m, 4, MH * CELL - 4);
+  u.moving = true;
+}
+// stealth: burrowed marmots, drillers and camouflaged nests are hidden from a player without a detector nearby
+function hiddenFrom(e, viewer) {
+  if (e.owner === viewer) return false;
+  const st = e.def.stealth || (e.def.burrow && (e.still || 0) > 2);
+  if (!st || e.revealT > 0) return false;
+  for (const o of G.detectors || []) if (o.owner === viewer && dist(o.x, o.y, e.x, e.y) <= (o.bldg ? o.def.detect : 2.5) * CELL) return false;
+  for (const r of G.reveals || []) if (r.owner === viewer && dist(r.x, r.y, e.x, e.y) < r.r) return false;
+  return true;
+}
 function finishMove(u) { u.order = { t: 'idle' }; u.path = null; u.moving = false; u.stuck = 0; }
 function resumeAfterAttack(u) {
   u.target = null;
@@ -551,7 +757,7 @@ function stepTo(u, x, y, dt) {
   const veh = u.def.kind === 'veh';
   u.face = turn(u.face, want, (veh ? 5 : 16) * dt);
   if (veh && Math.abs(angDiff(u.face, want)) > .6) { u.moving = false; return; }
-  const sp = u.def.speed * CELL * dt;
+  const sp = u.def.speed * CELL * dt * speedMul(u);
   const ox = u.x, oy = u.y;
   const d = dist(u.x, u.y, x, y), k = Math.min(1, sp / Math.max(d, .001));
   const nx = u.x + (x - u.x) * k, ny = u.y + (y - u.y) * k;
@@ -590,6 +796,7 @@ function tryNudge(e, dx, dy) { const nx = e.x + dx, ny = e.y + dy; if (passable(
 // ---------------------------------------------------------------- combat
 function fire(src, t) {
   const d = src.def;
+  src.revealT = 2.5;
   const sx = src.x, sy = src.y - (src.bldg ? 14 : 4);
   snd(d.snd, .55, src.x, src.y);
   if (d.arc || d.proj) {
@@ -613,7 +820,7 @@ function updateProj(p, dt) {
     if (d.hit) snd(d.hit, .6, p.x1, p.y1);
     const src = G.byId.get(p.src) || { owner: p.owner, x: p.x0, y: p.y0 };
     for (const o of G.ents) {
-      if (o.hp <= 0 || o.owner === p.owner) continue;
+      if (o.hp <= 0 || o.owner === p.owner || (o.def.kind === 'air' && !d.aa)) continue;
       const ed = edgeDist(p.x1, p.y1, o);
       if (ed <= R) damage(o, d, src, 1 - .5 * ed / R);
     }
@@ -624,7 +831,8 @@ function updateProj(p, dt) {
 }
 function damage(t, d, src, f = 1) {
   const arm = t.bldg ? 'bldg' : t.def.armor;
-  const mult = (VS[d.wc] || VS.small)[arm];
+  let mult = (VS[d.wc] || VS.small)[arm];
+  if (src.def && src.def.fac === 'dt' && src.def.kind === 'inf') for (const h of G.heroes || []) if (h.def.aura === 'dmg' && h.owner === src.owner && h !== src && dist(h.x, h.y, src.x, src.y) < 4 * CELL) { mult *= 1.15; break; }
   t.hp -= d.dmg * mult * f;
   t.hitT = .15;
   if (t.hp <= 0) { G.players[src.owner] && G.players[src.owner].killed++; return; }
@@ -635,6 +843,46 @@ function damage(t, d, src, f = 1) {
   const vp = G.players[t.owner];
   if (t.bldg && !vp.ai && G.t - (vp.alarmT || -99) > 12) { vp.alarmT = G.t; notify(t.owner, 'Ta base est attaquée !', 'alarm'); }
   vp.underAttack = { x: t.x, y: t.y, t: G.t };
+}
+
+// ---------------------------------------------------------------- special powers
+function chargePowers(p, dt) {
+  const k = lowPower(p) ? .5 : 1;
+  const sup = G.ents.find((e) => e.bldg && e.owner === p.id && e.hp > 0 && e.def.b === 'super' && e.built >= 1);
+  p.superT = sup ? Math.min(sup.def.charge, p.superT + dt * k) : 0; p.superMax = sup ? sup.def.charge : 0; p.superName = sup ? sup.def.power2 : '';
+  const rad = G.ents.find((e) => e.bldg && e.owner === p.id && e.hp > 0 && e.def.b === 'radar' && e.built >= 1);
+  p.radarT = rad ? Math.min(rad.def.charge, p.radarT + dt * k) : 0; p.radarMax = rad ? rad.def.charge : 0; p.radarName = rad ? rad.def.power2 : '';
+}
+function usePower(p, kind, x, y) {
+  if (kind === 'super') {
+    if (!p.superMax || p.superT < p.superMax) return;
+    p.superT = 0;
+    (G.strikes = G.strikes || []).push({ owner: p.id, x, y, t: -2.5, fac: p.fac });
+    for (const o of G.players) if (o.id !== p.id) notify(o.id, (p.fac === 'dt' ? 'Pluie d\'œufs' : 'Avalanche') + ' en approche !', 'alarm');
+    notify(p.id, p.superName + ' lancée !');
+  } else if (kind === 'radar') {
+    if (!p.radarMax || p.radarT < p.radarMax) return;
+    p.radarT = 0;
+    if (p.fac === 'dt') { for (const u of G.ents) if (u.unit && u.owner === p.id && dist(u.x, u.y, x, y) < 5 * CELL) u.boostT = 20; snd('dtsel1', .8, x, y); }
+    else { (G.reveals = G.reveals || []).push({ owner: p.id, x, y, r: 7 * CELL, until: G.t + 20 }); snd('alarm', .6, x, y); }
+    addFx({ k: 'ring', x, y, t: 0, life: 1, r: (p.fac === 'dt' ? 5 : 7) * CELL, c: p.fac === 'dt' ? '#ffd34d' : '#bfe8ff' });
+  }
+}
+function updateStrike(st, dt) {
+  st.t += dt;
+  if (st.t < 0) { if (Math.random() < .3) addFx({ k: 'boom', x: st.x + (Math.random() - .5) * 120, y: st.y + (Math.random() - .5) * 120, t: 0, life: .5, r: 6, egg: st.fac === 'dt', snow: st.fac === 'rd' }); return; }
+  if (st.done) return;
+  st.done = true;
+  const R = 3.5 * CELL;
+  for (let k = 0; k < 18; k++) addFx({ k: 'boom', x: st.x + (Math.random() - .5) * R * 2, y: st.y + (Math.random() - .5) * R * 2, t: -Math.random() * .8, life: .8, r: 22, egg: st.fac === 'dt', snow: st.fac === 'rd' });
+  snd('bigcannon', 1, st.x, st.y); snd(st.fac === 'dt' ? 'eggsplat' : 'coconut', 1, st.x, st.y);
+  const src = { owner: st.owner, x: st.x, y: st.y, def: {} };
+  for (const o of G.ents) {
+    if (o.hp <= 0 || o.owner === st.owner || o.def.kind === 'air') continue;
+    const ed = edgeDist(st.x, st.y, o);
+    if (ed > R) continue;
+    damage(o, { dmg: o.bldg ? 900 : o.def.kind === 'inf' ? 700 : 500, wc: 'arc' }, src, 1 - .5 * ed / R);
+  }
 }
 
 // ---------------------------------------------------------------- harvesting
@@ -737,8 +985,11 @@ function queueFor(type) { const d = DEFS[type]; return d.b ? 'bldg' : d.from; }
 function startBuild(p, type) {
   const d = DEFS[type];
   if (!reqMet(p.id, type)) return 'Il faut d\'abord : ' + reqName(p, d.req);
+  if (d.hero && (G.ents.some((e) => e.owner === p.id && e.type === type && e.hp > 0) || (p.q[d.from] || []).some((i) => i.type === type))) return 'Un seul héros de ce type à la fois';
+  if (d.max && G.ents.filter((e) => e.owner === p.id && e.type === type && e.hp > 0).length >= d.max) return 'Maximum atteint (' + d.max + ')';
   if (d.b) {
     if (!has(p.id, 'fact')) return 'Plus de bâtiment principal';
+    if (d.wall) return 'wall';
     if (p.q.bldg) return p.q.bldg.type === type && p.q.bldg.ready ? 'place' : 'Un bâtiment est déjà en construction';
     p.q.bldg = { type, paid: 0, prog: 0, ready: false };
     return null;
@@ -749,7 +1000,7 @@ function startBuild(p, type) {
   q.push({ type, paid: 0, prog: 0 });
   return null;
 }
-function reqName(p, role) { const t = p.fac + '_' + (role === 'tower' ? (p.fac === 'dt' ? 'nest' : 'perch') : role); return DEFS[t] ? DEFS[t].name : role; }
+function reqName(p, role) { const t = ROLE_TYPE[p.fac][role]; return DEFS[t] ? DEFS[t].name : role; }
 function cancelBuild(p, type) {
   const d = DEFS[type];
   if (d.b) { if (p.q.bldg && p.q.bldg.type === type) { p.money += p.q.bldg.paid; p.q.bldg = null; if (G.place && p.id === ME) endPlace(); return true; } return false; }
@@ -772,7 +1023,7 @@ function updateProduction(p, dt) {
     if (!has(p.id, 'fact')) { p.q.bldg = null; }
     else if (advance(p, p.q.bldg, dt)) { p.q.bldg.ready = true; if (!p.ai) notify(p.id, DEFS[p.q.bldg.type].name + ' prêt : touche-le pour le poser', 'crackers'); }
   }
-  for (const role of ['barr', 'weap']) {
+  for (const role of ['barr', 'weap', 'air']) {
     const q = p.q[role];
     if (!q.length) continue;
     const prod = G.ents.find((e) => e.bldg && e.owner === p.id && e.hp > 0 && e.def.b === role && e.built >= 1);
@@ -780,7 +1031,7 @@ function updateProduction(p, dt) {
     if (advance(p, q[0], dt)) {
       const it = q.shift();
       const ex = prod.cx + (prod.w >> 1), ey = prod.cy + prod.h;
-      const c = nearestFree(ex, ey, 5) || [ex, ey];
+      const c = DEFS[it.type].kind === 'air' ? [ex, prod.cy + (prod.h >> 1)] : nearestFree(ex, ey, 5) || [ex, ey];
       const u = spawnUnit(it.type, p.id, c[0] * CELL + 12, c[1] * CELL + 12);
       u.face = 0;
       if (!u.def.harv) {
@@ -824,7 +1075,16 @@ function placeBuilding(p, cx, cy) {
 }
 
 // ---------------------------------------------------------------- computer player
-const AI_PLAN = ['powr', 'barr', 'proc', 'powr', 'weap', 'tower', 'powr', 'radar', 'proc', 'tower', 'powr', 'barr', 'weap', 'tower', 'powr'];
+const AI_PLAN = ['powr', 'barr', 'proc', 'powr', 'weap', 'tower', 'powr', 'radar', 'proc', 'tower', 'powr', 'air', 'tech', 'powr', 'tower', 'eco', 'super', 'powr', 'tower'];
+// what the computer trains, by building and by game stage
+const AI_UNITS = {
+  dt: { barr: ['dt_chick', 'dt_chicken', 'dt_chicken', 'dt_grenadier', 'dt_grenadier', 'dt_motherhen', 'dt_dragonrooster', 'dt_dragonrooster', 'dt_schweppes', 'dt_dongtaorhlelas'],
+        weap: ['dt_scooter', 'dt_tractor', 'dt_tractor', 'dt_ricetruck', 'dt_firecrackerlauncher', 'dt_eggcatapult', 'dt_criminal'],
+        air: ['dt_chickcopter', 'dt_chickcopter', 'dt_chickcannon'] },
+  rd: { barr: ['rd_scout', 'rd_guard', 'rd_guard', 'rd_acorn', 'rd_acorn', 'rd_herbalist', 'rd_driller', 'rd_driller', 'rd_greatwhistler'],
+        weap: ['rd_ram', 'rd_stump', 'rd_stump', 'rd_woodtank', 'rd_conecatapult'],
+        air: ['rd_flyingsquirrel', 'rd_flyingsquirrel', 'rd_squadron'] },
+};
 function runAI(p, dt) {
   const s = p.aiState;
   s.tick -= dt;
@@ -843,7 +1103,9 @@ function runAI(p, dt) {
     else if (s.buildIdx < AI_PLAN.length) role = AI_PLAN[s.buildIdx];
     else if (G.t > 400 && count('tower') < 6 && p.money > 2500) role = 'tower';
     if (role) {
-      const t = fac + '_' + (role === 'tower' ? (fac === 'dt' ? 'nest' : 'perch') : role);
+      let t = role === 'eco' ? (fac === 'dt' ? 'dt_goldmine' : 'rd_proc') : ROLE_TYPE[fac][role];
+      if (role === 'tower' && Math.random() < .5) t = fac === 'dt' ? pick(['dt_mortar', 'dt_firecracker', 'dt_nest']) : pick(['rd_conelauncher', 'rd_perch']);
+      if (role === 'powr' && reqMet(id, fac + '_bigpowr') && Math.random() < .5) t = fac + '_bigpowr';
       if (reqMet(id, t) && p.money > DEFS[t].cost * .4) { if (startBuild(p, t) === null && role === AI_PLAN[s.buildIdx]) s.buildIdx++; }
       else if (!reqMet(id, t) && role === AI_PLAN[s.buildIdx]) s.buildIdx++;
     }
@@ -852,18 +1114,23 @@ function runAI(p, dt) {
   // units
   const mine = G.ents.filter((e) => e.unit && e.owner === id && e.hp > 0);
   const harvs = mine.filter((e) => e.def.harv).length, procs = G.ents.filter((e) => e.bldg && e.owner === id && e.def.b === 'proc').length;
-  const U = ORDER[fac].unit;
-  if (harvs < Math.min(procs * 2, 3) && p.q.weap.length === 0 && producerFor(id, U[7])) startBuild(p, U[7]);
+  const harvType = fac + '_harv';
+  if (harvs < Math.min(procs * 2, 3) && p.q.weap.length === 0 && producerFor(id, harvType)) startBuild(p, harvType);
   // keep money for the base plan before spending on troops
   const saving = s.buildIdx < 6 && !p.q.bldg && p.money < 1600;
-  if (!saving && p.q.barr.length < (p.money > 1500 ? 2 : 1) && producerFor(id, U[0])) {
-    const r = Math.random();
-    startBuild(p, r < .25 ? U[0] : r < .7 || !reqMet(id, U[2]) ? U[1] : U[2]);
-  }
-  if (!saving && p.q.weap.length < 2 && producerFor(id, U[3]) && p.money > 600) {
-    const opts = [U[3], U[4], U[4]];
-    if (reqMet(id, U[5])) opts.push(U[5], U[6], U[4]);
-    startBuild(p, pick(opts));
+  const tryTrain = (role, n, minMoney) => {
+    if (saving || p.q[role].length >= n || p.money < minMoney) return;
+    const list = AI_UNITS[fac][role];
+    for (let k = 0; k < 4; k++) { const t = pick(list); if (startBuild(p, t) === null) return; }
+  };
+  tryTrain('barr', p.money > 1500 ? 2 : 1, 0);
+  tryTrain('weap', 2, 600);
+  tryTrain('air', 1, 1500);
+  // special powers
+  if (p.superMax && p.superT >= p.superMax) { const tg = enemyTarget(p, true); if (tg) usePower(p, 'super', tg.x, tg.y); }
+  if (p.radarMax && p.radarT >= p.radarMax && s.wave > 0) {
+    if (fac === 'dt') { const a = mine.find((e) => e.order.t === 'amove' || e.order.t === 'attack'); if (a) usePower(p, 'radar', a.x, a.y); }
+    else { const tg = enemyTarget(p); if (tg) usePower(p, 'radar', tg.x, tg.y); }
   }
   // army
   const army = mine.filter((e) => !e.def.harv);
@@ -893,8 +1160,12 @@ function ringFree(cx, cy, w, h) {
   }
   return true;
 }
-function enemyTarget(p) {
+function enemyTarget(p, crowd) {
   let best = null, bd = 1e9;
+  if (crowd) { // the enemy building with the most neighbours
+    for (const e of G.ents) if (e.owner !== p.id && e.hp > 0 && e.bldg) { const n = -G.ents.filter((o) => o.owner === e.owner && o.hp > 0 && dist(o.x, o.y, e.x, e.y) < 4 * CELL).length; if (n < bd) { bd = n; best = e; } }
+    return best;
+  }
   for (const e of G.ents) if (e.owner !== p.id && e.hp > 0 && e.bldg) { const d = dist(e.x, e.y, p.home[0] * CELL, p.home[1] * CELL); if (d < bd) { bd = d; best = e; } }
   return best;
 }
@@ -930,8 +1201,13 @@ function updateVision() {
       if ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 <= r2) V[idx(x, y)] = 2;
     }
   }
+  for (const rv of G.reveals || []) {
+    if (rv.owner !== ME) continue;
+    const r = rv.r / CELL, cx = rv.x / CELL, cy = rv.y / CELL;
+    for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if (inMap(x, y) && (x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 <= r * r) V[idx(x, y)] = 2;
+  }
 }
-const visibleTo0 = (e) => e.owner === ME || G.vis[idx(cellOf(e.x), cellOf(e.y))] === 2 || (e.bldg && G.vis[idx(e.cx, e.cy)] >= 1);
+const visibleTo0 = (e) => e.owner === ME || !(G.guest ? e.hid : hiddenFrom(e, ME)) && ( G.vis[idx(cellOf(e.x), cellOf(e.y))] === 2 || (e.bldg && G.vis[idx(e.cx, e.cy)] >= 1));
 
 function checkEnd() {
   if (G.over) return;
@@ -1038,10 +1314,18 @@ function render() {
       ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x1, f.y1); ctx.stroke();
     } else if (f.k === 'boom') {
       const k = f.t / f.life;
-      ctx.fillStyle = f.egg ? `rgba(255,240,190,${1 - k})` : `rgba(255,${160 - 100 * k},40,${1 - k})`;
+      ctx.fillStyle = f.snow ? `rgba(240,248,255,${1 - k})` : f.egg ? `rgba(255,240,190,${1 - k})` : `rgba(255,${160 - 100 * k},40,${1 - k})`;
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (.4 + k * .6), 0, 7); ctx.fill();
-      if (f.egg) { ctx.fillStyle = `rgba(255,200,40,${1 - k})`; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .3, 0, 7); ctx.fill(); }
+      if (f.snow) { ctx.fillStyle = `rgba(190,220,255,${(1 - k) * .8})`; ctx.beginPath(); ctx.arc(f.x - 4, f.y - 3, f.r * .5, 0, 7); ctx.fill(); }
+      else if (f.egg) { ctx.fillStyle = `rgba(255,200,40,${1 - k})`; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .3, 0, 7); ctx.fill(); }
       else { ctx.fillStyle = `rgba(60,50,40,${(1 - k) * .6})`; ctx.beginPath(); ctx.arc(f.x + 3, f.y - 6 - k * 8, f.r * .5 * (k + .3), 0, 7); ctx.fill(); }
+    } else if (f.k === 'ring') {
+      const k = f.t / f.life;
+      ctx.strokeStyle = f.c; ctx.globalAlpha = 1 - k; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (.3 + k * .7), 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    } else if (f.k === 'coin') {
+      const k = f.t / f.life;
+      ctx.fillStyle = `rgba(255,215,60,${1 - k})`; ctx.beginPath(); ctx.arc(f.x, f.y - k * 14, 2.5, 0, 7); ctx.fill();
     } else if (f.k === 'mark') {
       const k = f.t / f.life;
       ctx.strokeStyle = f.c; ctx.lineWidth = 1.5;
@@ -1085,13 +1369,35 @@ function drawBuilding(e) {
   else if (m.seq.idle && m.seq.idle[1] > 1) f = m.seq.idle[0] + ((G.t * 8) | 0) % m.seq.idle[1];
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(e.cx * CELL + 2, e.cy * CELL + 4, e.w * CELL, e.h * CELL);
   if (e.hitT > 0) { e.hitT -= 1 / 60; ctx.filter = 'brightness(1.6)'; }
+  if (e.owner === ME && e.def.stealth && !(e.revealT > 0)) ctx.globalAlpha = .6;
   drawFrame(name, e.owner, f, cx, cy);
+  // defence towers: turret turned towards the target
+  if (e.built >= 1 && m.seq.turret) { const t = m.seq[e.hp < e.def.hp / 2 && m.seq['damaged-turret'] ? 'damaged-turret' : 'turret']; drawFrame(name, e.owner, t[0] + facingIndex(e.tface ?? 0, t[2]), cx, cy); }
+  if (e.def.income && e.built >= 1 && Math.sin(G.t * 2 + e.id) > .97) addLocalSparkle(cx, cy - 10);
+  ctx.globalAlpha = 1;
   ctx.filter = 'none';
 }
+function addLocalSparkle(x, y) { G.fx.push({ k: 'coin', x, y, t: 0, life: .9 }); }
 function drawUnit(e) {
   const d = e.def, name = e.type, m = META[name];
   if (!m) return;
   if (e.hitT > 0) e.hitT -= 1 / 60;
+  const hiddenMine = e.owner === ME && (d.stealth || (d.burrow && (e.still || 0) > 2)) && !(e.revealT > 0);
+  if (hiddenMine) ctx.globalAlpha = .45;
+  if (e.boostT > 0 && ((G.t * 8) | 0) % 2) { ctx.fillStyle = 'rgba(255,211,77,.35)'; ctx.beginPath(); ctx.arc(e.x, e.y, 9, 0, 7); ctx.fill(); }
+  if (d.kind === 'air') {
+    const alt = 16 + Math.sin(G.t * 2 + e.id) * 1.5;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(e.x, e.y + 4, 10, 4, 0, 0, 7); ctx.fill();
+    const fly = seq(name, 'fly-g4');
+    if (fly) drawFrame(name, e.owner, fly[0] + ((e.anim * 14) | 0) % fly[1], e.x, e.y - alt);
+    else {
+      const body = seq(name, 'idle') || [0, 1, 32];
+      drawFrame(name, e.owner, body[0] + facingIndex(e.face, body[2]), e.x, e.y - alt);
+      const r = seq(name, 'rotor'); if (r) drawFrame(name, e.owner, r[0] + ((e.anim * 12) | 0) % r[1], e.x, e.y - alt);
+    }
+    ctx.globalAlpha = 1;
+    return;
+  }
   if (d.kind === 'inf') {
     let s = seq(name, 'stand'), f;
     if (e.shootT > 0 && seq(name, 'shoot')) { e.shootT -= 1 / 60; s = seq(name, 'shoot'); f = s[0] + facingIndex(e.face, s[2]) * s[1] + ((1 - e.shootT / .35) * s[1] | 0) % s[1]; }
@@ -1099,6 +1405,7 @@ function drawUnit(e) {
     else f = s[0] + facingIndex(e.face, s[2]);
     ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(e.x, e.y + 6, 6, 3, 0, 0, 7); ctx.fill();
     drawFrame(name, e.owner, f, e.x, e.y - 2);
+    if (d.hero) { ctx.fillStyle = '#ffd34d'; ctx.font = 'bold 8px sans-serif'; ctx.fillText('★', e.x - 3, e.y - (m.fh / 2) - 2); }
   } else {
     const body = seq(name, e.moving && seq(name, 'move') ? 'move' : 'idle') || [0, 1, 32];
     let f = body[0] + facingIndex(e.face, body[2]) * body[1] + (body[1] > 1 ? ((e.anim * 8) | 0) % body[1] : 0);
@@ -1107,7 +1414,9 @@ function drawUnit(e) {
     drawFrame(img, e.owner, f, e.x, e.y);
     if (d.turret && seq(name, 'turret')) { const t = seq(name, 'turret'); drawFrame(name, e.owner, t[0] + facingIndex(e.tface ?? e.face, t[2]), e.x, e.y - 2); }
     if (d.harv && e.carry > 0) { ctx.fillStyle = G.players[e.owner].fac === 'dt' ? '#f1d468' : '#8a5a22'; ctx.fillRect(e.x - 5, e.y - 14, 10 * e.carry / 700, 2); }
+    if (e.load && e.load.length && e.owner === ME) { ctx.fillStyle = '#fff'; ctx.font = 'bold 8px sans-serif'; ctx.fillText(e.load.length + '/' + d.cargo, e.x - 6, e.y - 16); }
   }
+  ctx.globalAlpha = 1;
 }
 function drawSelection(e) {
   ctx.strokeStyle = e.owner === ME ? 'rgba(255,255,255,.9)' : 'rgba(255,90,90,.9)'; ctx.lineWidth = 1;
@@ -1180,6 +1489,7 @@ function buildSidebar() {
 }
 function clickItem(t) {
   const p = G.players[ME], d = DEFS[t];
+  if (d.wall) { if (!has(ME, 'fact')) { hint('Plus de bâtiment principal'); return; } beginPlace(t); hint(d.name + ' — ' + d.desc); return; }
   if (d.b && p.q.bldg && p.q.bldg.type === t && p.q.bldg.ready) { beginPlace(t); return; }
   if (NET && NET.role === 'guest') {
     // the host decides; show the obvious refusals right away
@@ -1197,7 +1507,7 @@ function refreshSidebar() {
   const p = G.players[ME];
   for (const el of document.querySelectorAll('#items .item')) {
     const t = el.dataset.type, d = DEFS[t];
-    const locked = !reqMet(0, t) || (d.b ? !has(0, 'fact') : !producerFor(0, t));
+    const locked = !reqMet(ME, t) || (d.b ? !has(ME, 'fact') : !producerFor(ME, t)) || (d.max && G.ents.filter((e) => e.owner === ME && e.type === t && e.hp > 0).length >= d.max);
     el.classList.toggle('locked', locked);
     el.classList.toggle('poor', p.money < d.cost * .1);
     let prog = 0, cnt = '', ready = false;
@@ -1210,9 +1520,19 @@ function refreshSidebar() {
     if (!ready && r) r.remove();
   }
   $('#money').textContent = Math.floor(p.money);
-  const pw = $('#power');
-  pw.textContent = `⚡ ${p.power - p.powerUse}`;
-  pw.classList.toggle('low', lowPower(p));
+  // deploy button and special powers
+  const dep = G.sel.some((e) => e.owner === ME && e.unit && (e.def.mcv || (e.def.cargo && (e.load && e.load.length || e.loaded))));
+  $('#btn-deploy').classList.toggle('hidden', !dep);
+  const pw = [];
+  if (p.superMax) pw.push(['super', p.superName, p.superT / p.superMax]);
+  if (p.radarMax) pw.push(['radar', p.radarName, p.radarT / p.radarMax]);
+  const box = $('#powers');
+  const key = pw.map((x) => x[0] + x[1]).join();
+  if (box.dataset.key !== key) { box.dataset.key = key; box.innerHTML = pw.map((x) => `<button data-p="${x[0]}"><span class="pfill"></span><span class="ptxt">${x[1]}</span></button>`).join(''); }
+  pw.forEach(([k, , r]) => { const b = box.querySelector(`[data-p="${k}"]`); if (!b) return; b.querySelector('.pfill').style.width = Math.min(100, r * 100) + '%'; b.classList.toggle('ready', r >= 1); b.classList.toggle('on', G.target === k); });
+  const pe = $('#power');
+  pe.textContent = `⚡ ${p.power - p.powerUse}`;
+  pe.classList.toggle('low', lowPower(p));
 }
 let hintTimer = 0;
 function hint(s) { $('#hint').textContent = s; clearTimeout(hintTimer); hintTimer = setTimeout(() => ($('#hint').textContent = ''), 5000); }
@@ -1311,7 +1631,7 @@ function entityAt(wx, wy, filter) {
   for (const e of G.ents) {
     if (e.hp <= 0 || !visibleTo0(e) || (filter && !filter(e))) continue;
     if (e.bldg) { if (wx >= e.cx * CELL && wx < (e.cx + e.w) * CELL && wy >= e.cy * CELL - 8 && wy < (e.cy + e.h) * CELL) { const d = 30; if (d < bd) { bd = d; best = e; } } continue; }
-    const d = dist(wx, wy, e.x, e.y - 3);
+    const d = dist(wx, wy, e.x, e.y - (e.def.kind === 'air' ? 16 : 3));
     const r = (e.def.kind === 'inf' ? 13 : 17) / Math.min(1, G.cam.z / 1.5);
     if (d < r && d < bd) { bd = d; best = e; }
   }
@@ -1322,8 +1642,14 @@ function tap(sx, sy) {
   if (G.place) { movePlace(sx, sy); return; }
   const now = performance.now(), dbl = now - input.lastTap < 300 && dist(sx, sy, input.lastX, input.lastY) < 30;
   input.lastTap = now; input.lastX = sx; input.lastY = sy;
+  if (G.target) { act({ c: 'power', kind: G.target, x: wx | 0, y: wy | 0 }); G.target = null; hint(''); return; }
   const hit = entityAt(wx, wy);
   const mySel = G.sel.filter((e) => e.owner === ME && e.unit);
+  // own transport tapped with infantry selected: they climb in; own building tapped with an engineer: repair
+  if (hit && hit.owner === ME && mySel.length && !mySel.includes(hit)) {
+    if (hit.def.cargo && mySel.some((u) => u.def.kind === 'inf')) { act({ c: 'enter', tid: hit.id, ids: mySel.filter((u) => u.def.kind === 'inf').map((u) => u.id) }); voice(mySel[0], 'ack'); hint('Les fantassins montent à bord'); return; }
+    if (hit.bldg && hit.hp < hit.def.hp && mySel.some((u) => u.def.eng)) { act({ c: 'go', tid: hit.id, ids: mySel.filter((u) => u.def.eng).map((u) => u.id), x: hit.x | 0, y: hit.y | 0 }); voice(mySel[0], 'ack'); hint('Réparation en route'); return; }
+  }
   if (hit && hit.owner === ME) {
     if (dbl && hit.unit) { selectSameType(sx, sy); return; }
     if (hit.unit) { G.sel = [hit]; voice(hit, 'sel'); }
@@ -1348,7 +1674,7 @@ function command(sx, sy, forceMove) {
     return;
   }
   const hit = entityAt(wx, wy, (e) => e.owner !== ME);
-  const attack = hit && !forceMove && units.some((u) => !u.def.harv);
+  const attack = hit && !forceMove && units.some((u) => !u.def.harv && canTarget(u, hit) || u.def.eng && hit.bldg);
   act({ c: 'go', ids: units.map((u) => u.id), x: wx | 0, y: wy | 0, amove: !!G.amove, tid: attack ? hit.id : 0 });
   G.fx.push(attack ? { k: 'mark', x: hit.x, y: hit.y, t: 0, life: .5, c: '#f55' } : { k: 'mark', x: wx, y: wy, t: 0, life: .5, c: G.amove ? '#f95' : '#9f9' });
   voice(units[0], 'ack');
@@ -1367,7 +1693,10 @@ function doCmd(owner, c) {
       const units = (c.ids || []).map((id) => G.byId.get(id)).filter((e) => e && e.owner === owner && e.unit && e.hp > 0);
       const fighters = units.filter((u) => !u.def.harv), harv = units.filter((u) => u.def.harv);
       const target = c.tid && G.byId.get(c.tid);
-      if (target && target.owner !== owner && target.hp > 0 && fighters.length) { orderAttack(fighters, target); return null; }
+      const engs = units.filter((u) => u.def.eng);
+      if (target && target.bldg && engs.length) for (const u of engs) { u.order = { t: 'eng', id: target.id }; u.path = null; }
+      if (target && target.owner !== owner && target.hp > 0 && fighters.some((u) => canTarget(u, target))) { orderAttack(fighters, target); return null; }
+      if (target && target.bldg && engs.length) return null;
       // harvesters sent onto a resource cell harvest there
       const cx = cellOf(c.x), cy = cellOf(c.y);
       if (harv.length && G.res[idx(cx, cy)] > 0) { for (const h of harv) { h.rc = [cx, cy]; h.hstate = 'goto'; h.order = { t: 'harvest' }; h.path = findPath(cellOf(h.x), cellOf(h.y), cx, cy); } }
@@ -1375,6 +1704,29 @@ function doCmd(owner, c) {
       orderMove(fighters, c.x, c.y, !!c.amove);
       return null;
     }
+    case 'enter': {
+      const t = G.byId.get(c.tid);
+      if (!t || t.owner !== owner || !t.def.cargo) return null;
+      for (const id of c.ids || []) { const u = G.byId.get(id); if (u && u.owner === owner && u.unit && u.def.kind === 'inf' && !u.def.hero) { u.order = { t: 'enter', id: t.id }; u.path = null; } }
+      return null;
+    }
+    case 'deploy': {
+      for (const id of c.ids || []) {
+        const u = G.byId.get(id);
+        if (!u || u.owner !== owner || u.hp <= 0) continue;
+        if (u.def.mcv && !deployMcv(u)) notify(owner, 'Impossible de se déployer ici : il faut un terrain libre de 3 × 3 cases');
+        if (u.def.cargo) unload(u);
+      }
+      return null;
+    }
+    case 'wall': {
+      const d = DEFS[c.type];
+      if (!d || !d.wall || d.fac !== p.fac || p.money < d.cost || !canPlace(p, c.type, c.cx | 0, c.cy | 0)) return false;
+      p.money -= d.cost;
+      const w = spawnBuilding(c.type, owner, c.cx | 0, c.cy | 0); w.built = .5;
+      return true;
+    }
+    case 'power': usePower(p, c.kind, c.x | 0, c.y | 0); return null;
     case 'rally': p.rally = [clamp(c.x | 0, 0, MW - 1), clamp(c.y | 0, 0, MH - 1)]; return null;
     case 'build': { if (!DEFS[c.type] || DEFS[c.type].fac !== p.fac) return null; const r = startBuild(p, c.type); if (r && r !== 'place' && owner !== ME) notify(owner, r); return r; }
     case 'cancel': return cancelBuild(p, c.type);
@@ -1414,6 +1766,13 @@ $('#btn-help-close').addEventListener('click', () => $('#help').classList.add('h
 $('#btn-all').addEventListener('click', () => { G.sel = G.ents.filter((e) => e.unit && e.owner === ME && e.hp > 0 && !e.def.harv); if (G.sel[0]) voice(G.sel[0], 'sel'); else hint('Aucune unité de combat'); });
 $('#btn-amove').addEventListener('click', () => { if (!G.sel.some((e) => e.owner === ME && e.unit)) { hint('Choisis d\'abord des unités'); return; } G.amove = !G.amove; updateActionButtons(); if (G.amove) hint('Touche la destination : elles attaqueront tout sur leur chemin'); });
 $('#btn-base').addEventListener('click', () => { const f = G.ents.find((e) => e.bldg && e.owner === ME && e.def.b === 'fact') || G.ents.find((e) => e.owner === ME); if (f) centerOn(f.x, f.y); });
+$('#btn-deploy').addEventListener('click', () => { const ids = G.sel.filter((e) => e.owner === ME && e.unit && (e.def.mcv || e.def.cargo)).map((e) => e.id); if (ids.length) { act({ c: 'deploy', ids }); snd('catapult', .5); } });
+$('#powers').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b || !G) return;
+  if (!b.classList.contains('ready')) { hint('Pas encore prêt : la jauge se remplit'); return; }
+  G.target = G.target === b.dataset.p ? null : b.dataset.p;
+  hint(G.target ? 'Touche la carte à l\'endroit visé' : '');
+});
 $('#btn-desel').addEventListener('click', () => { G.sel = []; G.amove = false; updateActionButtons(); });
 $('#btn-menu').addEventListener('click', () => { G.paused = true; $('#pause h2').textContent = NET ? 'Menu (la partie continue)' : 'Pause'; $('#pause').classList.remove('hidden'); });
 $('#btn-resume').addEventListener('click', () => { G.paused = false; $('#pause').classList.add('hidden'); });
@@ -1424,6 +1783,13 @@ $('#btn-place-ok').addEventListener('click', () => {
   const p = G.players[ME];
   if (!G.place || G.place.cx === undefined) return;
   if (!canPlace(p, G.place.type, G.place.cx, G.place.cy)) { hint('Impossible ici : choisis un terrain libre et dégagé, près de ta base'); return; }
+  if (DEFS[G.place.type].wall) {
+    if (p.money < DEFS[G.place.type].cost) { hint('Pas assez d\'argent'); return; }
+    act({ c: 'wall', type: G.place.type, cx: G.place.cx, cy: G.place.cy });
+    snd('peck', .5);
+    G.place.cx++;  // next piece right beside it; tap the map to move it
+    return;
+  }
   act({ c: 'place', cx: G.place.cx, cy: G.place.cy });
   if (NET && NET.role === 'guest') snd('catapult', .6);
   endPlace();
@@ -1534,16 +1900,17 @@ function sendSnap(force) {
   const ents = [];
   for (const e of G.ents) {
     if (e.hp <= 0) continue;
-    if (e.bldg) ents.push([e.id, TYPE_IDX[e.type], e.owner, -1, e.cx, e.cy, Math.ceil(e.hp), Math.round(e.built * 100)]);
+    if (e.bldg) ents.push([e.id, TYPE_IDX[e.type], e.owner, -1, e.cx, e.cy, Math.ceil(e.hp), Math.round(e.built * 100), hiddenFrom(e, 1) ? 1 : 0, Math.round((e.tface || 0) * 100)]);
     else ents.push([e.id, TYPE_IDX[e.type], e.owner, Math.round(e.x), Math.round(e.y), Math.ceil(e.hp), Math.round(e.face * 100), Math.round((e.tface ?? e.face) * 100),
-      (e.moving ? 1 : 0) | (e.hstate === 'harvest' ? 2 : 0) | (e.shootT > 0 ? 4 : 0), Math.round(e.carry || 0)]);
+      (e.moving ? 1 : 0) | (e.hstate === 'harvest' ? 2 : 0) | (e.shootT > 0 ? 4 : 0) | (hiddenFrom(e, 1) ? 8 : 0) | (e.load && e.load.length ? 16 : 0) | (e.boostT > 0 ? 32 : 0) | ((e.def.stealth || (e.def.burrow && e.still > 2)) && !(e.revealT > 0) ? 64 : 0), Math.round(e.carry || 0)]);
   }
-  const q = (p) => ({ b: p.q.bldg && [p.q.bldg.type, Math.round(p.q.bldg.prog * 100), p.q.bldg.ready ? 1 : 0], r: p.q.barr.map((i) => [i.type, Math.round(i.prog * 100)]), w: p.q.weap.map((i) => [i.type, Math.round(i.prog * 100)]) });
+  const q = (p) => ({ b: p.q.bldg && [p.q.bldg.type, Math.round(p.q.bldg.prog * 100), p.q.bldg.ready ? 1 : 0], r: p.q.barr.map((i) => [i.type, Math.round(i.prog * 100)]), w: p.q.weap.map((i) => [i.type, Math.round(i.prog * 100)]), a: p.q.air.map((i) => [i.type, Math.round(i.prog * 100)]) });
   const g = G.players[1];
   const res = []; for (const i of G.resDirty) res.push(i, G.res[i]); G.resDirty.clear();
   netSend({
     k: 'snap', t: Math.round(G.t * 100) / 100, ents, res,
-    me: { m: Math.floor(g.money), pw: g.power, pu: g.powerUse, q: q(g), k: g.killed, l: g.lost },
+    me: { m: Math.floor(g.money), pw: g.power, pu: g.powerUse, q: q(g), k: g.killed, l: g.lost, s: [Math.round(g.superT), g.superMax, g.superName, Math.round(g.radarT), g.radarMax, g.radarName] },
+    rv: (G.reveals || []).filter((r) => r.owner === 1).map((r) => [r.x | 0, r.y | 0, r.r | 0]),
     alive: G.players.map((p) => p.alive), over: G.over, win: G.winner,
     proj: G.proj.map((p) => [p.x0 | 0, p.y0 | 0, p.x1 | 0, p.y1 | 0, Math.round(p.t * 100), Math.round(p.T * 100), p.arc ? 1 : 0, p.img || '', p.def.projScale || 0]),
     ev: G.ev.map((e) => e[0] === 'f' ? ['f', Object.assign({}, e[1], { e: undefined })] : e),
@@ -1559,7 +1926,7 @@ function onGuestData(m) {
     G = {
       t: 0, diff: 1, ents: [], byId: new Map(), nextId: 1, proj: [], fx: [], over: false, guest: true,
       terrain: Uint8Array.from(m.terrain), res: Uint16Array.from(m.res), occ: new Int32Array(MW * MH), vis: new Uint8Array(MW * MH),
-      cam: { x: 0, y: 0, z: 1.6 }, sel: [], amove: false, place: null, tab: 'bldg', ev: [], snapAt: 0, snapDt: .125,
+      cam: { x: 0, y: 0, z: 1.6 }, sel: [], amove: false, place: null, tab: 'base', ev: [], snapAt: 0, snapDt: .125,
       players: m.players.map((pp, i) => Object.assign(mkPlayer(i, pp.fac, false), { home: pp.home })),
     };
     G.cam.z = baseZoom();
@@ -1588,12 +1955,13 @@ function applySnap(m) {
       G.ents.push(e); G.byId.set(id, e);
       if (e.bldg) occChanged = true;
     }
-    if (e.bldg) { e.hp = a[6]; e.built = a[7] / 100; }
+    if (e.bldg) { if (a[6] < e.hp) e.hitT = .15; e.hp = a[6]; e.built = a[7] / 100; e.hid = !!a[8]; e.tface = (a[9] || 0) / 100; }
     else {
       e.px = e.x; e.py = e.y; e.nx = a[3]; e.ny = a[4];
       if (a[5] < e.hp) e.hitT = .15;
       e.hp = a[5]; e.face = a[6] / 100; e.tface = a[7] / 100;
       e.moving = !!(a[8] & 1); e.hstate = a[8] & 2 ? 'harvest' : null; if (a[8] & 4 && !(e.shootT > 0)) e.shootT = .35; e.carry = a[9];
+      e.hid = !!(a[8] & 8); e.loaded = !!(a[8] & 16); e.boostT = a[8] & 32 ? 1 : 0; e.still = a[8] & 64 ? 9 : 0;
     }
   }
   for (const e of G.ents) if (!seen.has(e.id)) { e.hp = 0; e.gone = true; G.byId.delete(e.id); if (e.bldg) occChanged = true; }
@@ -1606,6 +1974,9 @@ function applySnap(m) {
   p.q.bldg = m.me.q.b ? { type: m.me.q.b[0], prog: m.me.q.b[1] / 100, ready: !!m.me.q.b[2] } : null;
   p.q.barr = m.me.q.r.map(([type, pr]) => ({ type, prog: pr / 100 }));
   p.q.weap = m.me.q.w.map(([type, pr]) => ({ type, prog: pr / 100 }));
+  p.q.air = (m.me.q.a || []).map(([type, pr]) => ({ type, prog: pr / 100 }));
+  [p.superT, p.superMax, p.superName, p.radarT, p.radarMax, p.radarName] = m.me.s;
+  G.reveals = (m.rv || []).map(([x, y, r]) => ({ owner: ME, x, y, r, until: 1e9 }));
   if (p.q.bldg && p.q.bldg.ready && !G.readyShown) { G.readyShown = true; }
   if (!p.q.bldg) G.readyShown = false;
   m.alive.forEach((a, i) => (G.players[i].alive = a));

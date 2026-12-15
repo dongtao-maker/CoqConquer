@@ -5,8 +5,14 @@ from PIL import Image
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../mods/coqconquer')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../www/assets')
 UNITS = ['dt_chicken','dt_grenadier','dt_chick','dt_scooter','dt_tractor','dt_eggcatapult','dt_ricetruck','dt_harv',
-         'rd_guard','rd_acorn','rd_scout','rd_ram','rd_stump','rd_conecatapult','rd_woodtank','rd_harv']
-BLDG = ['dt_fact','dt_powr','dt_proc','dt_barr','dt_weap','dt_nest','dt_radar','rd_fact','rd_powr','rd_proc','rd_barr','rd_weap','rd_perch','rd_radar']
+         'dt_motherhen','dt_farmer','dt_dragonrooster','dt_dongtaorhlelas','dt_schweppes','dt_mcv','dt_firecrackerlauncher',
+         'dt_kite','dt_criminal','dt_chickcopter','dt_chickcannon',
+         'rd_guard','rd_acorn','rd_scout','rd_ram','rd_stump','rd_conecatapult','rd_woodtank','rd_harv',
+         'rd_herbalist','rd_sapper','rd_driller','rd_greatwhistler','rd_mcv','rd_flyingsquirrel','rd_squadron']
+BLDG = ['dt_fact','dt_powr','dt_proc','dt_barr','dt_weap','dt_nest','dt_radar','dt_wall','dt_firecracker','dt_mortar','dt_bigpowr',
+        'dt_goldmine','dt_afld','dt_hatch','dt_temple','dt_altar',
+        'rd_fact','rd_powr','rd_proc','rd_barr','rd_weap','rd_perch','rd_radar','rd_bigpowr','rd_oak','rd_cave','rd_summit',
+        'rd_palisade','rd_conelauncher']
 PROJ = ['dt_grenade','rd_hazelnut','dt_plucked','dt_dropping']
 SOUNDS = '''dtsel1 dtsel2 dtsel3 dtack1 dtack2 dtack3 dtdie1 dtdie2 chksel1 chksel2 chkack1 chkdie1 dtvsel1 dtvsel2 dtvack1
 mrsel1 mrsel2 mrsel3 mrack1 mrack2 mrdie1 sqsel1 sqsel2 sqack1 sqdie1 rdvsel1 rdvack1
@@ -24,7 +30,7 @@ def seqs(path):
             sub = l.strip().split(':')[0]; out[cur][sub] = {}
     return out
 S = {}
-for f in ('units','vehicles','buildings'):
+for f in ('units','vehicles','buildings','heroes'):
     S.update(seqs(SRC + '/sequences/%s.yaml' % f))
 
 for d in ('img','icon','snd'): os.makedirs(OUT + '/' + d, exist_ok=True)

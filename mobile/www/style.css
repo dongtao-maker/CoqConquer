@@ -16,7 +16,7 @@ button.on { background: #9c6b1c; border-color: #f0c060; }
 
 #side { position: fixed; top: 0; right: 0; bottom: 0; width: 158px; padding-right: env(safe-area-inset-right, 0); background: rgba(30,20,8,.88); border-left: 2px solid #6b4c22; display: flex; flex-direction: column; }
 #tabs { display: flex; }
-#tabs button { flex: 1; border-radius: 0; font-size: 13px; padding: 7px 2px; }
+#tabs button { flex: 1; border-radius: 0; font-size: 10.5px; padding: 7px 0; }
 #items { flex: 1; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; align-content: start; }
 .item { position: relative; border: 1px solid #6b4c22; border-radius: 4px; overflow: hidden; aspect-ratio: 4/3; background: #222; }
 .item img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
@@ -51,3 +51,10 @@ button.link { background: none; border: none; text-decoration: underline; color:
 #mp-code { font-size: 44px; letter-spacing: 10px; font-weight: bold; color: #fff; background: #2b1d0e; border: 2px solid #ffb060; border-radius: 10px; padding: 4px 18px; user-select: text; -webkit-user-select: text; }
 #mp-input { font: inherit; font-size: 22px; width: 130px; text-align: center; letter-spacing: 6px; text-transform: uppercase; padding: 8px; border-radius: 8px; border: 2px solid #8a6a3a; background: #1a1006; color: #fff; user-select: text; -webkit-user-select: text; }
 #mp-status { min-height: 20px; max-width: 560px; color: #e8c88a; font-size: 15px; margin: 0; }
+
+#powers { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 78px); left: calc(env(safe-area-inset-left, 0px) + 8px); display: flex; flex-direction: column; gap: 5px; }
+#powers button { position: relative; overflow: hidden; width: 150px; text-align: left; font-size: 13px; padding: 6px 8px; background: rgba(40,28,12,.9); }
+#powers .pfill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(120,90,30,.8); }
+#powers .ptxt { position: relative; }
+#powers button.ready { border-color: #ffd34d; animation: blink 1s infinite; }
+#powers button.on { background: #b33a1c; }
