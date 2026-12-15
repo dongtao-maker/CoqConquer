@@ -1021,7 +1021,7 @@ function advance(p, item, dt) {
 function updateProduction(p, dt) {
   if (p.q.bldg && !p.q.bldg.ready) {
     if (!has(p.id, 'fact')) { p.q.bldg = null; }
-    else if (advance(p, p.q.bldg, dt)) { p.q.bldg.ready = true; if (!p.ai) notify(p.id, DEFS[p.q.bldg.type].name + ' prêt : touche-le pour le poser', 'crackers'); }
+    else if (advance(p, p.q.bldg, dt)) { p.q.bldg.ready = true; if (!p.ai) notify(p.id, DEFS[p.q.bldg.type].name + ' prêt : glisse son icône sur la carte', 'crackers'); }
   }
   for (const role of ['barr', 'weap', 'air']) {
     const q = p.q[role];
@@ -1507,18 +1507,33 @@ function buildSidebar() {
     const icon = META[t] || META[d.img] ? (d.img && !META[t] ? d.img : t) : t;
     el.innerHTML = `<img src="assets/icon/${icon}.png" alt=""><div class="prog"></div><div class="cost">${d.cost}</div><div class="cnt"></div>`;
     box.appendChild(el);
-    let pressT = 0, longDone = false, timer = 0;
-    el.addEventListener('pointerdown', (ev) => { ev.preventDefault(); pressT = performance.now(); longDone = false; timer = setTimeout(() => { longDone = true; if (act({ c: 'cancel', type: t }) !== false) { snd('peck', .5); hint('Annulé : ' + d.name); if (G.place && G.place.type === t) endPlace(); } }, 550); });
-    el.addEventListener('pointerup', (ev) => { ev.preventDefault(); clearTimeout(timer); if (!longDone) clickItem(t); });
-    el.addEventListener('pointerleave', () => clearTimeout(timer));
+    // tap: build / train; hold: cancel; a ready building (or a wall) is dragged onto the map to place it
+    let longDone = false, timer = 0, drag = null;
+    el.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault(); el.setPointerCapture(ev.pointerId);
+      longDone = false; drag = { x: ev.clientX, y: ev.clientY, on: false };
+      timer = setTimeout(() => { if (drag && drag.on) return; longDone = true; if (act({ c: 'cancel', type: t }) !== false) { snd('peck', .5); hint('Annulé : ' + d.name); } }, 550);
+    });
+    el.addEventListener('pointermove', (ev) => {
+      if (!drag || longDone) return;
+      if (!drag.on && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 10 && canDragPlace(t)) { drag.on = true; clearTimeout(timer); G.place = { type: t }; }
+      if (drag.on) dragPlace(ev.clientX, ev.clientY);
+    });
+    el.addEventListener('pointerup', (ev) => {
+      ev.preventDefault(); clearTimeout(timer);
+      if (drag && drag.on) dropPlace(ev.clientX, ev.clientY);
+      else if (!longDone) clickItem(t);
+      drag = null;
+    });
+    el.addEventListener('pointercancel', () => { clearTimeout(timer); drag = null; if (G.place) endPlace(); });
     el.addEventListener('contextmenu', (ev) => ev.preventDefault());
   }
   refreshSidebar();
 }
 function clickItem(t) {
   const p = G.players[ME], d = DEFS[t];
-  if (d.wall) { if (!has(ME, 'fact')) { hint('Plus de bâtiment principal'); return; } beginPlace(t); hint(d.name + ' — ' + d.desc); return; }
-  if (d.b && p.q.bldg && p.q.bldg.type === t && p.q.bldg.ready) { beginPlace(t); return; }
+  if (d.wall) { hint(has(ME, 'fact') ? d.name + ' : glisse l\'icône sur la carte pour poser chaque morceau (' + d.cost + ' pièce).' : 'Plus de bâtiment principal'); return; }
+  if (d.b && p.q.bldg && p.q.bldg.type === t && p.q.bldg.ready) { hint(d.name + ' est prêt : glisse son icône sur la carte, près de ta base.'); return; }
   if (NET && NET.role === 'guest') {
     // the host decides; show the obvious refusals right away
     if (!reqMet(ME, t)) { hint('Il faut d\'abord : ' + reqName(p, d.req)); return; }
@@ -1526,7 +1541,7 @@ function clickItem(t) {
     act({ c: 'build', type: t }); hint(d.name + (d.desc ? ' — ' + d.desc : '')); snd('chksel1', .4); return;
   }
   const r = act({ c: 'build', type: t });
-  if (r === 'place') { beginPlace(t); return; }
+  if (r === 'place') { hint(d.name + ' est prêt : glisse son icône sur la carte, près de ta base.'); return; }
   if (r) { hint(r); snd('peck', .3); return; }
   hint(d.name + (d.desc ? ' — ' + d.desc : ''));
   snd('chksel1', .4);
@@ -1566,6 +1581,38 @@ let hintTimer = 0;
 function hint(s) { $('#hint').textContent = s; clearTimeout(hintTimer); hintTimer = setTimeout(() => ($('#hint').textContent = ''), 5000); }
 let toastTimer = 0;
 function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500); }
+function canDragPlace(t) {
+  const d = DEFS[t], p = G.players[ME];
+  if (d.wall) return has(ME, 'fact');
+  return !!(d.b && p.q.bldg && p.q.bldg.type === t && p.q.bldg.ready);
+}
+// the building follows the finger, a little above it so the finger does not hide it
+function dragPlace(sx, sy) {
+  const d = DEFS[G.place.type], [wx, wy] = toWorld(sx, sy - 40);
+  G.place.cx = Math.round(wx / CELL - d.w / 2); G.place.cy = Math.round(wy / CELL - d.h / 2);
+  G.place.sx = sx; G.place.sy = sy;
+  // drag near the edge of the map view: the view scrolls
+  const m = 36, sp = 9 / G.cam.z;
+  if (sx < m) G.cam.x -= sp; else if (sx > viewW() - m && sx < viewW()) G.cam.x += sp;
+  if (sy < m) G.cam.y -= sp; else if (sy > VH - m) G.cam.y += sp;
+  clampCam();
+}
+function dropPlace(sx, sy) {
+  const pl = G.place;
+  G.place = null;
+  if (!pl || pl.cx === undefined) return;
+  if (sx >= viewW()) { hint('Placement annulé'); return; }
+  const p = G.players[ME], d = DEFS[pl.type];
+  if (!canPlace(p, pl.type, pl.cx, pl.cy)) { hint('Impossible ici : il faut un terrain libre et dégagé, près de ta base. Réessaie.'); snd('peck', .3); return; }
+  if (d.wall) {
+    if (p.money < d.cost) { hint('Pas assez d\'argent'); return; }
+    act({ c: 'wall', type: pl.type, cx: pl.cx, cy: pl.cy }); snd('peck', .5);
+    return;
+  }
+  act({ c: 'place', cx: pl.cx, cy: pl.cy });
+  snd('catapult', .6);
+  hint('');
+}
 function beginPlace(t) {
   G.place = { type: t };
   const f = G.ents.find((e) => e.bldg && e.owner === ME && e.def.b === 'fact') || G.ents.find((e) => e.bldg && e.owner === ME);
