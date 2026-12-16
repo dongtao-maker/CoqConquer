@@ -1,0 +1,48 @@
+name: Test visuel (Cameo)
+
+on:
+  push:
+    branches: [ 'visual/**' ]
+
+permissions:
+  contents: write
+
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: cameo-mod/Cameo-mod
+          ref: 208f57b6677a20a40a15fdf323eaea224b60ab4d
+          path: cameo-src
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/cache@v4
+        with:
+          path: cameo-src/engine
+          key: cameo-engine-f47bf432-vis-v1
+      - name: Packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb imagemagick libsdl2-2.0-0 libopenal1 liblua5.1-0 libfreetype6 mesa-utils libgl1-mesa-dri >/dev/null
+      - run: bash cameo/prepare-cameo.sh cameo-src
+      - name: Build
+        working-directory: cameo-src
+        run: |
+          make engine
+          make all
+      - name: Play and take screenshots
+        run: |
+          Xvfb :99 -screen 0 1280x720x24 &
+          sleep 3
+          DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 python3 cameo/sim/visual_test.py cameo-src out
+      - name: Publish screenshots to the visual-results branch
+        if: always()
+        run: |
+          mkdir pub && cp -r out/shots pub/ 2>/dev/null || true
+          cp out/game.log pub/ 2>/dev/null || true
+          cp out/support/Logs/*.log pub/ 2>/dev/null || true
+          cd pub && git init -q -b visual-results && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "screenshots ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" visual-results

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Visual test of the chicken cannon in Cameo: a real window (Xvfb + software OpenGL),
+the cannon is ordered (Lua) to fire at an enemy building, screenshots are taken.
+
+Usage: visual_test.py CAMEO_SRC OUT_DIR
+"""
+import os, pathlib, re, shutil, subprocess, sys, time
+
+src = pathlib.Path(sys.argv[1]).resolve()
+out = pathlib.Path(sys.argv[2]).resolve()
+sys.path.insert(0, str(src / 'tools' / 'ai'))
+import run_ai_match_batch as H  # noqa: E402
+
+variant = 'visual_chickcannon'
+matchup = {'side_a': {'faction': 'dongtao', 'bot': 'medium'}, 'side_b': {'faction': 'ra1_soviets', 'bot': 'medium'}, 'variant': variant}
+support = out / 'support'
+shutil.rmtree(support, ignore_errors=True)
+mdir = support / H.USER_MAP_DIR / variant
+mdir.parent.mkdir(parents=True)
+H.write_variant_from_oramap(H.DEFAULT_MAP, mdir, matchup, 2)
+(support / 'Logs').mkdir()
+
+my = (mdir / 'map.yaml').read_text(encoding='utf-8')
+spawns = H.mp_spawn_cells(my)
+sx, sy = spawns[0]
+bounds = re.search(r'Bounds: (\d+),(\d+),(\d+),(\d+)', my).groups()
+cx = int(bounds[0]) + int(bounds[2]) // 2; cy = int(bounds[1]) + int(bounds[3]) // 2
+dx, dy = cx - sx, cy - sy; n = max(1, (dx * dx + dy * dy) ** 0.5)
+def at(d):
+    return int(sx + dx / n * d), int(sy + dy / n * d)
+c = at(4); t1 = at(16); t2 = at(26)
+my = my.rstrip('\n') + f"""
+	cannon: dt_chickcannon
+		Owner: Multi0
+		Location: {c[0]},{c[1]}
+		Facing: 384
+	target: ra1_soviets_powerplant
+		Owner: Multi1
+		Location: {t1[0]},{t1[1]}
+	target2: ra1_soviets_heavytank
+		Owner: Multi1
+		Location: {t2[0]},{t2[1]}
+"""
+(mdir / 'map.yaml').write_text(my, encoding='utf-8')
+rules = (mdir / 'rules.yaml').read_text(encoding='utf-8')
+rules = rules.replace('GameSpeed: maximum', 'GameSpeed: default')
+rules = rules.replace('\t-AdaptiveGameSpeed:\n', '')
+rules += """
+World:
+	LuaScript:
+		Scripts: chick.lua
+Player:
+	Shroud:
+		FogCheckboxEnabled: False
+		FogCheckboxLocked: True
+		ExploredMapCheckboxEnabled: True
+		ExploredMapCheckboxLocked: True
+"""
+(mdir / 'rules.yaml').write_text(rules, encoding='utf-8')
+(mdir / 'chick.lua').write_text("""
+WorldLoaded = function()
+	local c = Map.NamedActor("cannon")
+	local t = Map.NamedActor("target")
+	local t2 = Map.NamedActor("target2")
+	print("cannon " .. tostring(c) .. " target " .. tostring(t))
+	t2.Stance = "HoldFire"
+	Camera.Position = WPos.New((c.CenterPosition.X + t.CenterPosition.X) / 2, (c.CenterPosition.Y + t.CenterPosition.Y) / 2, 0)
+	Trigger.AfterDelay(50, function()
+		print("tick " .. DateTime.GameTime .. " attack ordered, can attack: " .. tostring(c.CanTarget(t)))
+		c.Stop()
+		c.Attack(t, true, true)
+	end)
+	Trigger.OnDamaged(t, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+	Trigger.OnKilled(t, function() print("tick " .. DateTime.GameTime .. " target destroyed") ; c.Attack(t2, true, true) end)
+	Trigger.OnDamaged(t2, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " tank damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+	Trigger.AfterDelay(1500, function() print("tick " .. DateTime.GameTime .. " cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
+end
+""", encoding='utf-8')
+
+engine = src / 'engine'
+args = ['dotnet', 'bin/OpenRA.dll', 'Game.Mod=cameo', 'Sound.Device=none', 'Engine.EngineDir=..',
+        f'Engine.ModSearchPaths={src / "mods"},{engine / "mods"}', f'Engine.SupportDir={support}',
+        f'Launch.Map={variant}', 'Launch.Benchmark=vis-', 'Graphics.VSync=False', 'Graphics.Mode=Windowed',
+        'Graphics.WindowedSize=1280,720', 'Graphics.UIScale=1']
+p = subprocess.Popen(args, cwd=engine, stdout=open(out / 'game.log', 'w'), stderr=subprocess.STDOUT)
+shots = out / 'shots'; shots.mkdir(exist_ok=True)
+t0 = time.time(); k = 0
+while p.poll() is None and time.time() - t0 < 200:
+    time.sleep(1.5)
+    if time.time() - t0 > 25:
+        subprocess.run(['import', '-window', 'root', '-resize', '960x540', '-quality', '80', str(shots / f'{k:03d}.jpg')], timeout=20)
+        k += 1
+p.kill()
+for f in sorted((support / 'Logs').glob('*.log')):
+    print('=====', f.name); print(f.read_text(errors='replace')[-6000:])
+print('===== game.log'); print((out / 'game.log').read_text(errors='replace')[-3000:])
+print('shots', k)
