@@ -46,3 +46,13 @@ jobs:
           cp out/support/Logs/*.log pub/ 2>/dev/null || true
           cd pub && git init -q -b visual-results && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "screenshots ${{ github.sha }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" visual-results
+
+  standalone-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+      - name: Build the standalone game (checks the C# compiles)
+        run: make engine && make all
