@@ -45,10 +45,8 @@ my = my.rstrip('\n') + f"""
 rules = (mdir / H.HARNESS_RULES_NAME).read_text(encoding='utf-8')
 rules = rules.replace('GameSpeed: maximum', 'GameSpeed: default')
 rules = rules.replace('\t-AdaptiveGameSpeed:\n', '')
+rules = rules.replace('World:\n', 'World:\n\tLuaScript:\n\t\tScripts: chick.lua\n', 1)
 rules += """
-World:
-	LuaScript:
-		Scripts: chick.lua
 Player:
 	Shroud:
 		FogCheckboxEnabled: False
