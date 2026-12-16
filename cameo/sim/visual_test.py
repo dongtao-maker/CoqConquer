@@ -119,6 +119,7 @@ WorldLoaded = function()
 			if g then Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 2 gone, cannon hp " .. (c.IsDead and 0 or c.Health)) end) end
 		end)
 	end)
+	Trigger.AfterDelay(2900, function() print("tick " .. DateTime.GameTime .. " tank " .. (t2.IsDead and "dead" or tostring(t2.Location)) .. ", cannon hp " .. c.Health) end)
 	Trigger.AfterDelay(2400, function() print("tick " .. DateTime.GameTime .. " END cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
 end
 """, encoding='utf-8')

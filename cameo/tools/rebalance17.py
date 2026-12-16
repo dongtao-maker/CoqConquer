@@ -39,7 +39,7 @@ WEAPONS = {
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
     'DT_CopterDroppings': ('MG',     dict(Damage=4400, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
-    'DT_PluckedChicken': ('ARTY',    dict(Damage=120000, ReloadDelay=150, Range='512c0', MinRange='0c0')),  # no MinRange: the crash came from moving away/into range (path search max 50 cells); in range everywhere, it never moves
+    'DT_PluckedChicken': ('ARTY',    dict(Damage=120000, ReloadDelay=150, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
     'DT_GlideChicken':   ('ARTY',    dict(Damage=240000)),  # glide launch (deploy): twice the catapult
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
