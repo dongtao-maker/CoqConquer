@@ -205,6 +205,28 @@ f = basef.copy(); f.alpha_composite(T[20]); PREV.append(('bld', 'rd_pinetower', 
 def big(model, size, cy, **kw):
     return V.render(model(**kw), V.facing_vec(20, 32), size, cy=cy)
 
+# ---------------------------------------------------------------- plucked Dong Tao glider (thrown by the chicken cannon)
+from units import COMB, BEAK, LEG, LEGD
+SKIN = C(242, 186, 168); SKIND = C(214, 150, 136)
+def dt_glidechicken_model(**k):
+    P = []
+    for s in (1, -1):
+        P.append(Limb((-3.0, 1.8*s, 5.6), (-8.5, 2.2*s, 5.0), 2.0, LEG))       # big Dong Tao legs trailing behind
+        P.append(Limb((-8.5, 2.2*s, 5.0), (-10.0, 2.4*s, 4.8), 0.9, LEGD))
+        P.append(Box((-0.8, 7.4*s, 7.0), (3.6, 5.2, 0.55), SKIND))           # wings spread wide
+        P.append(Box((-1.8, 11.6*s, 7.0), (2.4, 1.6, 0.45), SKIND))
+    P += [Sphere((-1.2, 0, 6.2), 4.6, SKIN), Sphere((1.6, 0, 6.5), 4.0, SKIN)]
+    P.append(Sphere((3.4, 0, 7.6), 2.3, team()))                              # team scarf
+    P.append(Sphere((6.2, 0, 8.0), 2.6, SKIN))
+    P.append(Sphere((6.0, 0, 10.4), 1.4, COMB))
+    P.append(Sphere((8.8, 0, 7.8), 1.05, BEAK, hl=False))
+    P.append(Sphere((7.6, 0, 6.4), 0.9, COMB, hl=False))
+    return P
+
+fr = [Rraw(dt_glidechicken_model, i, size=48, cy=28) for i in range(32)]
+keep('dt_glidechicken', fr); vseq('dt_glidechicken', "\tidle:\n\t\tFacings: 32\n\t\tScale: 1.5\n")
+PREV.append(('veh', 'dt_glidechicken', fr[20]))
+
 def make_icon(name, frame, bg):
     c = IC.C(bg); im = c.im
     bb = frame.getbbox(); f = frame.crop(bb)
@@ -219,6 +241,7 @@ make_icon('rd_beaver', V.render(beaver_model(), V.facing_vec(26, 32), 64, cy=46)
 make_icon('dt_rocketcart', big(dt_rocketcart, 96, 62), IC.bg_dt)
 nb = big(rd_nutflak_body, 96, 62); nb.alpha_composite(big(rd_nutflak_turret, 96, 62)); make_icon('rd_nutflak', nb, IC.bg_rd)
 make_icon('rd_pinetower', f, IC.bg_rd)
+make_icon('dt_glidechicken', V.render(dt_glidechicken_model(), V.facing_vec(20, 32), 96, cy=56), IC.bg_dt)
 
 open(f'{OUT}/sequences.yaml', 'w').write('# Coq et Conquer 1.7: new units (Cameo)\n\n' + '\n'.join(SEQ))
 

@@ -406,7 +406,7 @@ t = open(OUT + '/translations/en.ftl', encoding='utf-8').read()
 t = re.sub(r'actor-dt-chickcannon =\n    \.name = Canon à poulets\n    \.description =\n(?:        .*\n)+', '''actor-dt-chickcannon =
     .name = Canon à poulets
     .description =
-        Chariot lent avec un canon vertical en bambou.
+        Héros : un seul à la fois. Chariot lent avec un canon en bambou.
         Ctrl + clic : catapulte un poulet déplumé comme
         un boulet, n'importe où sur la carte.
         Déployer : le poulet monte lentement, puis tu
@@ -419,3 +419,4 @@ t = re.sub(r'actor-dt-chickcannon =\n    \.name = Canon à poulets\n    \.descri
 open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
 import subprocess
 subprocess.check_call(['python3', '/home/claude/tools/rebalance17.py'])
+subprocess.check_call(['python3', '/home/claude/tools/stats17.py'])

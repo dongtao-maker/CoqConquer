@@ -39,8 +39,8 @@ WEAPONS = {
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
     'DT_CopterDroppings': ('MG',     dict(Damage=4400, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
-    'DT_PluckedChicken': ('ARTY',    dict(Damage=120000, ReloadDelay=150, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
-    'DT_GlideChicken':   ('ARTY',    dict(Damage=240000)),  # glide launch (deploy): twice the catapult
+    'DT_PluckedChicken': ('ARTY',    dict(Damage=180000, ReloadDelay=150, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
+    'DT_GlideChicken':   ('ARTY',    dict(Damage=360000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
     'RD_Sling':          ('SMALL',   dict(Damage=5200, ReloadDelay=20, Range='5c0')),
@@ -82,7 +82,7 @@ ACTORS = {
     'dt_eggcatapult':    {'Health.HP': 40000, 'Armor.Type': 'Medium'},
     'dt_criminal':       {'Health.HP': 375000, 'Armor.Type': 'Superheavy'},
     'dt_chickcopter':    {'Health.HP': 40000, 'Armor.Type': 'Helicopter'},
-    'dt_chickcannon':    {'Health.HP': 60000, 'Armor.Type': 'Light'},
+    'dt_chickcannon':    {'Health.HP': 90000, 'Armor.Type': 'Heroic'},
     'dt_kite':           {'Armor.Type': 'Helicopter'},
     # Rodent infantry
     'rd_scout':          {'Health.HP': 10000, 'Armor.Type': 'Flak'},

@@ -96,12 +96,23 @@ WorldLoaded = function()
 	Trigger.AfterDelay(900, function()
 		c.Stop()
 		print("tick " .. DateTime.GameTime .. " deploy 1 (glide)")
+		Camera.Position = c.CenterPosition
 		local t4 = Actor.Create("ra1_powerplant", true, { Owner = t2.Owner, Location = loc3 })
 		Trigger.OnDamaged(t4, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " NEW target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
 		c.LaunchGlideChicken()
 		Trigger.AfterDelay(40, function()
 			local g = glider()
 			g1 = g
+			if g then
+				local function follow()
+					if not g.IsDead and g.IsInWorld then
+						Camera.Position = g.CenterPosition
+						print("tick " .. DateTime.GameTime .. " glider alt " .. g.CenterPosition.Z .. " facing " .. tostring(g.Facing))
+						Trigger.AfterDelay(50, follow)
+					end
+				end
+				follow()
+			end
 			print("tick " .. DateTime.GameTime .. " glider 1: " .. tostring(g) .. (g and (" alt " .. g.CenterPosition.Z) or ""))
 			if g then
 				g.GlideTo(loc3)
