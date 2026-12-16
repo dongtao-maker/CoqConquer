@@ -42,7 +42,7 @@ my = my.rstrip('\n') + f"""
 		Location: {t2[0]},{t2[1]}
 """
 (mdir / 'map.yaml').write_text(my, encoding='utf-8')
-rules = (mdir / 'rules.yaml').read_text(encoding='utf-8')
+rules = (mdir / H.HARNESS_RULES_NAME).read_text(encoding='utf-8')
 rules = rules.replace('GameSpeed: maximum', 'GameSpeed: default')
 rules = rules.replace('\t-AdaptiveGameSpeed:\n', '')
 rules += """
@@ -56,7 +56,7 @@ Player:
 		ExploredMapCheckboxEnabled: True
 		ExploredMapCheckboxLocked: True
 """
-(mdir / 'rules.yaml').write_text(rules, encoding='utf-8')
+(mdir / H.HARNESS_RULES_NAME).write_text(rules, encoding='utf-8')
 (mdir / 'chick.lua').write_text("""
 WorldLoaded = function()
 	local c = Map.NamedActor("cannon")

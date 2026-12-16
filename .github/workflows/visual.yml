@@ -32,7 +32,7 @@ jobs:
         working-directory: cameo-src
         run: |
           make engine
-          make all
+          dotnet build CameoMod.sln -c Release -p:TargetPlatform=linux-x64 -v q -nologo
       - name: Play and take screenshots
         run: |
           Xvfb :99 -screen 0 1280x720x24 &
