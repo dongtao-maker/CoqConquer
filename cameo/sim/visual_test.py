@@ -81,15 +81,41 @@ WorldLoaded = function()
 	local t3 = Map.NamedActor("target3")
 	print("far target at " .. tostring(t3.Location) .. ", cannon at " .. tostring(c.Location))
 	Trigger.OnDamaged(t3, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " FAR target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+	local loc3 = t3.Location
+	local function glider()
+		local gs = Utils.Where(Map.ActorsInWorld, function(a) return a.Type == "dt_glidechicken" and not a.IsDead end)
+		return gs[1]
+	end
+	Trigger.OnDamaged(c, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " CANNON damaged by " .. attacker.Type .. " (" .. dmg .. "), hp " .. c.Health) end)
 	Trigger.AfterDelay(600, function()
-		print("tick " .. DateTime.GameTime .. " far attack ordered")
+		print("tick " .. DateTime.GameTime .. " far catapult ordered, hp " .. c.Health)
 		c.Stop()
 		c.Attack(t3, true, true)
-		local g = Actor.Create("dt_glidechicken", true, { Owner = c.Owner, Location = c.Location })
-		print("glider created " .. tostring(g))
-		Trigger.AfterDelay(60, function() g.Move(t2.Location) print("tick " .. DateTime.GameTime .. " glider sent to tank") end)
 	end)
-	Trigger.AfterDelay(1500, function() print("tick " .. DateTime.GameTime .. " cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
+	Trigger.AfterDelay(900, function()
+		c.Stop()
+		print("tick " .. DateTime.GameTime .. " deploy 1 (glide)")
+		c.LaunchGlideChicken()
+		Trigger.AfterDelay(40, function()
+			local g = glider()
+			print("tick " .. DateTime.GameTime .. " glider 1: " .. tostring(g) .. (g and (" alt " .. g.CenterPosition.Z) or ""))
+			if g then
+				g.Move(CPos.New(loc3.X - 3, loc3.Y))
+				Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 1 gone") end)
+			end
+		end)
+	end)
+	Trigger.AfterDelay(1300, function()
+		c.Stop()
+		print("tick " .. DateTime.GameTime .. " deploy 2 (no order), hp " .. c.Health)
+		c.LaunchGlideChicken()
+		Trigger.AfterDelay(40, function()
+			local g = glider()
+			print("tick " .. DateTime.GameTime .. " glider 2: " .. tostring(g))
+			if g then Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 2 gone, cannon hp " .. c.Health) end) end
+		end)
+	end)
+	Trigger.AfterDelay(1800, function() print("tick " .. DateTime.GameTime .. " END cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
 end
 """, encoding='utf-8')
 
@@ -101,7 +127,7 @@ args = ['dotnet', 'bin/OpenRA.dll', 'Game.Mod=cameo', 'Sound.Device=none', 'Engi
 p = subprocess.Popen(args, cwd=engine, stdout=open(out / 'game.log', 'w'), stderr=subprocess.STDOUT)
 shots = out / 'shots'; shots.mkdir(exist_ok=True)
 t0 = time.time(); k = 0
-while p.poll() is None and time.time() - t0 < 260:
+while p.poll() is None and time.time() - t0 < 560:
     time.sleep(1.5)
     if time.time() - t0 > 25:
         subprocess.run(['import', '-window', 'root', '-resize', '960x540', '-quality', '80', str(shots / f'{k:03d}.jpg')], timeout=20)

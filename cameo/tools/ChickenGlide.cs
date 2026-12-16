@@ -16,6 +16,7 @@ using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Orders;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
+using OpenRA.Scripting;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Cameo.Traits
@@ -250,6 +251,19 @@ namespace OpenRA.Mods.Cameo.Traits
 				weapon.Impact(Target.FromPos(pos), self);
 
 			self.World.AddFrameEndTask(w => { if (!self.Disposed) self.Dispose(); });
+		}
+	}
+
+	[ScriptPropertyGroup("Combat")]
+	public class ChickenGlideProperties : ScriptActorProperties, Requires<ChickenGlideLauncherInfo>
+	{
+		public ChickenGlideProperties(ScriptContext context, Actor self)
+			: base(context, self) { }
+
+		[Desc("Launch the glide chicken, like the deploy key.")]
+		public void LaunchGlideChicken()
+		{
+			Self.World.IssueOrder(new Order("LaunchGlideChicken", Self, false));
 		}
 	}
 }

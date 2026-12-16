@@ -370,7 +370,8 @@ for f, edits in BAL.items():
 t = open(OUT + '/yaml/weapons.yaml', encoding='utf-8').read()
 t = set_key(t, 'DT_TractorGun', 'Warhead@1Dam', 'Damage', 20000)
 # chicken flight: 420 made a cross-map shot last ~50 s and the target was long gone
-t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Speed', 180)  # 1.7.1: slow, visible glide; the projectile follows its target
+t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Speed', 700)  # 1.7: catapulted like a cannonball (the slow glide is the deploy launch); follows its target
+t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'LaunchAngle', 110)
 t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Inaccuracy', 256)
 t = set_key(t, 'DT_PluckedChicken', 'Warhead@1Dam', 'Spread', 768)
 open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
@@ -396,15 +397,25 @@ if 'new17-rules.yaml' not in c:
     open(OUT + '/content.yaml', 'w', encoding='utf-8').write(c)
 _w = open(OUT + '/yaml/weapons.yaml', encoding='utf-8').read()
 if '\t\tHoming: true' not in _w:
-    _w = re.sub(r'(^DT_PluckedChicken:\n(?:\t.*\n)*?\t\tSpeed: 180\n)', r'\1\t\tHoming: true\n', _w, count=1, flags=re.M)
+    _w = re.sub(r'(^DT_PluckedChicken:\n(?:\t.*\n)*?\t\tSpeed: 700\n)', r'\1\t\tHoming: true\n', _w, count=1, flags=re.M)
     open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(_w)
 _s = open(OUT + '/yaml/sequences.yaml', encoding='utf-8').read()
 _s = re.sub(r'(dt_plucked:\n\tidle:\n\t\tFilename: coq_sprites\|dt_plucked.png\n\t\tZOffset: 1023\n\t\tScale: )2', r'\g<1>3', _s)
 open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write(_s)
 t = open(OUT + '/translations/en.ftl', encoding='utf-8').read()
-t = t.replace('''Portée illimitée :
-        il peut tirer n'importe où sur la carte.''', '''Portée immense :
-        48 cases, presque toute la carte.''')
+t = re.sub(r'actor-dt-chickcannon =\n    \.name = Canon à poulets\n    \.description =\n(?:        .*\n)+', '''actor-dt-chickcannon =
+    .name = Canon à poulets
+    .description =
+        Chariot lent avec un canon vertical en bambou.
+        Ctrl + clic : catapulte un poulet déplumé comme
+        un boulet, n'importe où sur la carte.
+        Déployer : le poulet monte lentement, puis tu
+        cliques où il doit planer. Il frappe deux fois plus fort.
+        Sans ordre à temps, il retombe dans le canon
+        (le canon perd la moitié de ses points de vie).
+          Fort contre : bâtiments, groupes d'unités
+          Faible contre : tout ce qui l'attaque de près
+''', t, count=1)
 open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
 import subprocess
 subprocess.check_call(['python3', '/home/claude/tools/rebalance17.py'])
