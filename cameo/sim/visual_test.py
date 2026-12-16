@@ -82,8 +82,9 @@ WorldLoaded = function()
 	print("far target at " .. tostring(t3.Location) .. ", cannon at " .. tostring(c.Location))
 	Trigger.OnDamaged(t3, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " FAR target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
 	local loc3 = t3.Location
+	local g1 = nil
 	local function glider()
-		local gs = Utils.Where(Map.ActorsInWorld, function(a) return a.Type == "dt_glidechicken" and not a.IsDead end)
+		local gs = Utils.Where(Map.ActorsInWorld, function(a) return a.Type == "dt_glidechicken" and not a.IsDead and a ~= g1 end)
 		return gs[1]
 	end
 	Trigger.OnDamaged(c, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " CANNON damaged by " .. attacker.Type .. " (" .. dmg .. "), hp " .. c.Health) end)
@@ -95,12 +96,15 @@ WorldLoaded = function()
 	Trigger.AfterDelay(900, function()
 		c.Stop()
 		print("tick " .. DateTime.GameTime .. " deploy 1 (glide)")
+		local t4 = Actor.Create("ra1_powerplant", true, { Owner = t2.Owner, Location = loc3 })
+		Trigger.OnDamaged(t4, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " NEW target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
 		c.LaunchGlideChicken()
 		Trigger.AfterDelay(40, function()
 			local g = glider()
+			g1 = g
 			print("tick " .. DateTime.GameTime .. " glider 1: " .. tostring(g) .. (g and (" alt " .. g.CenterPosition.Z) or ""))
 			if g then
-				g.GlideTo(CPos.New(loc3.X - 3, loc3.Y))
+				g.GlideTo(loc3)
 				Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 1 gone") end)
 			end
 		end)
@@ -115,7 +119,7 @@ WorldLoaded = function()
 			if g then Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 2 gone, cannon hp " .. (c.IsDead and 0 or c.Health)) end) end
 		end)
 	end)
-	Trigger.AfterDelay(1800, function() print("tick " .. DateTime.GameTime .. " END cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
+	Trigger.AfterDelay(2400, function() print("tick " .. DateTime.GameTime .. " END cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
 end
 """, encoding='utf-8')
 
