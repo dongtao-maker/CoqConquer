@@ -28,7 +28,7 @@ cx = int(bounds[0]) + int(bounds[2]) // 2; cy = int(bounds[1]) + int(bounds[3]) 
 dx, dy = cx - sx, cy - sy; n = max(1, (dx * dx + dy * dy) ** 0.5)
 def at(d):
     return int(sx + dx / n * d), int(sy + dy / n * d)
-c = at(4); t1 = at(16); t2 = at(26)
+c = at(4); t1 = at(16); t2 = at(26); t3 = at(min(70, int(n) * 2 - 6))
 my = my.rstrip('\n') + f"""
 	cannon: dt_chickcannon
 		Owner: Multi0
@@ -40,6 +40,9 @@ my = my.rstrip('\n') + f"""
 	target2: ra1_soviets_heavytank
 		Owner: Multi1
 		Location: {t2[0]},{t2[1]}
+	target3: ra1_powerplant
+		Owner: Multi1
+		Location: {t3[0]},{t3[1]}
 """
 (mdir / 'map.yaml').write_text(my, encoding='utf-8')
 rules = (mdir / H.HARNESS_RULES_NAME).read_text(encoding='utf-8')
@@ -75,6 +78,17 @@ WorldLoaded = function()
 		c.Attack(t2, true, true)
 	end)
 	Trigger.OnDamaged(t2, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " tank damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+	local t3 = Map.NamedActor("target3")
+	print("far target at " .. tostring(t3.Location) .. ", cannon at " .. tostring(c.Location))
+	Trigger.OnDamaged(t3, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " FAR target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+	Trigger.AfterDelay(600, function()
+		print("tick " .. DateTime.GameTime .. " far attack ordered")
+		c.Stop()
+		c.Attack(t3, true, true)
+		local g = Actor.Create("dt_glidechicken", true, { Owner = c.Owner, Location = c.Location })
+		print("glider created " .. tostring(g))
+		Trigger.AfterDelay(60, function() g.Move(t2.Location) print("tick " .. DateTime.GameTime .. " glider sent to tank") end)
+	end)
 	Trigger.AfterDelay(1500, function() print("tick " .. DateTime.GameTime .. " cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
 end
 """, encoding='utf-8')

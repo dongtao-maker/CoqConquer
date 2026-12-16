@@ -37,3 +37,6 @@ actor-rd-pinetower =
         guettent le ciel au sommet d'un sapin.
           Fort contre : aviation
           Ne peut pas tirer au sol
+
+actor-dt-glidechicken =
+    .name = Dong Tao planeur

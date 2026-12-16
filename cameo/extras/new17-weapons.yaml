@@ -105,3 +105,25 @@ RD_PineBolt:
 	Warhead@2Eff: CreateEffect
 		ValidTargets: Air, Ground, Water
 		Explosions: small_explosion_air
+
+DT_GlideChicken:
+	ValidTargets: Ground, Water
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Ground, Water
+		Spread: 768
+		Damage: 240000
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: artillery_explosion
+		ImpactSounds: coq_chickcrash.wav
+		ValidTargets: Ground, Water, Air
+	Warhead@3Smu: LeaveSmudge
+		SmudgeType: Crater
+		ValidTargets: Ground
+
+DT_GlideBackfire:
+	ValidTargets: Ground, Water
+	Warhead@2Eff: CreateEffect
+		Explosions: small_explosion
+		ImpactSounds: coq_chickcrash.wav
+		ValidTargets: Ground, Water, Air
