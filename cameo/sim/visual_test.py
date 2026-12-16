@@ -34,7 +34,7 @@ my = my.rstrip('\n') + f"""
 		Owner: Multi0
 		Location: {c[0]},{c[1]}
 		Facing: 384
-	target: ra1_soviets_powerplant
+	target: ra1_powerplant
 		Owner: Multi1
 		Location: {t1[0]},{t1[1]}
 	target2: ra1_soviets_heavytank
