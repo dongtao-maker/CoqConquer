@@ -112,6 +112,9 @@ namespace OpenRA.Mods.Cameo.Traits
 
 				glider.TraitOrDefault<GlideChicken>()?.SetLauncher(self);
 
+				// A created aircraft stays on the ground: make it rise slowly above the cannon.
+				glider.QueueActivity(new TakeOff(glider));
+
 				// Selection is local (not part of the simulation): only the owner's client changes it.
 				if (info.SelectGlider && wasSelected && owner == w.LocalPlayer)
 					w.Selection.Combine(w, new[] { glider }, false, false);
@@ -157,7 +160,7 @@ namespace OpenRA.Mods.Cameo.Traits
 		[Desc("The glider detonates when it is this close (horizontally) to its destination.")]
 		public readonly WDist TriggerRadius = new(768);
 
-		[Desc("Damage to the launcher when the glider falls back, in percent of its maximum hit points.")]
+		[Desc("Damage to the launcher when the glider falls back, in percent of its current hit points.")]
 		public readonly int BackfireDamagePercent = 50;
 
 		public override object Create(ActorInitializer init) { return new GlideChicken(this); }
@@ -178,6 +181,13 @@ namespace OpenRA.Mods.Cameo.Traits
 		}
 
 		public void SetLauncher(Actor launcher) { this.launcher = launcher; }
+
+		public void GlideTo(Actor self, WPos target)
+		{
+			destination = target;
+			returning = false;
+			self.QueueActivity(false, new Fly(self, Target.FromPos(target)));
+		}
 
 		void IResolveOrder.ResolveOrder(Actor self, Order order)
 		{
@@ -244,7 +254,7 @@ namespace OpenRA.Mods.Cameo.Traits
 			{
 				var health = backfireOn.TraitOrDefault<IHealth>();
 				if (health != null)
-					backfireOn.InflictDamage(self, new Damage(health.MaxHP * info.BackfireDamagePercent / 100));
+					backfireOn.InflictDamage(self, new Damage(System.Math.Max(1, health.HP * info.BackfireDamagePercent / 100)));
 			}
 
 			if (weaponName != null && map.Rules.Weapons.TryGetValue(weaponName.ToLowerInvariant(), out var weapon))
@@ -264,6 +274,24 @@ namespace OpenRA.Mods.Cameo.Traits
 		public void LaunchGlideChicken()
 		{
 			Self.World.IssueOrder(new Order("LaunchGlideChicken", Self, false));
+		}
+	}
+
+	[ScriptPropertyGroup("Movement")]
+	public class GlideChickenProperties : ScriptActorProperties, Requires<GlideChickenInfo>
+	{
+		readonly GlideChicken glide;
+
+		public GlideChickenProperties(ScriptContext context, Actor self)
+			: base(context, self)
+		{
+			glide = self.Trait<GlideChicken>();
+		}
+
+		[Desc("Steer the glider to a cell, where it explodes.")]
+		public void GlideTo(CPos cell)
+		{
+			glide.GlideTo(Self, Self.World.Map.CenterOfCell(cell));
 		}
 	}
 }

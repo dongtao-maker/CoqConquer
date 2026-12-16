@@ -100,7 +100,7 @@ WorldLoaded = function()
 			local g = glider()
 			print("tick " .. DateTime.GameTime .. " glider 1: " .. tostring(g) .. (g and (" alt " .. g.CenterPosition.Z) or ""))
 			if g then
-				g.Move(CPos.New(loc3.X - 3, loc3.Y))
+				g.GlideTo(CPos.New(loc3.X - 3, loc3.Y))
 				Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 1 gone") end)
 			end
 		end)
@@ -112,7 +112,7 @@ WorldLoaded = function()
 		Trigger.AfterDelay(40, function()
 			local g = glider()
 			print("tick " .. DateTime.GameTime .. " glider 2: " .. tostring(g))
-			if g then Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 2 gone, cannon hp " .. c.Health) end) end
+			if g then Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 2 gone, cannon hp " .. (c.IsDead and 0 or c.Health)) end) end
 		end)
 	end)
 	Trigger.AfterDelay(1800, function() print("tick " .. DateTime.GameTime .. " END cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
