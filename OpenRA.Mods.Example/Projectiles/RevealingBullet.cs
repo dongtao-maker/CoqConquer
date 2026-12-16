@@ -32,6 +32,9 @@ namespace OpenRA.Mods.Example.Projectiles
 		[Desc("How long (in ticks) the impact point stays revealed.")]
 		public readonly int ImpactRevealDuration = 100;
 
+		[Desc("Follow a moving target actor during the flight, so a slow, high glide still lands on it.")]
+		public readonly bool Homing = false;
+
 		public override IProjectile Create(ProjectileArgs args) { return new RevealingBullet(this, args); }
 	}
 
@@ -39,6 +42,7 @@ namespace OpenRA.Mods.Example.Projectiles
 	{
 		readonly RevealingBulletInfo info;
 		readonly Player owner;
+		readonly WVec aimOffset;
 		int revealTicks;
 
 		public RevealingBullet(RevealingBulletInfo info, ProjectileArgs args)
@@ -46,6 +50,9 @@ namespace OpenRA.Mods.Example.Projectiles
 		{
 			this.info = info;
 			owner = args.SourceActor.Owner;
+
+			// keep the random spread (Inaccuracy) relative to the target while it moves
+			aimOffset = target - args.PassiveTarget;
 		}
 
 		void Reveal(World world, WDist radius, int duration)
@@ -57,6 +64,12 @@ namespace OpenRA.Mods.Example.Projectiles
 
 		public override void Tick(World world)
 		{
+			if (info.Homing && Args.GuidedTarget.Type == TargetType.Actor && Args.GuidedTarget.Actor.IsInWorld && !Args.GuidedTarget.Actor.IsDead)
+			{
+				var p = Args.GuidedTarget.CenterPosition + aimOffset;
+				target = new WPos(p.X, p.Y, target.Z);
+			}
+
 			base.Tick(world);
 
 			if (--revealTicks <= 0)

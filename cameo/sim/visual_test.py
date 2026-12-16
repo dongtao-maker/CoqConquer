@@ -69,7 +69,11 @@ WorldLoaded = function()
 		c.Attack(t, true, true)
 	end)
 	Trigger.OnDamaged(t, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
-	Trigger.OnKilled(t, function() print("tick " .. DateTime.GameTime .. " target destroyed") ; c.Attack(t2, true, true) end)
+	Trigger.OnKilled(t, function()
+		print("tick " .. DateTime.GameTime .. " target destroyed, now the moving tank")
+		t2.Move(CPos.New(t2.Location.X + 8, t2.Location.Y), 0)
+		c.Attack(t2, true, true)
+	end)
 	Trigger.OnDamaged(t2, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " tank damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
 	Trigger.AfterDelay(1500, function() print("tick " .. DateTime.GameTime .. " cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
 end
@@ -83,7 +87,7 @@ args = ['dotnet', 'bin/OpenRA.dll', 'Game.Mod=cameo', 'Sound.Device=none', 'Engi
 p = subprocess.Popen(args, cwd=engine, stdout=open(out / 'game.log', 'w'), stderr=subprocess.STDOUT)
 shots = out / 'shots'; shots.mkdir(exist_ok=True)
 t0 = time.time(); k = 0
-while p.poll() is None and time.time() - t0 < 200:
+while p.poll() is None and time.time() - t0 < 260:
     time.sleep(1.5)
     if time.time() - t0 > 25:
         subprocess.run(['import', '-window', 'root', '-resize', '960x540', '-quality', '80', str(shots / f'{k:03d}.jpg')], timeout=20)

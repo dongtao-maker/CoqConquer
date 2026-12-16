@@ -356,10 +356,11 @@ DT_PluckedChicken:
 		RevealRadius: 3c0
 		ImpactRevealRadius: 4c0
 		ImpactRevealDuration: 100
-		Speed: 420
+		Speed: 180
+		Homing: true
 		LaunchAngle: 160
 		Blockable: false
-		Inaccuracy: 768
+		Inaccuracy: 384
 		Image: dt_plucked
 		Shadow: true
 		TrailImage: smokey
