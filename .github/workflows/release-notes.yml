@@ -1,0 +1,37 @@
+name: Page de téléchargement
+
+# Rewrites the text of a release page (clear steps: download, install, play).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version'
+        default: '1.6'
+  push:
+    branches: [ main ]
+    paths: [ 'packaging/release_notes.py' ]
+  workflow_run:
+    workflows: [ 'Release Packaging' ]
+    types: [ completed ]
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Write the page
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ] && [ -n "${{ github.event.workflow_run.head_sha }}" ]; then
+            git fetch -q --depth 1 origin "${{ github.event.workflow_run.head_sha }}" && TAG=$(git show FETCH_HEAD:RELEASE_VERSION | tr -d '[:space:]')
+          fi
+          if [ -z "$TAG" ]; then TAG=$(gh api "repos/${{ github.repository }}/releases?per_page=20" -q '[.[]|select(.draft|not)|select(.tag_name|startswith("mobile")|not)][0].tag_name'); fi
+          echo "Version: $TAG"
+          python3 packaging/release_notes.py "$TAG" "${{ github.repository }}" > notes.md
+          cat notes.md
+          gh release edit "$TAG" --repo "${{ github.repository }}" --notes-file notes.md --latest
