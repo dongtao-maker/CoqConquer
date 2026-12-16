@@ -68,45 +68,51 @@ NEW_WEAPONS = {
 ACTORS = {
     # Dong Tao infantry
     'dt_chick':          {'Health.HP': 12000, 'Armor.Type': 'Flak'},
-    'dt_chicken':        {'Health.HP': 27000, 'Armor.Type': 'Flak'},
+    'dt_chicken':        {'Health.HP': 22000, 'Armor.Type': 'Flak'},
     'dt_grenadier':      {'Health.HP': 18000, 'Armor.Type': 'None'},
-    'dt_dragonrooster':  {'Health.HP': 55000, 'Armor.Type': 'Plate'},
+    'dt_dragonrooster':  {'Health.HP': 40000, 'Armor.Type': 'Plate'},
     'dt_motherhen':      {'Armor.Type': 'Flak'},
     'dt_farmer':         {'Armor.Type': 'Flak'},
-    'dt_dongtaorhlelas': {'Health.HP': 320000, 'Armor.Type': 'Heroic'},
-    'dt_schweppes':      {'Health.HP': 260000, 'Armor.Type': 'Heroic'},
+    'dt_dongtaorhlelas': {'Health.HP': 180000, 'Armor.Type': 'Heroic'},
+    'dt_schweppes':      {'Health.HP': 160000, 'Armor.Type': 'Heroic'},
     # Dong Tao vehicles / aircraft
-    'dt_scooter':        {'Health.HP': 45000, 'Armor.Type': 'Scout'},
-    'dt_firecrackerlauncher': {'Health.HP': 45000, 'Armor.Type': 'Light'},
-    'dt_tractor':        {'Health.HP': 150000, 'Armor.Type': 'Heavy'},
+    'dt_scooter':        {'Health.HP': 32000, 'Armor.Type': 'Scout'},
+    'dt_firecrackerlauncher': {'Health.HP': 40000, 'Armor.Type': 'Light'},
+    'dt_tractor':        {'Health.HP': 110000, 'Armor.Type': 'Heavy'},
     'dt_eggcatapult':    {'Health.HP': 40000, 'Armor.Type': 'Medium'},
-    'dt_criminal':       {'Health.HP': 375000, 'Armor.Type': 'Superheavy'},
+    'dt_criminal':       {'Health.HP': 200000, 'Armor.Type': 'Superheavy'},
     'dt_chickcopter':    {'Health.HP': 40000, 'Armor.Type': 'Helicopter'},
     'dt_chickcannon':    {'Health.HP': 90000, 'Armor.Type': 'Heroic'},
-    'dt_kite':           {'Armor.Type': 'Helicopter'},
+    'dt_kite':           {'Health.HP': 22000, 'Armor.Type': 'Helicopter'},
     # Rodent infantry
     'rd_scout':          {'Health.HP': 10000, 'Armor.Type': 'Flak'},
-    'rd_guard':          {'Health.HP': 26000, 'Armor.Type': 'Flak'},
+    'rd_guard':          {'Health.HP': 22000, 'Armor.Type': 'Flak'},
     'rd_acorn':          {'Health.HP': 18000, 'Armor.Type': 'Flak'},
-    'rd_driller':        {'Health.HP': 45000, 'Armor.Type': 'Plate'},
+    'rd_driller':        {'Health.HP': 38000, 'Armor.Type': 'Plate'},
     'rd_herbalist':      {'Armor.Type': 'Flak'},
     'rd_sapper':         {'Armor.Type': 'Flak'},
-    'rd_greatwhistler':  {'Health.HP': 300000, 'Armor.Type': 'Heroic'},
+    'rd_greatwhistler':  {'Health.HP': 170000, 'Armor.Type': 'Heroic'},
     # Rodent vehicles / aircraft
-    'rd_stump':          {'Health.HP': 135000, 'Armor.Type': 'Heavy'},
+    'rd_stump':          {'Health.HP': 100000, 'Armor.Type': 'Heavy'},
     'rd_conecatapult':   {'Health.HP': 40000, 'Armor.Type': 'Medium'},
-    'rd_woodtank':       {'Health.HP': 280000, 'Armor.Type': 'Heavy', 'Mobile.Speed': 75},
-    'rd_flyingsquirrel': {'Health.HP': 55000, 'Armor.Type': 'Helicopter'},
+    'rd_woodtank':       {'Health.HP': 180000, 'Armor.Type': 'Heavy', 'Mobile.Speed': 75},
+    'rd_flyingsquirrel': {'Health.HP': 45000, 'Armor.Type': 'Helicopter'},
     'rd_squadron':       {'Health.HP': 50000, 'Armor.Type': 'Helicopter'},
     # defences
     'rd_perch':          {'Armament.Weapon': 'RD_PerchVolley'},
     'rd_beaver':         {'Health.HP': 21000},
-    'rd_nutflak':        {'Valued.Cost': 700},
+    'rd_nutflak':        {'Health.HP': 38000, 'Valued.Cost': 700},
     'dt_rocketrooster':  {'Health.HP': 20000},
+    'dt_ricetruck': {'Health.HP': 120000},
+    'dt_rocketcart': {'Health.HP': 45000},
+    'dt_nest': {'Health.HP': 60000},
+    'rd_pinetower': {'Health.HP': 60000, 'Armor.Type': 'Concrete'},
+    'dt_mortar': {'Health.HP': 85000},
+    'rd_conelauncher': {'Health.HP': 85000},
 }
 # harvesters: unload as fast as Cameo's ore trucks
 for h in ('dt_harv', 'rd_harv'):
-    ACTORS[h] = {'Harvester.BaleLoadDelay': 3, 'Harvester.BaleUnloadDelay': 1, 'Mobile.Speed': 85, 'StoresResources.Capacity': 30}
+    ACTORS[h] = {'Health.HP': 160000, 'Harvester.BaleLoadDelay': 3, 'Harvester.BaleUnloadDelay': 1, 'Mobile.Speed': 85, 'StoresResources.Capacity': 30}
 
 
 def versus_block(profile, ind):
