@@ -1369,7 +1369,8 @@ function applySide() {
   const w = sideWidth();
   document.documentElement.style.setProperty('--side', w + 'px');
   $('#side').classList.toggle('closed', !sideOpen);
-  $('#items').style.gridTemplateColumns = `repeat(${w >= 290 ? 3 : 2}, 1fr)`;
+  // a wider panel shows more buildings per row; the pictures keep about the same size
+  $('#items').style.gridTemplateColumns = `repeat(${Math.max(2, Math.floor((w - 12) / 96))}, 1fr)`;
   $('#side-handle').textContent = sideOpen ? '›' : '‹';
   try { localStorage.setItem('coq-side', JSON.stringify({ w: SIDE_W, open: sideOpen })); } catch (e) {}
   if (G) clampCam();
