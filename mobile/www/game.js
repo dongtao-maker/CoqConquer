@@ -307,7 +307,7 @@ function newGame(fac, diff, guestFac) {
   buildSidebar();
 }
 function mkPlayer(id, fac, ai) {
-  return { id, fac, ai, money: 5000, power: 0, powerUse: 0, q: { bldg: null, barr: [], weap: [], air: [] }, superT: 0, radarT: 0, aiState: { wave: 0, next: 30, buildIdx: 0, tick: 0 }, alive: true, home: [0, 0], lost: 0, killed: 0 };
+  return { id, fac, ai, money: 5000, power: 0, powerUse: 0, q: { bldg: null, bwait: [], barr: [], weap: [], air: [] }, superT: 0, radarT: 0, aiState: { wave: 0, next: 30, buildIdx: 0, tick: 0 }, alive: true, home: [0, 0], lost: 0, killed: 0 };
 }
 function baseZoom() { return clamp(Math.min(VW, VH) / (13 * CELL), 1.2, 3); }
 
@@ -1094,7 +1094,13 @@ function startBuild(p, type) {
   if (d.b) {
     if (!has(p.id, 'fact')) return 'Plus de bâtiment principal';
     if (d.wall) return 'wall';
-    if (p.q.bldg) return p.q.bldg.type === type && p.q.bldg.ready ? 'place' : 'Un bâtiment est déjà en construction';
+    if (p.q.bldg) {
+      if (p.q.bldg.type === type && p.q.bldg.ready && !p.q.bwait.length) return 'place';
+      // another building is under way: this one waits its turn (up to 5 in the queue)
+      if (p.q.bwait.length >= 5) return 'File d\'attente pleine';
+      p.q.bwait.push(type);
+      return 'queued';
+    }
     p.q.bldg = { type, paid: 0, prog: 0, ready: false };
     return null;
   }
@@ -1107,7 +1113,10 @@ function startBuild(p, type) {
 function reqName(p, role) { const t = ROLE_TYPE[p.fac][role]; return DEFS[t] ? DEFS[t].name : role; }
 function cancelBuild(p, type) {
   const d = DEFS[type];
-  if (d.b) { if (p.q.bldg && p.q.bldg.type === type) { p.money += p.q.bldg.paid; p.q.bldg = null; if (G.place && p.id === ME) endPlace(); return true; } return false; }
+  if (d.b) {
+    const w = p.q.bwait.lastIndexOf(type);
+    if (w >= 0) { p.q.bwait.splice(w, 1); return true; }
+    if (p.q.bldg && p.q.bldg.type === type) { p.money += p.q.bldg.paid; p.q.bldg = null; if (G.place && p.id === ME) endPlace(); return true; } return false; }
   const q = p.q[d.from];
   for (let i = q.length - 1; i >= 0; i--) if (q[i].type === type) { p.money += q[i].paid; q.splice(i, 1); return true; }
   return false;
@@ -1122,7 +1131,16 @@ function advance(p, item, dt) {
   item.prog = Math.min(1, item.prog + step);
   return item.prog >= 1;
 }
+function nextBuilding(p) {
+  // the next queued building starts once the previous one is placed (or cancelled)
+  while (!p.q.bldg && p.q.bwait.length) {
+    const t = p.q.bwait.shift();
+    if (reqMet(p.id, t)) p.q.bldg = { type: t, paid: 0, prog: 0, ready: false };
+  }
+}
 function updateProduction(p, dt) {
+  if (!has(p.id, 'fact')) p.q.bwait.length = 0;
+  nextBuilding(p);
   if (p.q.bldg && !p.q.bldg.ready) {
     if (!has(p.id, 'fact')) { p.q.bldg = null; }
     else if (advance(p, p.q.bldg, dt)) { p.q.bldg.ready = true; if (!p.ai) notify(p.id, DEFS[p.q.bldg.type].name + ' prêt : glisse son icône sur la carte', 'crackers'); }
@@ -1578,7 +1596,15 @@ function drawBuilding(e) {
   const cx = (e.cx + e.w / 2) * CELL, cy = (e.cy + e.h / 2) * CELL;
   if (G.vis[idx(e.cx, e.cy)] !== 2 && e.owner !== ME && !visibleTo0(e)) return;
   let f = 0;
-  if (e.built < 1) { const s = m.seq.make; f = s ? s[0] + Math.min(s[1] - 1, (e.built * s[1]) | 0) : 0; }
+  if (e.def.wall) {
+    // hedge / palisade: the 16 frames are the shapes for each set of neighbours (top 1, right 2, bottom 4, left 8),
+    // not an animation
+    const nb = (dx, dy) => { const X = e.cx + dx, Y = e.cy + dy; if (!inMap(X, Y)) return 0; const o = G.byId.get(G.occ[idx(X, Y)]); return o && o.type === e.type && o.hp > 0 ? 1 : 0; };
+    const mask = nb(0, -1) | nb(1, 0) << 1 | nb(0, 1) << 2 | nb(-1, 0) << 3;
+    const s = e.hp < e.def.hp / 2 && m.seq['damaged-idle'] ? m.seq['damaged-idle'] : m.seq.idle;
+    f = s[0] + (mask % s[1]);
+  }
+  else if (e.built < 1) { const s = m.seq.make; f = s ? s[0] + Math.min(s[1] - 1, (e.built * s[1]) | 0) : 0; }
   else if (e.hp < e.def.hp / 2 && m.seq['damaged-idle']) f = m.seq['damaged-idle'][0];
   else if (m.seq.idle && m.seq.idle[1] > 1) f = m.seq.idle[0] + ((G.t * 8) | 0) % m.seq.idle[1];
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(e.cx * CELL + 2, e.cy * CELL + 4, e.w * CELL, e.h * CELL);
@@ -1731,15 +1757,16 @@ function buildSidebar() {
 function clickItem(t) {
   const p = G.players[ME], d = DEFS[t];
   if (d.wall) { hint(has(ME, 'fact') ? d.name + ' : glisse l\'icône sur la carte pour poser chaque morceau (' + d.cost + ' pièce).' : 'Plus de bâtiment principal'); return; }
-  if (d.b && p.q.bldg && p.q.bldg.type === t && p.q.bldg.ready) { hint(d.name + ' est prêt : glisse son icône sur la carte, près de ta base.'); return; }
+  if (d.b && p.q.bldg && p.q.bldg.type === t && p.q.bldg.ready && !p.q.bwait.length) { hint(d.name + ' est prêt : glisse son icône sur la carte, près de ta base.'); return; }
   if (NET && NET.role === 'guest') {
     // the host decides; show the obvious refusals right away
     if (!reqMet(ME, t)) { hint('Il faut d\'abord : ' + reqName(p, d.req)); return; }
-    if (d.b && p.q.bldg) { hint('Un bâtiment est déjà en construction'); return; }
-    act({ c: 'build', type: t }); hint(d.name + (d.desc ? ' — ' + d.desc : '')); snd('chksel1', .4); return;
+    if (d.b && p.q.bldg && p.q.bwait.length >= 5) { hint('File d\'attente pleine'); return; }
+    act({ c: 'build', type: t }); hint(d.b && p.q.bldg ? d.name + ' ajouté à la file d\'attente' : d.name + (d.desc ? ' — ' + d.desc : '')); snd('chksel1', .4); return;
   }
   const r = act({ c: 'build', type: t });
   if (r === 'place') { hint(d.name + ' est prêt : glisse son icône sur la carte, près de ta base.'); return; }
+  if (r === 'queued') { hint(d.name + ' ajouté à la file d\'attente (il démarre quand le bâtiment en cours est posé)'); snd('chksel1', .4); return; }
   if (r) { hint(r); snd('peck', .3); return; }
   hint(d.name + (d.desc ? ' — ' + d.desc : ''));
   snd('chksel1', .4);
@@ -1752,7 +1779,12 @@ function refreshSidebar() {
     el.classList.toggle('locked', locked);
     el.classList.toggle('poor', p.money < d.cost * .1);
     let prog = 0, cnt = '', ready = false;
-    if (d.b) { if (p.q.bldg && p.q.bldg.type === t) { prog = p.q.bldg.prog; ready = p.q.bldg.ready; } }
+    if (d.b) {
+      const n = (p.q.bldg && p.q.bldg.type === t ? 1 : 0) + p.q.bwait.filter((x) => x === t).length;
+      if (n > 1) cnt = n;
+      if (p.q.bldg && p.q.bldg.type === t) { prog = p.q.bldg.prog; ready = p.q.bldg.ready; }
+      else if (n) cnt = n;
+    }
     else { const q = p.q[d.from]; const mine = q.filter((i) => i.type === t); if (mine.length) { cnt = mine.length > 1 ? mine.length : ''; if (q[0].type === t) prog = q[0].prog; } }
     el.querySelector('.prog').style.setProperty('--p', (prog * 100).toFixed(1) + '%');
     el.querySelector('.prog').style.display = prog > 0 && prog < 1 ? '' : 'none';
@@ -1766,7 +1798,7 @@ function refreshSidebar() {
   for (const b of document.querySelectorAll('#tabs button')) {
     const list = ORDER[p.fac][b.dataset.tab] || [];
     let n = 0, ready = false;
-    for (const t of list) { const d = DEFS[t]; if (d.b) { if (p.q.bldg && p.q.bldg.type === t) { n++; ready = p.q.bldg.ready; } } else n += (p.q[d.from] || []).filter((i) => i.type === t).length; }
+    for (const t of list) { const d = DEFS[t]; if (d.b) { if (p.q.bldg && p.q.bldg.type === t) { n++; ready = ready || p.q.bldg.ready; } n += p.q.bwait.filter((x) => x === t).length; } else n += (p.q[d.from] || []).filter((i) => i.type === t).length; }
     const i = b.querySelector('i');
     i.className = ready ? 'ready' : n ? 'n' : ''; i.textContent = ready ? '✓' : n || '';
   }
@@ -2071,7 +2103,7 @@ function doCmd(owner, c) {
     }
     case 'repair': { const b = G.byId.get(c.id); if (b && b.bldg && b.owner === owner) b.repairing = !b.repairing; return null; }
     case 'rally': p.rally = [clamp(c.x | 0, 0, MW - 1), clamp(c.y | 0, 0, MH - 1)]; return null;
-    case 'build': { if (!DEFS[c.type] || DEFS[c.type].fac !== p.fac) return null; const r = startBuild(p, c.type); if (r && r !== 'place' && owner !== ME) notify(owner, r); return r; }
+    case 'build': { if (!DEFS[c.type] || DEFS[c.type].fac !== p.fac) return null; const r = startBuild(p, c.type); if (r && r !== 'place' && r !== 'queued' && owner !== ME) notify(owner, r); return r; }
     case 'cancel': return cancelBuild(p, c.type);
     case 'place': { const ok = placeBuilding(p, c.cx | 0, c.cy | 0); if (!ok && owner !== ME) notify(owner, 'Impossible de poser le bâtiment ici'); return ok; }
   }
@@ -2308,7 +2340,7 @@ function sendSnap(force) {
     else ents.push([e.id, TYPE_IDX[e.type], e.owner, Math.round(e.x), Math.round(e.y), Math.ceil(e.hp), Math.round(e.face * 100), Math.round((e.tface ?? e.face) * 100),
       (e.moving ? 1 : 0) | (e.hstate === 'harvest' ? 2 : 0) | (e.shootT > 0 ? 4 : 0) | (hiddenFrom(e, 1) ? 8 : 0) | (e.load && e.load.length ? 16 : 0) | (e.boostT > 0 ? 32 : 0) | ((e.def.stealth || (e.def.burrow && e.still > 2)) && !(e.revealT > 0) ? 64 : 0), Math.round(e.carry || 0)]);
   }
-  const q = (p) => ({ b: p.q.bldg && [p.q.bldg.type, Math.round(p.q.bldg.prog * 100), p.q.bldg.ready ? 1 : 0], r: p.q.barr.map((i) => [i.type, Math.round(i.prog * 100)]), w: p.q.weap.map((i) => [i.type, Math.round(i.prog * 100)]), a: p.q.air.map((i) => [i.type, Math.round(i.prog * 100)]) });
+  const q = (p) => ({ b: p.q.bldg && [p.q.bldg.type, Math.round(p.q.bldg.prog * 100), p.q.bldg.ready ? 1 : 0], bw: p.q.bwait.slice(), r: p.q.barr.map((i) => [i.type, Math.round(i.prog * 100)]), w: p.q.weap.map((i) => [i.type, Math.round(i.prog * 100)]), a: p.q.air.map((i) => [i.type, Math.round(i.prog * 100)]) });
   const g = G.players[1];
   const res = []; for (const i of G.resDirty) res.push(i, G.res[i]); G.resDirty.clear();
   netSend({
@@ -2376,6 +2408,7 @@ function applySnap(m) {
   const p = G.players[ME];
   p.money = m.me.m; p.power = m.me.pw; p.powerUse = m.me.pu; p.killed = m.me.k; p.lost = m.me.l;
   p.q.bldg = m.me.q.b ? { type: m.me.q.b[0], prog: m.me.q.b[1] / 100, ready: !!m.me.q.b[2] } : null;
+  p.q.bwait = (m.me.q.bw || []).slice();
   p.q.barr = m.me.q.r.map(([type, pr]) => ({ type, prog: pr / 100 }));
   p.q.weap = m.me.q.w.map(([type, pr]) => ({ type, prog: pr / 100 }));
   p.q.air = (m.me.q.a || []).map(([type, pr]) => ({ type, prog: pr / 100 }));
