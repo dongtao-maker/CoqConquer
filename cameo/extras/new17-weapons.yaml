@@ -127,3 +127,17 @@ DT_GlideBackfire:
 		Explosions: small_explosion
 		ImpactSounds: coq_chickcrash.wav
 		ValidTargets: Ground, Water, Air
+
+DT_FirecrackerTower:
+	Range: 15c0
+	Projectile: Missile
+		RangeLimit: 17c0
+		Speed: 340
+
+DT_FirecrackerTowerGround:
+	Inherits: DT_FirecrackerGround
+	Range: 15c0
+	Projectile: Missile
+		RangeLimit: 17c0
+		Speed: 320
+		Inaccuracy: 512

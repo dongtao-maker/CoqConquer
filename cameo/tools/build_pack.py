@@ -30,6 +30,25 @@ _n17 = open('/home/claude/art/new17/sequences.yaml', encoding='utf-8').read()
 _n17 = re.sub(r'coqconquer\|(units|buildings)/', 'coq_sprites|', _n17)
 _n17 = re.sub(r'coqconquer\|icons/', 'coq_icons|', _n17)
 seq.append('# ---- 1.7 new units ----\n' + _n17)
+seq.append('''# ---- 1.7 extras ----
+dt_barr_roof:
+	Defaults:
+		Filename: coq_sprites|dt_barr_roofrocket.png
+		Offset: 0,-14
+	roof-rocket1:
+		Length: 1
+		Tick: 100
+	roof-rocket2:
+		Start: 1
+		Length: 1
+		Tick: 100
+
+coq_heromask:
+	mask:
+		Filename: skulliconoverlay.shp
+		Offset: -5,-10
+		Scale: 1.6
+''')
 open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write('\n'.join(seq))
 for _d, _t in (('units', 'sprites'), ('buildings', 'sprites'), ('icons', 'icons')):
     for f in glob.glob('/home/claude/art/new17/%s/*.png' % _d):
@@ -372,6 +391,10 @@ t = set_key(t, 'DT_TractorGun', 'Warhead@1Dam', 'Damage', 20000)
 # chicken flight: 420 made a cross-map shot last ~50 s and the target was long gone
 t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Speed', 700)  # 1.7: catapulted like a cannonball (the slow glide is the deploy launch); follows its target
 t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'LaunchAngle', 110)
+# 1.7: egg catapult fires fast, flat shots (no lob); range 30 is set in rebalance17
+t = set_key(t, 'DT_GiantEgg', 'Projectile', 'Speed', 620)
+t = set_key(t, 'DT_GiantEgg', 'Projectile', 'LaunchAngle', 0)
+t = set_key(t, 'DT_GiantEgg', 'Projectile', 'Inaccuracy', '1c0')
 t = set_key(t, 'DT_PluckedChicken', 'Projectile', 'Inaccuracy', 256)
 t = set_key(t, 'DT_PluckedChicken', 'Warhead@1Dam', 'Spread', 768)
 open(OUT + '/yaml/weapons.yaml', 'w', encoding='utf-8').write(t)
@@ -415,6 +438,21 @@ t = re.sub(r'actor-dt-chickcannon =\n    \.name = Canon à poulets\n    \.descri
         (le canon perd la moitié de ses points de vie).
           Fort contre : bâtiments, groupes d'unités
           Faible contre : tout ce qui l'attaque de près
+''', t, count=1)
+t = re.sub(r'actor-dt-firecracker =\n    \.name = Tour à pétards\n    \.description =\n(?:        .*\n)+', '''actor-dt-firecracker =
+    .name = Tour à Đông Tảo
+    .description =
+        Un Đông Tảo aux commandes d'un lance-pétards.
+        Tire au sol et en l'air jusqu'à 15 cases.
+        Voit à 15 cases : ses alliés (l'artillerie)
+        peuvent tirer sur tout ce qu'elle repère.
+          Fort contre : aviation, infanterie
+          Faible contre : véhicules lourds
+''', t, count=1)
+t = re.sub(r'(actor-dt-eggcatapult =\n    \.name = Catapulte à œufs\n    \.description =\n)(?:        .*\n)+', r'''\g<1>        Artillerie à très longue portée (30 cases), tir tendu et rapide.
+        Il lui faut des yeux : une tour à Đông Tảo ou des éclaireurs.
+          Fort contre : bâtiments, infanterie
+          Faible contre : tout ce qui l'approche
 ''', t, count=1)
 open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
 import subprocess

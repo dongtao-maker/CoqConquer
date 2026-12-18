@@ -35,7 +35,7 @@ WEAPONS = {
     'DT_FirecrackerAA':  ('FLAK',    dict(Damage=11000)),
     'DT_FirecrackerGround': ('GRENADE', dict(Damage=7200)),
     'DT_TractorGun':     ('CANNON',  dict(Damage=27000, ReloadDelay=60)),
-    'DT_GiantEgg':       ('ARTY',    dict(Damage=60000, ReloadDelay=100, Range='11c0')),
+    'DT_GiantEgg':       ('ARTY',    dict(Damage=60000, ReloadDelay=100, Range='30c0')),
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
     'DT_CopterDroppings': ('MG',     dict(Damage=4400, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),

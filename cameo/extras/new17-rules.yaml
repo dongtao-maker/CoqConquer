@@ -233,8 +233,8 @@ dt_chickcannon:
 	Buildable:
 		BuildLimit: 1
 	WithDecoration@HERO:
-		Image: pips
-		Sequence: pip-skull
+		Image: coq_heromask
+		Sequence: mask
 		Palette: effect
 		Position: TopLeft
 		ValidRelationships: Ally, Enemy, Neutral
@@ -285,3 +285,31 @@ dt_glidechicken:
 	WithFacingSpriteBody:
 	Voiced:
 		VoiceSet: ChickenVoice
+
+dt_barr:
+	Cargo:
+		PassengerConditions:
+			dt_rocketrooster: roof-rocket
+	WithIdleOverlay@ROOFROCKET1:
+		Image: dt_barr_roof
+		Sequence: roof-rocket1
+		RequiresCondition: roof-rocket >= 1
+	WithIdleOverlay@ROOFROCKET2:
+		Image: dt_barr_roof
+		Sequence: roof-rocket2
+		RequiresCondition: roof-rocket >= 2
+
+dt_firecracker:
+	Valued:
+		Cost: 800
+	RevealsShroud:
+		MinRange: 0c0
+		Range: 15c0
+	RevealsShroud@GAPGEN:
+		Range: 15c0
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Air, Infantry, Vehicle, Water, Defense
+	Armament@GROUND:
+		Weapon: DT_FirecrackerTowerGround
+		LocalOffset: 520,100,450, 520,-150,450
+		MuzzleSequence: muzzle

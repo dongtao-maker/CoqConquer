@@ -26,7 +26,7 @@ SEQ = []
 PREV = []
 
 # ---------------------------------------------------------------- infantry
-ROOST = C(150, 45, 30); ROOSTW = C(40, 70, 50); BAMB = C(190, 168, 90); BAMBD = C(150, 128, 60)
+ROOST = C(205, 120, 60); ROOSTW = C(150, 70, 30); BAMB = C(190, 168, 90); BAMBD = C(150, 128, 60)
 
 def rocketrooster_model(legphase=0.0, attack=0.0, prone=0.0, idle=None):
     peck, look = kw_idle(idle)
