@@ -1,1 +1,1 @@
-window.GAME_VERSION = '1.6';
+window.GAME_VERSION = '1.7';
