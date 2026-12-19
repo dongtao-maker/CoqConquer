@@ -50,59 +50,100 @@ def steel_helmet(hf, hl, hu, spike=True):
 def eyes(hf, hl, hu, col=INK):
     return [Sphere((hf + 1.5, hl + 1.75*s, hu + 0.5), 0.6, col, outline=False, hl=False) for s in (1, -1)]
 
+# ---------------------------------------------------------------- shared: re-coloured chicken body
+SNOW = C(252, 250, 242); SNOWW = C(226, 222, 208); SNOWT = C(240, 234, 214)
+NIGHT = C(40, 40, 52); NIGHTW = C(66, 64, 82); TAILR = C(232, 70, 30); TAILO = C(250, 140, 40)
+BAMBG = C(104, 170, 70); BAMBGD = C(58, 112, 44); ROCKR = C(225, 40, 36)
+SATCH = C(150, 100, 55); SATCHD = C(105, 66, 36)
+
+def hen(s, legphase, prone, peck, look, body, wing, tail_cols, kick=0.0):
+    """Same skeleton as units.chicken_parts but with its own tail / head colours (no scarf, no comb: added by caller)."""
+    P = []
+    hip_up = 5.0*(1 - prone*0.8)
+    if prone < 0.5:
+        for side, ph in ((1, 0.0), (-1, math.pi)):
+            swing = math.sin(legphase + ph)*2.2
+            lift = max(0, math.cos(legphase + ph))*1.2
+            hip = (0, 2.0*side, hip_up); foot = (swing, 2.2*side, lift)
+            P.append(Limb(hip, foot, 2.6*s, V_LEG)); P.append(Limb(foot, (foot[0]+1.8, foot[1], foot[2]), 0.9*s, V_LEGD))
+    bu = hip_up + 3.2
+    P += [Sphere((-1.2, 0, bu), 4.8*s, body), Sphere((1.2, 0, bu + 0.4), 4.3*s, body)]
+    P += [Sphere((-0.6, 3.6, bu + 0.6), 2.7*s, wing), Sphere((-0.6, -3.6, bu + 0.6), 2.7*s, wing)]
+    for k, (col, r) in enumerate(tail_cols):
+        P.append(Sphere((-5.0 - k*1.2, 0, bu + 3.0 + k*2.0), r*s, col))
+    hf = 4.6 + peck*1.8; hu = bu + 6.2 - peck*4.5; hl = look*1.8
+    P.append(Sphere((hf, hl, hu), 2.9*s, body))
+    P.append(Sphere((hf + 2.7, hl, hu - 0.3), 1.05*s, BEAK, hl=False))
+    P.append(Sphere((hf + 1.6, hl, hu - 1.8), 0.9*s, COMB, hl=False))
+    return P, (hf, hl, hu, bu)
+from units import LEG as V_LEG, LEGD as V_LEGD
+
+def dome(hf, hl, hu, col, dark, r=3.5, lift=1.3):
+    """Big round helmet (covers the comb); returns parts."""
+    return [Sphere((hf - 0.4, hl, hu + lift), r, dark), Sphere((hf - 0.4, hl, hu + lift + 0.3), r - 0.1, col),
+            Sphere((hf - 0.3, hl, hu + lift - 1.4), r + 0.1, dark, hl=False)]       # rim
+
 # ---------------------------------------------------------------- 1. grenadier d'élite
 def grenadier2_model(legphase=0.0, attack=0.0, prone=0.0, idle=None):
     peck, look = kw_idle(idle)
     pk = peck - attack*0.3
-    P = chicken_parts(legphase=legphase, kick=0, prone=prone, peck=pk, look=look, body=ROOST, wing=ROOSTW)
-    hf, hl, hu, bu = head_pos(pk, look, prone)
+    P, (hf, hl, hu, bu) = hen(1.0, legphase, prone, pk, look, SNOW, SNOWW,
+                              [(SNOWT, 2.0), (SNOW, 1.4)])
     up = 1 - prone*0.8
-    # bandolier: a diagonal strap of golden eggs across the front of the chest
-    cen = (0.6, 0.0, bu + 0.6)
-    pts = []
+    # bandolier of golden eggs across the chest
+    cen = (0.6, 0.0, bu + 0.6); pts = []
     for k in range(7):
-        t = k/6
-        phi = math.radians(72 - 144*t); th = math.radians(42 - 84*t)
+        t = k/6; phi = math.radians(72 - 144*t); th = math.radians(42 - 84*t)
         d = (math.cos(th)*math.cos(phi), math.cos(th)*math.sin(phi), math.sin(th))
         pts.append(tuple(cen[i] + 5.15*d[i] for i in range(3)))
-    for a, b in zip(pts, pts[1:]): P.append(Limb(a, b, 1.0, LEATHER))
+    for a_, b_ in zip(pts, pts[1:]): P.append(Limb(a_, b_, 1.0, LEATHER))
     for k, p in enumerate(pts):
-        if k % 2 == 1: P.append(Sphere(p, 1.25, GOLD))
-    P.append(Sphere(pts[0], 0.9, BRASSD, hl=False)); P.append(Sphere(pts[-1], 0.9, BRASSD, hl=False))
-    # a second belt of eggs on the back (replaces the three white eggs)
-    for l in (2.4, 0.0, -2.4): P.append(Sphere((-3.2, l, 11.4*up), 1.3, GOLD))
-    P += steel_helmet(hf, hl, hu)
+        P.append(Sphere(p, 1.45 if k % 2 else 1.2, GOLD))
+    # satchel of eggs on the right hip (brown pouch, eggs poking out)
+    P.append(Sphere((-1.0, -4.6, bu - 0.8), 2.5, SATCH)); P.append(Sphere((-1.0, -5.0, bu - 1.6), 2.0, SATCHD, hl=False))
+    for dx in (-1.8, -0.2, 1.4): P.append(Sphere((dx, -4.7, bu + 1.7), 1.0, EGG))
+    P.append(Limb((-1.0, -2.6, bu + 4.2), (-1.0, -4.4, bu + 0.8), 0.6, LEATHER))
+    P += dome(hf, hl, hu, STEELM, STEELK, r=3.6, lift=1.2)
+    P.append(Sphere((hf - 0.5, hl, hu + 4.6), 0.8, STEELL, hl=False))              # little knob
     P += eyes(hf, hl, hu)
-    if attack:
-        P.append(Sphere((5 + attack*4, 0, (14 + attack*3)*up), 1.7, GOLD))
-    return scale_parts(P, 1.05)
+    if attack: P.append(Sphere((5 + attack*4, 0, (12 + attack*3)*up), 1.7, GOLD))
+    return scale_parts(P, 0.92)
 
 # ---------------------------------------------------------------- 2. coq-fusée d'élite
 def rocketrooster2_model(legphase=0.0, attack=0.0, prone=0.0, idle=None):
     peck, look = kw_idle(idle)
-    P = chicken_parts(legphase=legphase, prone=prone, peck=peck*0.6, look=look, body=ROOST, wing=ROOSTW)
+    pk = peck*0.5
+    P, (hf, hl, hu, bu) = hen(1.0, legphase, prone, pk, look, NIGHT, NIGHTW,
+                              [(TAILR, 2.9), (TAILO, 2.6), (TAILR, 2.2), (TAILO, 1.7)])
     up = 1 - prone*0.8
-    hf, hl, hu, bu = head_pos(peck*0.6, look, prone)
-    for side in (-1, 1):                                # two bamboo tubes, one per shoulder
-        a = (-4.2, 3.5*side, 11.0*up); b = (6.4, 3.5*side, 13.0*up)
-        P.append(Limb(a, b, 2.0, BAMBT))
-        for t in (0.15, 0.5, 0.85):                     # dark bamboo nodes
-            P.append(Sphere((a[0] + (b[0]-a[0])*t, a[1], a[2] + (b[2]-a[2])*t), 1.25, BAMBTD, hl=False))
-        for t in (0.32, 0.68):                          # gold bands
-            P.append(Sphere((a[0] + (b[0]-a[0])*t, a[1], a[2] + (b[2]-a[2])*t), 1.4, BRASS, hl=False))
+    # tail feathers fanning sideways too
+    for sd in (1, -1):
+        P.append(Sphere((-6.0, 1.9*sd, bu + 3.2), 1.8, TAILO)); P.append(Sphere((-7.4, 3.0*sd, bu + 4.4), 1.4, TAILR))
+    # red scarf + trailing end
+    SCARF = C(215, 30, 40)
+    P.append(Sphere((3.0, 0, bu + 2.6), 2.9, SCARF))
+    P.append(Limb((2.6, 2.4, bu + 2.8), (-3.6, 3.4, bu + 1.0), 1.2, SCARF))
+    # launcher: backpack frame + two fat bamboo tubes rising over the shoulders, pointing forward past the head
+    P.append(Box((-3.6, 0, bu + 1.8), (1.8, 4.2, 1.8), STEELK)); P.append(Box((-3.6, 0, bu + 3.8), (1.9, 3.0, 0.5), team()))
+    for sd in (-1, 1):
+        a_ = (-6.0, 4.3*sd, bu + 1.4); b_ = (9.0, 4.3*sd, bu + 4.6)
+        P.append(Limb(a_, b_, 2.7, BAMBG))
+        for t in (0.12, 0.45, 0.78):
+            P.append(Sphere(tuple(a_[i] + (b_[i]-a_[i])*t for i in range(3)), 1.75, BAMBGD, hl=False))
+        P.append(Sphere(tuple(a_[i] + (b_[i]-a_[i])*0.3 for i in range(3)), 1.9, BRASS, hl=False))
+        tip = (b_[0] + 1.2, b_[1], b_[2] + 0.9)
+        P.append(Sphere((b_[0] + 0.6, b_[1], b_[2] + 0.4), 2.2, STEELK, hl=False))              # muzzle ring
+        P.append(Sphere((tip[0] + 1.2 + attack*3, tip[1], tip[2] + 0.9 + attack*1.6), 2.0, ROCKR))   # rocket nose
+        P.append(Sphere((tip[0] + 2.4 + attack*3, tip[1], tip[2] + 1.7 + attack*1.6), 1.1, ROCKR, hl=False))
         if attack:
-            P.append(Sphere((b[0] + 2 + attack*4, a[1], b[2] + 0.6), 1.3, FIRE))
-            P.append(Sphere((a[0] - 1.5 - attack*2, a[1], a[2] - 0.4), 1.6 + attack, C(240, 230, 200), outline=False))
-        else:
-            P.append(Sphere((b[0] + 0.6, a[1], b[2] + 0.1), 1.2, FIRE))
-    # helmet (leather-steel cap) + goggles
-    P += [Sphere((hf - 0.6, hl, hu + 1.2), 3.1, STEELK), Sphere((hf - 0.6, hl, hu + 1.5), 3.0, STEELM)]
-    P.append(Sphere((hf - 0.7, hl, hu + 3.2), 1.2, COMB))
-    P.append(Limb((hf - 0.1, hl + 2.9, hu + 0.9), (hf - 0.1, hl - 2.9, hu + 0.9), 0.9, LEATHER))   # strap
-    for s in (1, -1):
-        P.append(Sphere((hf + 1.5, hl + 1.6*s, hu + 0.9), 1.15, BRASS, hl=False))
-        P.append(Sphere((hf + 2.1, hl + 1.6*s, hu + 0.95), 0.75, GLASS, outline=False, hl=False))
-    return P
+            P.append(Sphere((a_[0] - 1.6 - attack*2.5, a_[1], a_[2] - 0.5), 1.8 + attack, C(250, 215, 120), outline=False))
+    # aviator cap + big goggles
+    P += [Sphere((hf - 0.6, hl, hu + 1.0), 3.2, LEATHER), Sphere((hf - 0.7, hl, hu + 1.4), 3.0, C(140, 90, 50))]
+    P.append(Limb((hf - 0.1, hl + 3.0, hu + 1.0), (hf - 0.1, hl - 3.0, hu + 1.0), 1.0, LEATHER))
+    for sd in (1, -1):
+        P.append(Sphere((hf + 1.5, hl + 1.7*sd, hu + 0.9), 1.4, BRASS, hl=False))
+        P.append(Sphere((hf + 2.3, hl + 1.7*sd, hu + 0.95), 0.95, GLASS, outline=False, hl=False))
+    return scale_parts(P, 0.9)
 
 # ---------------------------------------------------------------- 3. scooter de course
 def scooter2(**k):
