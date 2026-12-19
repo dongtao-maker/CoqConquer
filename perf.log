@@ -1,0 +1,595 @@
+          SpriteFonts
+     5 ms |   Precache cameo|fonts/JudouSansHans_Regular.ttf 10px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Bold.ttf 10px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Regular.ttf 12px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Bold.ttf 12px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Regular.ttf 14px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Regular.ttf 14px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Bold.ttf 14px
+     4 ms |   Precache cameo|fonts/JudouSansHans_Bold.ttf 18px
+     5 ms |   Precache cameo|fonts/JudouSansHans_Bold.ttf 24px
+    60 ms --------------------------------------------------
+          LoadMaps
+   800 ms |   visual_chickcannon
+ 10564 ms |   _barren_All that Glitters B.oramap
+     4 ms |   _barren_Armorgarden.oramap
+     6 ms |   _barren_dystopia.oramap
+   239 ms |   _barren_island-wars-ii.oramap
+   176 ms |   _barren_The Waste Must Flow.oramap
+     5 ms |   _barren_three_piece_valley.oramap
+     1 ms |   _d2k_arakeen.oramap
+     4 ms |   _d2k_arena.oramap
+     3 ms |   _d2k_battle_for_dune.oramap
+     8 ms |   _d2k_carthag.oramap
+     1 ms |   _d2k_cave-of-birds.oramap
+     1 ms |   _d2k_Centerbase.oramap
+     2 ms |   _d2k_cinemamap.oramap
+     1 ms |   _d2k_cliffmaze.oramap
+     1 ms |   _d2k_death-depths.oramap
+     2 ms |   _d2k_Desert_Valley.oramap
+     1 ms |   _d2k_desert-twister.oramap
+     1 ms |   _d2k_desolate_sands.oramap
+     1 ms |   _d2k_eyesofthedesert.oramap
+     1 ms |   _d2k_Fortress_V1.1.oramap
+     0 ms |   _d2k_gara-kulon.oramap
+     1 ms |   _d2k_habbanya-erg.oramap
+     0 ms |   _d2k_habbanya-ridge.oramap
+     1 ms |   _d2k_hallecks-ridge.oramap
+     1 ms |   _d2k_imperial-basin.oramap
+     0 ms |   _d2k_jacarutu.oramap
+     1 ms |   _d2k_kanly.oramap
+     1 ms |   _d2k_letos-erg.oramap
+     1 ms |   _d2k_lynch-pass.oramap
+     1 ms |   _d2k_mauddibs-cave.oramap
+   173 ms |   _d2k_mount-idaho.oramap
+   177 ms |   _d2k_oasis-conquest.oramap
+     1 ms |   _d2k_oh-gap.oramap
+   174 ms |   _d2k_pasty-mesa.oramap
+     1 ms |   _d2k_red-chasm.oramap
+     0 ms |   _d2k_riverbed_r1.oramap
+     0 ms |   _d2k_sietch-tabr.oramap
+     1 ms |   _d2k_tenaya.oramap
+     0 ms |   _d2k_the-duell.oramap
+     0 ms |   _d2k_the-funeral-plain.oramap
+     0 ms |   _d2k_the-great-flat.oramap
+     0 ms |   _d2k_the-minor-erg.oramap
+     0 ms |   _d2k_the-shield-wall.oramap
+     0 ms |   _d2k_thufirs-point.oramap
+     0 ms |   _d2k_tournament_spice.oramap
+     0 ms |   _d2k_tsimpo.oramap
+     0 ms |   _d2k_tucks-sietch.oramap
+     0 ms |   _d2k_unbalanced_trinity.oramap
+     1 ms |   _d2k_venac-ditch.oramap
+     0 ms |   _d2k_vladimirs-folly.oramap
+     1 ms |   _d2k_World.oramap
+     1 ms |   _ra_a-nuclear-winter.oramap
+     1 ms |   _ra_a-path-beyond.oramap
+     1 ms |   _ra_agenda.oramap
+     1 ms |   _ra_alaska-anarchy-redux.oramap
+     1 ms |   _ra_all-connected.oramap
+     1 ms |   _ra_ascent.oramap
+     4 ms |   _ra_asymmetric-battle.oramap
+     0 ms |   _ra_barracuda.oramap
+     0 ms |   _ra_behind-the-veil.oramap
+     0 ms |   _ra_caffeinated.oramap
+     1 ms |   _ra_chaos-canyon.oramap
+     1 ms |   _ra_climax-rev15.oramap
+     0 ms |   _ra_coastal-influence.oramap
+     0 ms |   _ra_cold-front.oramap
+     1 ms |   _ra_countercross.oramap
+     1 ms |   _ra_crossfire.oramap
+     0 ms |   _ra_decrepit-isles.oramap
+     0 ms |   _ra_doubles.oramap
+     1 ms |   _ra_doublestep.oramap
+     0 ms |   _ra_doughnut.oramap
+     0 ms |   _ra_dual-cold-front.oramap
+     0 ms |   _ra_east-vs-west.oramap
+     0 ms |   _ra_encounter.oramap
+     1 ms |   _ra_engagement.oramap
+     0 ms |   _ra_ensio-kaivo.oramap
+     1 ms |   _ra_green-belt.oramap
+     1 ms |   _ra_hypothermia.oramap
+     0 ms |   _ra_icy-ridge.oramap
+     1 ms |   _ra_imminent-destruction.oramap
+     1 ms |   _ra_mad-science.oramap
+     1 ms |   _ra_maelstrom.oramap
+     1 ms |   _ra_mass-confliction.oramap
+     1 ms |   _ra_minor-pressure.oramap
+     1 ms |   _ra_nine-lives.oramap
+     1 ms |   _ra_north-by-northwest.oramap
+     1 ms |   _ra_operation-goldmine.oramap
+     6 ms |   _ra_opposite-force.oramap
+     1 ms |   _ra_ore-gardens.oramap
+     1 ms |   _ra_pie-of-animosity.oramap
+     1 ms |   _ra_pitfight.oramap
+     0 ms |   _ra_polar-disorder.oramap
+     1 ms |   _ra_pool-party.oramap
+     0 ms |   _ra_puddles-redux.oramap
+     0 ms |   _ra_regeneration-basin.oramap
+   183 ms |   _ra_shattered-mountain.oramap
+     1 ms |   _ra_Siberian-Pass.oramap
+     0 ms |   _ra_singles.oramap
+   176 ms |   _ra_six-below-zero.oramap
+   179 ms |   _ra_snow-off.oramap
+   172 ms |   _ra_snow-town.oramap
+     1 ms |   _ra_sudden-death.oramap
+     1 ms |   _ra_sunstroke.oramap
+     1 ms |   _ra_synergy.oramap
+     1 ms |   _ra_tabula-rasa.oramap
+     1 ms |   _ra_tainted-peak.oramap
+     8 ms |   _ra_tandem.oramap
+     1 ms |   _ra_temperal.oramap
+     0 ms |   _ra_tournament-island.oramap
+     1 ms |   _ra_unconventional-warfare.oramap
+     1 ms |   _ra_vihaan-lunta.oramap
+     0 ms |   _ra_warwind.oramap
+     0 ms |   _ra_winter-storm.oramap
+     1 ms |   _ra_x-lake.oramap
+     0 ms |   _ra_ysmir.oramap
+     0 ms |   16-9.oramap
+     0 ms |   420bzt.oramap
+     1 ms |   abrasion-3v3.oramap
+     2 ms |   af_cycles-gems5.oramap
+   167 ms |   ai_d2k_production_gate_20260928
+   180 ms |   ai_duel_gate_20260928
+   191 ms |   ai_duel_nuclear_winter
+   173 ms |   ai_fransbot_smoke_20260928
+   182 ms |   ai_fransbot_versus_20260928
+   174 ms |   ai_fransbot_versus_allies_20260928
+   179 ms |   ai_harvester_gate_20260927
+   189 ms |   ai_phase2_runtime_gate_20260913
+   193 ms |   ai_raid_gate_20260928
+   332 ms |   ai_squad_gate_20260927
+     5 ms |   AlienInsignia.oramap
+     1 ms |   alpha-juno-5.oramap
+     3 ms |   AlpineAssault.oramap
+   182 ms |   AlpinePass.oramap
+     2 ms |   altercation-5v5.oramap
+     1 ms |   Anvil_of_War.oramap
+     1 ms |   Archipelago.oramap
+     1 ms |   ArcticCircle.oramap
+     0 ms |   ArcticCross.oramap
+     2 ms |   ArcticStandoff.oramap
+     1 ms |   ArcticTruel.oramap
+   175 ms |   argent-slaughter.oramap
+     1 ms |   axis-of-advance.oramap
+     1 ms |   back-to-basics.oramap
+     1 ms |   Bad_Company.oramap
+   181 ms |   balancetest_tdgdi_tdnod
+   180 ms |   battleformars.oramap
+     2 ms |   BayOfPigs.oramap
+     1 ms |   BermudaTriangle.oramap
+     0 ms |   big_pool.oramap
+     1 ms |   BigJoint.oramap
+     1 ms |   black-control-of-the-valley.oramap
+     4 ms |   BlackForest.oramap
+     4 ms |   BleedingForest.oramap
+     1 ms |   blood-and-sand.oramap
+     2 ms |   BloodDiamonds.oramap
+     0 ms |   Blue_Canyon.oramap
+     0 ms |   BombshellBeach.oramap
+     5 ms |   Border conflict.oramap
+     1 ms |   Border Duel.oramap
+     2 ms |   bosnia.oramap
+     1 ms |   botany.oramap
+     1 ms |   burning-hammer.oramap
+     0 ms |   cactusmilk.oramap
+     0 ms |   carters-ridge.oramap
+     1 ms |   ceasefire 4v4.oramap
+     1 ms |   ceasefire.oramap
+   170 ms |   ch1-e1
+   176 ms |   ch1-e1c
+     1 ms |   chernobyl.oramap
+     1 ms |   chill-out.oramap
+     1 ms |   cliffwoods-4v4.oramap
+     1 ms |   ClockworkIsland.oramap
+     0 ms |   Close hills.oramap
+   177 ms |   CogwheelIsland.oramap
+     2 ms |   collateral-chaos.oramap
+     2 ms |   Conffeti.oramap
+     1 ms |   ContingencyPlan.oramap
+     0 ms |   contra.oramap
+     1 ms |   control-and-chaos.oramap
+     1 ms |   CrabIsland.oramap
+     0 ms |   Crackpoint.oramap
+     1 ms |   Crater_Island.oramap
+     1 ms |   Cross.oramap
+     1 ms |   crossing-the-divide.oramap
+     1 ms |   DangerousShores.oramap
+     1 ms |   DeathSpiral.oramap
+     1 ms |   DeathValley.oramap
+   173 ms |   delivery
+   194 ms |   deliverycoop
+     2 ms |   derisive-4v4.oramap
+     1 ms |   desert_3_ways_II.oramap
+     1 ms |   desert_circle_cameo.oramap
+     0 ms |   desert-invasion.oramap
+     0 ms |   desert-lakes.oramap
+     0 ms |   desert-rats-cnc.oramap
+     0 ms |   desert-shellmap-2-playable.oramap
+   169 ms |   desert-shellmap-2.oramap
+     1 ms |   desert-storm-3.oramap
+     1 ms |   DesertCross.oramap
+     1 ms |   DesertIslands.oramap
+    10 ms |   DesertLakes.oramap
+     2 ms |   DesertVortex.oramap
+     1 ms |   desertways.oramap
+     1 ms |   destroyed_legacies_6P.oramap
+     0 ms |   deterring-democracy.oramap
+     1 ms |   dirge2.oramap
+     1 ms |   Division.oramap
+     0 ms |   dualism.oramap
+     1 ms |   dusttown-battle-6v6.oramap
+     0 ms |   east-vs-west-3.oramap
+     2 ms |   ElDorado.oramap
+     0 ms |   escalations.oramap
+     1 ms |   FidgetSpinner.oramap
+     1 ms |   FiveVillageIsland.oramap
+     2 ms |   ForestsAndFirefights.oramap
+     4 ms |   ForestTriage.oramap
+     0 ms |   frigid-pass.oramap
+     0 ms |   frostways.oramap
+   169 ms |   frozen_rift_cameo.oramap
+     1 ms |   GalacticEmpire.oramap
+   164 ms |   garrison_bisect_20261013
+     9 ms |   GemstoneIsland.oramap
+     1 ms |   genocide.oramap
+     1 ms |   ghostvalley.oramap
+     4 ms |   GlacialAbyss.oramap
+     1 ms |   Goodfellas-4v4-Cameo.oramap
+     1 ms |   Gora2x3exp.oramap
+     0 ms |   Great_Sahara_3.oramap
+     0 ms |   greenvalley.oramap
+     0 ms |   Gulf_of_Grief__12players.oramap
+     1 ms |   habbanya-erg.oramap
+     1 ms |   haos-ridges.oramap
+     0 ms |   hattrix.oramap
+   170 ms |   heaviness_probe_20260910
+     2 ms |   hegemony-or-survival
+     1 ms |   hegemony-or-survival.oramap
+     1 ms |   Heptagon.oramap
+     1 ms |   Heroic-Warriors.oramap
+     1 ms |   hexodus.oramap
+     5 ms |   HiddenValley.oramap
+     4 ms |   HuntingGround.oramap
+     1 ms |   ice_cold.oramap
+     1 ms |   IN-CoastalForts.oramap
+     1 ms |   IN-RockCoast.oramap
+     0 ms |   inversion.oramap
+   170 ms |   iris-ally-hb
+     0 ms |   island-duel.oramap
+     0 ms |   IslandHopping.oramap
+     1 ms |   IsleOfMisery.oramap
+     1 ms |   IslesOfDoom.oramap
+     1 ms |   jungle-conflict.oramap
+     6 ms |   JunRum.oramap
+     1 ms |   Kanes-Revenge-2v2.oramap
+     1 ms |   kolosseum.oramap
+    12 ms |   KoreaWar.oramap
+     1 ms |   lakes.oramap
+     0 ms |   Lakeside.oramap
+     1 ms |   lakesideview3v3.oramap
+     1 ms |   land-locked-4v4.oramap
+     0 ms |   Landbridge.oramap
+     1 ms |   lockdown.oramap
+     1 ms |   LostIsland.oramap
+     0 ms |   manufacturing-consent.oramap
+     1 ms |   Margaric_Bog.oramap
+     1 ms |   MarigoldTown_2v2LP.oramap
+   200 ms |   MassiveCrater.oramap
+     4 ms |   Master_Principle.oramap
+     7 ms |   MeteorImpact.oramap
+   172 ms |   MexicanStandoff.oramap
+     1 ms |   Minor_Ravine.oramap
+     1 ms |   Mirrorsedge.oramap
+     1 ms |   model-150.oramap
+     0 ms |   model-200.oramap
+     2 ms |   moldova-6v6.oramap
+     1 ms |   MonsoonSeason.oramap
+     1 ms |   morbid-aimless-poseidon.oramap
+     1 ms |   MountainPass.oramap
+     1 ms |   mountaintownmadness.oramap
+     0 ms |   MustacheIsland.oramap
+     1 ms |   Neuschwabenland.oramap
+     0 ms |   NL04.oramap
+     0 ms |   oasis.oramap
+     0 ms |   oasis(lake).oramap
+   168 ms |   Only_Blood_Is_Accepted_1v1_BI-4.4.oramap
+     2 ms |   order-of-battle-extended.oramap
+     1 ms |   order-of-battle-rich.oramap
+     1 ms |   order-of-battle.oramap
+     2 ms |   outdoor-trails4x4-1.oramap
+     1 ms |   Pentagon.oramap
+     1 ms |   Pentagram.oramap
+     0 ms |   piece_of_dune_v1.oramap
+     1 ms |   Pit_of_Despair.oramap
+     0 ms |   plan-b.oramap
+     4 ms |   PolarExpedition.oramap
+     1 ms |   Polaris.oramap
+     0 ms |   pressure-cnc.oramap
+   171 ms |   proto_map_blood.oramap
+   179 ms |   proto_map_desert_night.oramap
+   174 ms |   proto_map_mediterranean.oramap
+   182 ms |   proto_map_snow.oramap
+     1 ms |   proto1.1.oramap
+     1 ms |   quad-damage.oramap
+   181 ms |   r8_runtime_gate_f60681e74
+     2 ms |   reavers-ravine.oramap
+   171 ms |   Red_Spice_2v2_BI-4.4.oramap
+     6 ms |   RedBuckle.oramap
+     1 ms |   Renegades.oramap
+     2 ms |   revenge.oramap
+     1 ms |   Ridges.oramap
+     8 ms |   RingOfFire.oramap
+     1 ms |   riverside-frontline.oramap
+     1 ms |   RoadToNowhere.oramap
+     1 ms |   royalrush.oramap
+     1 ms |   ruggedlake2.oramap
+     1 ms |   Sandbank.oramap
+     0 ms |   SatansClutch.oramap
+     1 ms |   Sawblade.oramap
+     1 ms |   schism.oramap
+     1 ms |   scorched-earth.oramap
+     1 ms |   SeaStar.oramap
+   176 ms |   shellmap_v2.oramap
+   175 ms |   shellmap_v3.oramap
+     1 ms |   slog-4v4.oramap
+     0 ms |   Small_Naval_Map_2.oramap
+     1 ms |   SnowyLakes.oramap
+     4 ms |   SnowyMaze.oramap
+    10 ms |   SnowyWoodlands.oramap
+     4 ms |   SoccerBall.oramap
+   178 ms |   stalwart-ratls3.oramap
+     1 ms |   StraightOfHormuz.oramap
+     4 ms |   SubSahara.oramap
+   172 ms |   Sunflower.oramap
+   178 ms |   survival.oramap
+     2 ms |   tactical-advance.oramap
+   161 ms |   Terracotta-ratls2.oramap
+   170 ms |   testmap
+     0 ms |   testmap.oramap
+     2 ms |   thawed-front.oramap
+     1 ms |   The_Warriors.oramap
+     1 ms |   thelake6people.oramap
+     1 ms |   thermidor-extended.oramap
+     1 ms |   therocktagon-3.oramap
+     0 ms |   Threeway.oramap
+     1 ms |   tiberian-falls.oramap
+     1 ms |   tiberian-war.oramap
+     1 ms |   tiberium-canopy.oramap
+     1 ms |   tiberium-forest.02.oramap
+     0 ms |   tiberium-garden-2.oramap
+     0 ms |   tiberium-rift.oramap
+   165 ms |   tiberium-split.oramap
+     6 ms |   TiberiumForest.oramap
+     3 ms |   TiberiumIsland.oramap
+     0 ms |   too-hot.oramap
+    14 ms |   Tornado.oramap
+     1 ms |   tournament-island-3v3.oramap
+     1 ms |   ToxicLake.oramap
+     1 ms |   trial-of-possession.oramap
+     1 ms |   Triarchs_Axiom.oramap
+     1 ms |   TripleTrouble.oramap
+     1 ms |   TriStateArea.oramap
+     1 ms |   tropic-expanse.oramap
+     1 ms |   troublerebels.oramap
+     6 ms |   twin_lakes_v2.0 Cameo Edit.oramap
+     1 ms |   twin-lakes.oramap
+     1 ms |   twisted-peak.oramap
+     0 ms |   Twister.oramap
+     0 ms |   two-ponds.oramap
+   164 ms |   tworivervillages_bridge.oramap
+     1 ms |   Tworivervillages.oramap
+     1 ms |   ufufu3.oramap
+     1 ms |   valley-of-gold.oramap
+     1 ms |   vectors-of-battle.oramap
+     0 ms |   volcanicduel.oramap
+   176 ms |   VortexOfDeath.oramap
+     2 ms |   warchild.oramap
+     0 ms |   warkraft.oramap
+     1 ms |   WarOfAttrition.oramap
+     0 ms |   Waterspin.oramap
+     1 ms |   WheelOfTime.oramap
+     1 ms |   Wild_West.oramap
+     1 ms |   Windows.oramap
+     5 ms |   WinterRose.oramap
+     7 ms |   winters-end-rich.oramap
+     1 ms |   winters-end.oramap
+     0 ms |   Withereddesert.oramap
+     0 ms |   z87_har.oramap
+ 21365 ms --------------------------------------------------
+          Map
+   212 ms |   LoadSequences
+  7169 ms --------------------------------------------------
+LoadReservations: hits=0 misses=23590 packed=421247, 215 resident sheets, 2828 MiB total
+          NewWorld
+          |   NewWorld.PrepareMap
+    40 ms |   |   PrepareMap.InitializeLoaders
+          |   |   PrepareMap.LoadSprites
+   537 ms |   |   |   LoadReservations.LoadFrames (wave files 1-256 of 5923, parallel)
+   239 ms |   |   |   LoadReservations.BuildSheets (wave 49544 sprites)
+   248 ms |   |   |   LoadReservations.LoadFrames (wave files 257-512 of 5923, parallel)
+   131 ms |   |   |   LoadReservations.BuildSheets (wave 26605 sprites)
+   199 ms |   |   |   LoadReservations.LoadFrames (wave files 513-768 of 5923, parallel)
+   224 ms |   |   |   LoadReservations.BuildSheets (wave 12062 sprites)
+   137 ms |   |   |   LoadReservations.LoadFrames (wave files 769-1024 of 5923, parallel)
+   141 ms |   |   |   LoadReservations.BuildSheets (wave 29787 sprites)
+   269 ms |   |   |   LoadReservations.LoadFrames (wave files 1025-1280 of 5923, parallel)
+   339 ms |   |   |   LoadReservations.BuildSheets (wave 32898 sprites)
+   290 ms |   |   |   LoadReservations.LoadFrames (wave files 1281-1536 of 5923, parallel)
+   489 ms |   |   |   LoadReservations.BuildSheets (wave 25091 sprites)
+   130 ms |   |   |   LoadReservations.LoadFrames (wave files 1537-1792 of 5923, parallel)
+   169 ms |   |   |   LoadReservations.BuildSheets (wave 9700 sprites)
+   113 ms |   |   |   LoadReservations.LoadFrames (wave files 1793-2048 of 5923, parallel)
+    73 ms |   |   |   LoadReservations.BuildSheets (wave 24848 sprites)
+    71 ms |   |   |   LoadReservations.LoadFrames (wave files 2049-2304 of 5923, parallel)
+    78 ms |   |   |   LoadReservations.BuildSheets (wave 13372 sprites)
+   119 ms |   |   |   LoadReservations.LoadFrames (wave files 2305-2560 of 5923, parallel)
+   101 ms |   |   |   LoadReservations.BuildSheets (wave 15508 sprites)
+   515 ms |   |   |   LoadReservations.LoadFrames (wave files 2561-2816 of 5923, parallel)
+   296 ms |   |   |   LoadReservations.BuildSheets (wave 16962 sprites)
+   214 ms |   |   |   LoadReservations.LoadFrames (wave files 2817-3072 of 5923, parallel)
+   323 ms |   |   |   LoadReservations.BuildSheets (wave 23861 sprites)
+   187 ms |   |   |   LoadReservations.LoadFrames (wave files 3073-3328 of 5923, parallel)
+   216 ms |   |   |   LoadReservations.BuildSheets (wave 22847 sprites)
+   439 ms |   |   |   LoadReservations.LoadFrames (wave files 3329-3584 of 5923, parallel)
+   531 ms |   |   |   LoadReservations.BuildSheets (wave 18600 sprites)
+   147 ms |   |   |   LoadReservations.LoadFrames (wave files 3585-3840 of 5923, parallel)
+   151 ms |   |   |   LoadReservations.BuildSheets (wave 10032 sprites)
+   183 ms |   |   |   LoadReservations.LoadFrames (wave files 3841-4096 of 5923, parallel)
+   250 ms |   |   |   LoadReservations.BuildSheets (wave 14348 sprites)
+   225 ms |   |   |   LoadReservations.LoadFrames (wave files 4097-4352 of 5923, parallel)
+   377 ms |   |   |   LoadReservations.BuildSheets (wave 18597 sprites)
+    29 ms |   |   |   LoadReservations.LoadFrames (wave files 4353-4608 of 5923, parallel)
+    29 ms |   |   |   LoadReservations.BuildSheets (wave 5729 sprites)
+   541 ms |   |   |   LoadReservations.LoadFrames (wave files 4609-4864 of 5923, parallel)
+   231 ms |   |   |   LoadReservations.BuildSheets (wave 5264 sprites)
+    33 ms |   |   |   LoadReservations.LoadFrames (wave files 4865-5120 of 5923, parallel)
+    22 ms |   |   |   LoadReservations.BuildSheets (wave 4607 sprites)
+    46 ms |   |   |   LoadReservations.LoadFrames (wave files 5121-5376 of 5923, parallel)
+    24 ms |   |   |   LoadReservations.BuildSheets (wave 11355 sprites)
+    57 ms |   |   |   LoadReservations.LoadFrames (wave files 5377-5632 of 5923, parallel)
+    86 ms |   |   |   LoadReservations.BuildSheets (wave 16432 sprites)
+   198 ms |   |   |   LoadReservations.LoadFrames (wave files 5633-5888 of 5923, parallel)
+   161 ms |   |   |   LoadReservations.BuildSheets (wave 12046 sprites)
+     5 ms |   |   |   LoadReservations.LoadFrames (wave files 5889-5923 of 5923, parallel)
+     1 ms |   |   |   LoadReservations.BuildSheets (wave 1152 sprites)
+ 10170 ms |   |   ------------------------------------------
+   691 ms |   |   Map.Music
+ 10902 ms |   ----------------------------------------------
+   976 ms |   NewWorld.WorldCtor
+ 11879 ms --------------------------------------------------
+    74 ms NewWorldRenderer
+   686 ms GC.Collect (pre-LoadComplete)
+          LoadComplete
+     0 ms |   ScreenMap.WorldLoaded
+     0 ms |   BackstabGameMode.WorldLoaded
+    13 ms |   CameoRemasterTerrainRenderer.WorldLoaded
+     0 ms |   TerrainGeometryOverlay.WorldLoaded
+    10 ms |   ShroudRenderer.WorldLoaded
+    50 ms |   LoadWidgetAtGameStart.WorldLoaded
+     0 ms |   AiMatchLogWriter.WorldLoaded
+     0 ms |   AiEngagementLogWriter.WorldLoaded
+     0 ms |   DevCommands.WorldLoaded
+     1 ms |   DebugVisualizationCommands.WorldLoaded
+     0 ms |   PlayerCommands.WorldLoaded
+     0 ms |   HelpCommand.WorldLoaded
+     0 ms |   ScreenShaker.WorldLoaded
+     2 ms |   LegacyBridgeLayer.WorldLoaded
+     2 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     1 ms |   SmudgeLayer.WorldLoaded
+     0 ms |   CustomTerrainDebugOverlay.WorldLoaded
+   487 ms |   SpawnMapActors.WorldLoaded
+     0 ms |   MapOptions.WorldLoaded
+     1 ms |   CashTransferToAllies.WorldLoaded
+     1 ms |   MapStartingLocations.WorldLoaded
+     1 ms |   BotTakeoverTracker.WorldLoaded
+     0 ms |   CameoAutoOrders.WorldLoaded
+     0 ms |   CellTriggerOverlay.WorldLoaded
+     0 ms |   TimeLimitManager.WorldLoaded
+     9 ms |   Locomotor.WorldLoaded
+     7 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     1 ms |   Locomotor.WorldLoaded
+     2 ms |   Locomotor.WorldLoaded
+     2 ms |   SubterraneanLocomotor.WorldLoaded
+     2 ms |   SubterraneanLocomotor.WorldLoaded
+     1 ms |   JumpjetLocomotor.WorldLoaded
+     1 ms |   CreepLayer.WorldLoaded
+     1 ms |   BuildableTerrainLayer.WorldLoaded
+     3 ms |   ResourceLayer.WorldLoaded
+     0 ms |   ResourceSparkleEffect.WorldLoaded
+   102 ms |   ResourceRenderer.WorldLoaded
+     7 ms |   D2kResourceRenderer.WorldLoaded
+   362 ms |   PathFinder.WorldLoaded
+     2 ms |   SpawnStartingUnits.WorldLoaded
+     0 ms |   PathFinderOverlay.WorldLoaded
+     0 ms |   HierarchicalPathFinderOverlay.WorldLoaded
+    41 ms |   LuaScript.WorldLoaded
+     0 ms |   QuotaProductionManager.WorldLoaded
+     0 ms |   CameoMissionObjectives.WorldLoaded
+     0 ms |   PlayerStatistics.WorldLoaded
+     0 ms |   CombatEffectivenessStatistics.WorldLoaded
+     0 ms |   GameSaveViewportManager.WorldLoaded
+     0 ms |   ContextFeatureProviderBotModule.WorldLoaded
+     0 ms |   TacticalMapBotModule.WorldLoaded
+     0 ms |   PlayerRadarTerrain.WorldLoaded
+     1 ms |   FransHarvesterBotModule.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   QuotaProductionManager.WorldLoaded
+     0 ms |   CameoMissionObjectives.WorldLoaded
+     0 ms |   PlayerStatistics.WorldLoaded
+     0 ms |   CombatEffectivenessStatistics.WorldLoaded
+     0 ms |   GameSaveViewportManager.WorldLoaded
+     0 ms |   ContextFeatureProviderBotModule.WorldLoaded
+     0 ms |   TacticalMapBotModule.WorldLoaded
+     0 ms |   PlayerRadarTerrain.WorldLoaded
+     2 ms |   FransHarvesterBotModule.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   QuotaProductionManager.WorldLoaded
+     0 ms |   CameoMissionObjectives.WorldLoaded
+     0 ms |   PlayerStatistics.WorldLoaded
+     0 ms |   CombatEffectivenessStatistics.WorldLoaded
+     0 ms |   GameSaveViewportManager.WorldLoaded
+     0 ms |   ContextFeatureProviderBotModule.WorldLoaded
+     0 ms |   TacticalMapBotModule.WorldLoaded
+     0 ms |   PlayerRadarTerrain.WorldLoaded
+     0 ms |   FransHarvesterBotModule.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   QuotaProductionManager.WorldLoaded
+     0 ms |   CameoMissionObjectives.WorldLoaded
+     0 ms |   PlayerStatistics.WorldLoaded
+     0 ms |   CombatEffectivenessStatistics.WorldLoaded
+     0 ms |   GameSaveViewportManager.WorldLoaded
+     0 ms |   ContextFeatureProviderBotModule.WorldLoaded
+     0 ms |   TacticalMapBotModule.WorldLoaded
+     0 ms |   PlayerRadarTerrain.WorldLoaded
+     0 ms |   FransHarvesterBotModule.WorldLoaded
+     2 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   QuotaProductionManager.WorldLoaded
+     0 ms |   CameoMissionObjectives.WorldLoaded
+     0 ms |   PlayerStatistics.WorldLoaded
+     0 ms |   CombatEffectivenessStatistics.WorldLoaded
+     0 ms |   GameSaveViewportManager.WorldLoaded
+     0 ms |   ContextFeatureProviderBotModule.WorldLoaded
+     0 ms |   TacticalMapBotModule.WorldLoaded
+     0 ms |   PlayerRadarTerrain.WorldLoaded
+     0 ms |   FransHarvesterBotModule.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   QuotaProductionManager.WorldLoaded
+     0 ms |   CameoMissionObjectives.WorldLoaded
+     0 ms |   PlayerStatistics.WorldLoaded
+     0 ms |   CombatEffectivenessStatistics.WorldLoaded
+     0 ms |   GameSaveViewportManager.WorldLoaded
+     0 ms |   ContextFeatureProviderBotModule.WorldLoaded
+     0 ms |   TacticalMapBotModule.WorldLoaded
+     0 ms |   PlayerRadarTerrain.WorldLoaded
+     0 ms |   FransHarvesterBotModule.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+     0 ms |   HarvesterBotModuleCA.WorldLoaded
+  1145 ms --------------------------------------------------
+   347 ms GC.Collect (post-LoadComplete)
+     0 ms MenuPostProcessEffect.PostWorldLoaded
+     0 ms MusicPlaylist.PostWorldLoaded
