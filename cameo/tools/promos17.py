@@ -177,6 +177,9 @@ def effect(pid, fac, eff):
         return
     if eff[0] == 'unlock':
         unlock_of[eff[1]] = pid
+        base = next(v[1] for v in VARIANTS if v[0] == eff[1])
+        # once improved, only the improved version can be built
+        per_actor.setdefault(base, []).append(f'\tBuildable:\n\t\tPrerequisites: {prereq[base]}, ~!{pid}\n')
         return
     pick, trait = eff
     for n, k in units.items():
@@ -187,6 +190,8 @@ def effect(pid, fac, eff):
 
 for fac, items in PROMOS.items():
     for pid, name, desc, icon, prev, eff in items:
+        if eff[0] == 'unlock':
+            icon = eff[1]  # the promotion shows the improved unit's own picture
         req = f'{GATE[fac]}, !{pid}, ' + (f'{prev}, ' if prev else '') + 'rank1'
         out.append(f'{pid}:\n\tInherits: ^PromotionUpgradeTemplate\n\tTooltip:\n\t\tName: {name}\n'
                    f'\tBuildable:\n\t\tBuildPaletteOrder: {order}\n\t\tQueue: Promotions\n\t\tDescription: {desc}\n'
