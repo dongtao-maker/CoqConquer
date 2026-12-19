@@ -1,0 +1,8 @@
+Sound.Device=none selected; using DummySoundEngine.
+LoadSound, file does not exist: r_world2.aud
+LoadSound, file does not exist: g_fail1.aud
+LoadSound, file does not exist: r_conscmp2.aud
+LoadSound, file does not exist: r_harvat.aud
+LoadSound, file does not exist: g_1minr.aud
+LoadSound, file does not exist: r_bleep11.aud
+LoadSound, file does not exist: r_bleep12.aud

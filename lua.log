@@ -1,0 +1,48 @@
+cannon Actor (dt_chickcannon 811) target Actor (ra1_powerplant 812)
+far target at 79,29, cannon at 14,44
+tick 51 attack ordered, can attack: true
+tick 70 target damaged by dt_chickcannon (253800)
+tick 70 target destroyed, now the moving tank
+tick 243 tank damaged by dt_chickcannon (201600)
+tick 601 far catapult ordered, hp 90000
+tick 700 FAR target damaged by dt_chickcannon (253800)
+tick 901 deploy 1 (glide)
+tick 941 glider alt 2448 facing 384
+tick 941 glider 1: Actor (dt_glidechicken 826) alt 2448
+tick 991 glider alt 2560 facing 805
+tick 1041 glider alt 2560 facing 805
+tick 1091 glider alt 2560 facing 805
+tick 1141 glider alt 2560 facing 805
+tick 1191 glider alt 2560 facing 805
+tick 1241 glider alt 2560 facing 805
+tick 1291 glider alt 2560 facing 805
+tick 1301 deploy 2 (no order), hp 90000
+tick 1341 glider alt 2560 facing 805
+tick 1341 glider 2: Actor (dt_glidechicken 835)
+tick 1391 glider alt 2560 facing 805
+tick 1401 criminal hp 500000 / heli spawned
+tick 1441 glider alt 2560 facing 808
+tick 1461 egg rain launched
+tick 1466 HELI damaged by dt_criminal (40300)
+tick 1466 HELI damaged by dt_criminal (2470)
+tick 1471 HELI damaged by dt_criminal (40300)
+tick 1471 HELI damaged by dt_criminal (2470)
+tick 1476 HELI damaged by dt_criminal (40300)
+tick 1476 HELI destroyed
+tick 1491 glider alt 2560 facing 808
+tick 1541 glider alt 2560 facing 808
+tick 1557 CANNON damaged by dt_glidechicken (45000), hp 45000
+tick 1557 glider 2 gone, cannon hp 45000
+tick 1591 glider alt 2560 facing 808
+tick 1641 glider alt 2560 facing 808
+tick 1691 glider alt 2560 facing 808
+tick 1741 glider alt 2560 facing 808
+tick 1791 glider alt 2560 facing 808
+tick 1841 glider alt 2560 facing 808
+tick 1867 EGGRAIN target damaged by player (240000)
+tick 1891 NEW target damaged by dt_glidechicken (441612)
+tick 1891 glider alt 2560 facing 811
+tick 1891 glider 1 gone
+tick 2401 END cannon at 19,47 hp 45000
+tick 2901 tank dead, cannon hp 45000
+tick 3000 CANNON damaged by dt_chickcannon (90000), hp 0

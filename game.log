@@ -1,0 +1,73 @@
+Platform is Linux (X64)
+Engine version is f47bf432b04c3a627a783ce4e4004b7d6eec5067
+Runtime: .NET CLR 10.0.16
+Internal mods:
+	cameo-content (f7540efea90179998cffde8547f42f2c6b6d5cae)
+	cameo ({DEV_VERSION})
+	ts (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	d2k (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	ts-content (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	cnc-content (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	all (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	d2k-content (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	ra-content (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	ra (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+	cnc (f47bf432b04c3a627a783ce4e4004b7d6eec5067)
+External mods:
+Using SDL 2.32.10 with OpenGL (Modern) renderer
+Desktop resolution: 1280x720
+Using resolution: 1280x720
+Using window scale 1.00
+OpenGL renderer: llvmpipe (LLVM 20.1.2, 256 bits)
+OpenGL version: 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+Loading mod: cameo
+Saving benchmark data into /home/runner/work/CoqConquer/CoqConquer/out/support/Logs
+[2026-12-19T10:57:52] Game started.
+Lua debug: cannon Actor (dt_chickcannon 811) target Actor (ra1_powerplant 812)
+Lua debug: far target at 79,29, cannon at 14,44
+Lua debug: tick 51 attack ordered, can attack: true
+Lua debug: tick 70 target damaged by dt_chickcannon (253800)
+Lua debug: tick 70 target destroyed, now the moving tank
+Lua debug: tick 243 tank damaged by dt_chickcannon (201600)
+Lua debug: tick 601 far catapult ordered, hp 90000
+Lua debug: tick 700 FAR target damaged by dt_chickcannon (253800)
+Lua debug: tick 901 deploy 1 (glide)
+Lua debug: tick 941 glider alt 2448 facing 384
+Lua debug: tick 941 glider 1: Actor (dt_glidechicken 826) alt 2448
+Lua debug: tick 991 glider alt 2560 facing 805
+Lua debug: tick 1041 glider alt 2560 facing 805
+Lua debug: tick 1091 glider alt 2560 facing 805
+Lua debug: tick 1141 glider alt 2560 facing 805
+Lua debug: tick 1191 glider alt 2560 facing 805
+Lua debug: tick 1241 glider alt 2560 facing 805
+Lua debug: tick 1291 glider alt 2560 facing 805
+Lua debug: tick 1301 deploy 2 (no order), hp 90000
+Lua debug: tick 1341 glider alt 2560 facing 805
+Lua debug: tick 1341 glider 2: Actor (dt_glidechicken 835)
+Lua debug: tick 1391 glider alt 2560 facing 805
+Lua debug: tick 1401 criminal hp 500000 / heli spawned
+Lua debug: tick 1441 glider alt 2560 facing 808
+Lua debug: tick 1461 egg rain launched
+Lua debug: tick 1466 HELI damaged by dt_criminal (40300)
+Lua debug: tick 1466 HELI damaged by dt_criminal (2470)
+Lua debug: tick 1471 HELI damaged by dt_criminal (40300)
+Lua debug: tick 1471 HELI damaged by dt_criminal (2470)
+Lua debug: tick 1476 HELI damaged by dt_criminal (40300)
+Lua debug: tick 1476 HELI destroyed
+Lua debug: tick 1491 glider alt 2560 facing 808
+Lua debug: tick 1541 glider alt 2560 facing 808
+Lua debug: tick 1557 CANNON damaged by dt_glidechicken (45000), hp 45000
+Lua debug: tick 1557 glider 2 gone, cannon hp 45000
+Lua debug: tick 1591 glider alt 2560 facing 808
+Lua debug: tick 1641 glider alt 2560 facing 808
+Lua debug: tick 1691 glider alt 2560 facing 808
+Lua debug: tick 1741 glider alt 2560 facing 808
+Lua debug: tick 1791 glider alt 2560 facing 808
+Lua debug: tick 1841 glider alt 2560 facing 808
+Lua debug: tick 1867 EGGRAIN target damaged by player (240000)
+Lua debug: tick 1891 NEW target damaged by dt_glidechicken (441612)
+Lua debug: tick 1891 glider alt 2560 facing 811
+Lua debug: tick 1891 glider 1 gone
+Lua debug: tick 2401 END cannon at 19,47 hp 45000
+Lua debug: tick 2901 tank dead, cannon hp 45000
+Lua debug: tick 3000 CANNON damaged by dt_chickcannon (90000), hp 0

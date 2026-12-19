@@ -1,0 +1,6 @@
+Voxel sheet overflow! Generating new sheet
+Voxel sheet overflow! Generating new sheet
+swcap: 'ionc' <- 'td_gdi_advancedcommunicationscenter' gated on 'ionc' + global-swlimit
+swcap: 'nodnuke' <- 'td_nod_templeofnod' gated on 'nuke' + global-swlimit
+swcap: 'cabalnuke_swlimit' <- 'cabal_core' gated on 'cabalnuke' + global-swlimit
+swcap: 'tsionc' <- 'ts_gdi_upgradecenter' gated on 'ionc' + global-swlimit
