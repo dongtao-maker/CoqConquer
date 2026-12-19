@@ -98,6 +98,18 @@ Player:
 			dt_ricetruck: 1
 			rd_ram: 1
 			dt_rocketrooster: 3
+			dt_grenadier2: 5
+			dt_rocketrooster2: 3
+			dt_scooter2: 5
+			dt_tractor2: 5
+			dt_chickcopter2: 5
+			dt_eggcatapult2: 1
+			rd_guard2: 5
+			rd_beaver2: 3
+			rd_stump2: 5
+			rd_woodtank2: 5
+			rd_flyingsquirrel2: 5
+			rd_nutflak2: 1
 			rd_beaver: 3
 			dt_rocketcart: 3
 			rd_nutflak: 1
