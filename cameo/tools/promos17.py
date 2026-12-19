@@ -212,7 +212,7 @@ for fac, items in UPGRADES.items():
 POS = {n: (i % 100 + 1) * 10 for i, n in enumerate(ORDER)}
 for vid, base, name, desc, hp, cost in VARIANTS:
     out.append(f'{vid}:\n\tInherits: {base}\n\tTooltip:\n\t\tName: {name}\n'
-               f'\tBuildable:\n\t\tDescription: {desc}\n\t\tPrerequisites: {prereq[base]}, {unlock_of[vid]}\n\t\tBuildPaletteOrder: {POS[vid]}\n'
+               f'\tBuildable:\n\t\tDescription: {desc}\n\t\tPrerequisites: {prereq[base]}, ~{unlock_of[vid]}\n\t\tBuildPaletteOrder: {POS[vid]}\n'
                f'\tValued:\n\t\tCost: {cost}\n\tHealth:\n\t\tHP: {hp}\n'
                f'\tReloadDelayMultiplier@mk2:\n\t\tModifier: 80\n'
                f'\tRenderSprites:\n\t\tImage: {vid}\n'
