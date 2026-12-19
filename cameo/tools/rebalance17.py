@@ -23,42 +23,43 @@ WEAPONS = {
     'DT_ChickPeck':      ('SMALL',   dict(Damage=2400, ReloadDelay=20, Range='2c0')),
     'DT_LegKick':        ('SMALL',   dict(Damage=5800, ReloadDelay=22, Range='4c512')),
     'DT_Droppings':      ('SMALL',   dict(Damage=5600, ReloadDelay=20)),
-    'DT_BoiledEgg':      ('GRENADE', dict(Damage=19000, ReloadDelay=48)),
-    'DT_DragonStomp':    ('AT',      dict(Damage=18000, ReloadDelay=45, Range='3c0')),
-    'DT_TaoStomp':       ('GRENADE', dict(Damage=60000, ReloadDelay=60)),
-    'DT_TaoPeck':        ('FLAK',    dict(Damage=40000, ReloadDelay=40)),
-    'DT_Gobble':         ('SMALL',   dict(Damage=24000, ReloadDelay=40)),
+    'DT_BoiledEgg':      ('GRENADE', dict(Damage=21000, ReloadDelay=48)),
+    'DT_DragonStomp':    ('AT',      dict(Damage=24000, ReloadDelay=45, Range='3c0')),
+    'DT_TaoStomp':       ('GRENADE', dict(Damage=80000, ReloadDelay=60)),
+    'DT_TaoPeck':        ('FLAK',    dict(Damage=50000, ReloadDelay=40)),
+    'DT_Gobble':         ('SMALL',   dict(Damage=32000, ReloadDelay=40)),
     'DT_TurkeyPeck':     ('AT',      dict(Damage=16000, ReloadDelay=20)),
     # ---- Dong Tao vehicles / aircraft / defences
     'DT_ScooterMG':      ('MG',      dict(Damage=4500, ReloadDelay=14, Burst=3, BurstDelays=3)),
     'DT_NestMG':         ('MG',      dict(Damage=4000, ReloadDelay=15, Burst=2, BurstDelays=3, Range='6c0')),
     'DT_FirecrackerAA':  ('FLAK',    dict(Damage=11000)),
     'DT_FirecrackerGround': ('GRENADE', dict(Damage=7200)),
-    'DT_TractorGun':     ('CANNON',  dict(Damage=27000, ReloadDelay=60)),
+    'DT_TractorGun':     ('CANNON',  dict(Damage=34000, ReloadDelay=55)),
     'DT_GiantEgg':       ('ARTY',    dict(Damage=60000, ReloadDelay=100, Range='30c0')),
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
-    'DT_CopterDroppings': ('MG',     dict(Damage=4400, ReloadDelay=10)),
+    'DT_CopterDroppings': ('MG',     dict(Damage=7000, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
-    'DT_PluckedChicken': ('ARTY',    dict(Damage=180000, ReloadDelay=150, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
-    'DT_GlideChicken':   ('ARTY',    dict(Damage=360000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
+    'DT_PluckedChicken': ('ARTY',    dict(Damage=120000, ReloadDelay=200, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
+    'DT_GlideChicken':   ('ARTY',    dict(Damage=240000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
     'DT_CriminalFlak':   ('FLAK',    dict(Damage=26000, ReloadDelay=45, Burst=4, BurstDelays=5, Range='9c0', WH='MissileAP_Heavy')),  # 1.7.1: anti-air missiles
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
-    'RD_Sling':          ('SMALL',   dict(Damage=5200, ReloadDelay=20, Range='5c0')),
-    'RD_AcornVolley':    ('SMALL',   dict(Damage=2600, ReloadDelay=15)),
-    'RD_DrillBite':      ('AT',      dict(Damage=16000, ReloadDelay=40, Range='3c0')),
+    'RD_Sling':          ('SMALL',   dict(Damage=4600, ReloadDelay=20, Range='5c0')),
+    'RD_AcornVolley':    ('SMALL',   dict(Damage=2300, ReloadDelay=15)),
+    'RD_DrillBite':      ('AT',      dict(Damage=21000, ReloadDelay=40, Range='3c0')),
     'RD_Whistle':        ('GRENADE', dict(Damage=60000, ReloadDelay=60, Spread='1c0')),
     'RD_StumpGun':       ('CANNON',  dict(Damage=19500, ReloadDelay=42, Range='5c512')),
     'RD_GiantPineCone':  ('ARTY',    dict(Damage=66000, ReloadDelay=100, Range='11c0')),
     'RD_AirAcorns':      ('MG',      dict(Damage=6500, ReloadDelay=10)),
     'RD_WalnutBomb':     ('ARTY',    dict(Damage=43000, ReloadDelay=70)),
-    'RD_HazelnutSpit':   ('CANNON',  dict(Damage=17000, ReloadDelay=55)),
+    'RD_HazelnutSpit':   ('CANNON',  dict(Damage=24000, ReloadDelay=50)),
     # ---- 1.7 new units (their full weapons are in new17-weapons.yaml)
-    'DT_FireworkRocket': ('AT',      dict(Damage=19000)),
+    'DT_FireworkRocket': ('AT',      dict(Damage=23000)),
     'DT_RocketPod':      ('MISSILE', dict(Damage=15000)),
-    'RD_LogThrow':       ('AT',      dict(Damage=20000)),
-    'RD_NutFlak':        ('FLAK',    dict(Damage=9000)),
+    'RD_LogThrow':       ('AT',      dict(Damage=23000)),
+    'RD_NutFlak':        ('FLAK',    dict(Damage=11000)),
     'RD_PineBolt':       ('FLAK',    dict(Damage=12000)),
+    'RD_PineConeAT':     ('AT',      dict(Damage=34000, ReloadDelay=45, Range='7c0')),
 }
 # new weapons that only inherit (own damage for a defence that used to share an infantry weapon)
 NEW_WEAPONS = {
@@ -70,8 +71,8 @@ ACTORS = {
     # Dong Tao infantry
     'dt_chick':          {'Health.HP': 12000, 'Armor.Type': 'Flak'},
     'dt_chicken':        {'Health.HP': 22000, 'Armor.Type': 'Flak'},
-    'dt_grenadier':      {'Health.HP': 18000, 'Armor.Type': 'None'},
-    'dt_dragonrooster':  {'Health.HP': 40000, 'Armor.Type': 'Plate'},
+    'dt_grenadier':      {'Health.HP': 18000, 'Armor.Type': 'Flak'},
+    'dt_dragonrooster':  {'Health.HP': 45000, 'Armor.Type': 'Plate'},
     'dt_motherhen':      {'Armor.Type': 'Flak'},
     'dt_farmer':         {'Armor.Type': 'Flak'},
     'dt_dongtaorhlelas': {'Health.HP': 180000, 'Armor.Type': 'Heroic'},
@@ -82,7 +83,7 @@ ACTORS = {
     'dt_tractor':        {'Health.HP': 110000, 'Armor.Type': 'Heavy'},
     'dt_eggcatapult':    {'Health.HP': 40000, 'Armor.Type': 'Medium'},
     'dt_criminal':       {'Health.HP': 500000, 'Armor.Type': 'Superheavy'},
-    'dt_chickcopter':    {'Health.HP': 40000, 'Armor.Type': 'Helicopter'},
+    'dt_chickcopter':    {'Health.HP': 50000, 'Armor.Type': 'Helicopter'},
     'dt_chickcannon':    {'Health.HP': 90000, 'Armor.Type': 'Heroic'},
     'dt_kite':           {'Health.HP': 22000, 'Armor.Type': 'Helicopter'},
     # Rodent infantry
@@ -102,13 +103,14 @@ ACTORS = {
     # defences
     'rd_perch':          {'Armament.Weapon': 'RD_PerchVolley'},
     'rd_beaver':         {'Health.HP': 21000},
-    'rd_nutflak':        {'Health.HP': 38000, 'Valued.Cost': 700},
-    'dt_rocketrooster':  {'Health.HP': 20000},
+    'rd_nutflak':        {'Health.HP': 38000, 'Valued.Cost': 600},
+    'dt_rocketrooster':  {'Health.HP': 22000},
     'dt_ricetruck': {'Health.HP': 120000},
     'dt_rocketcart': {'Health.HP': 45000},
     'dt_nest': {'Health.HP': 60000},
     'rd_pinetower': {'Health.HP': 60000, 'Armor.Type': 'Concrete'},
     'dt_mortar': {'Health.HP': 85000},
+    'rd_ram': {'Valued.Cost': 900},
     'rd_conelauncher': {'Health.HP': 85000},
 }
 # harvesters: unload as fast as Cameo's ore trucks
