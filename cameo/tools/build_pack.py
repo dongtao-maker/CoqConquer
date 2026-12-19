@@ -490,3 +490,4 @@ open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
 import subprocess
 subprocess.check_call(['python3', '/home/claude/tools/rebalance17.py'])
 subprocess.check_call(['python3', '/home/claude/tools/stats17.py'])
+subprocess.check_call(['python3', '/home/claude/tools/promos17.py'])

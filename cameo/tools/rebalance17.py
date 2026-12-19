@@ -23,28 +23,28 @@ WEAPONS = {
     'DT_ChickPeck':      ('SMALL',   dict(Damage=2400, ReloadDelay=20, Range='2c0')),
     'DT_LegKick':        ('SMALL',   dict(Damage=5800, ReloadDelay=22, Range='4c512')),
     'DT_Droppings':      ('SMALL',   dict(Damage=5600, ReloadDelay=20)),
-    'DT_BoiledEgg':      ('GRENADE', dict(Damage=19000, ReloadDelay=48)),
-    'DT_DragonStomp':    ('AT',      dict(Damage=24000, ReloadDelay=45, Range='3c0')),
+    'DT_BoiledEgg':      ('GRENADE', dict(Damage=17500, ReloadDelay=48)),
+    'DT_DragonStomp':    ('AT',      dict(Damage=28000, ReloadDelay=45, Range='4c0')),
     'DT_TaoStomp':       ('GRENADE', dict(Damage=80000, ReloadDelay=60)),
     'DT_TaoPeck':        ('FLAK',    dict(Damage=50000, ReloadDelay=40)),
-    'DT_Gobble':         ('SMALL',   dict(Damage=32000, ReloadDelay=40)),
+    'DT_Gobble':         ('SMALL',   dict(Damage=38000, ReloadDelay=40)),
     'DT_TurkeyPeck':     ('AT',      dict(Damage=16000, ReloadDelay=20)),
     # ---- Dong Tao vehicles / aircraft / defences
     'DT_ScooterMG':      ('MG',      dict(Damage=4500, ReloadDelay=14, Burst=3, BurstDelays=3)),
     'DT_NestMG':         ('MG',      dict(Damage=4000, ReloadDelay=15, Burst=2, BurstDelays=3, Range='6c0')),
     'DT_FirecrackerAA':  ('FLAK',    dict(Damage=11000)),
-    'DT_FirecrackerGround': ('GRENADE', dict(Damage=7200)),
-    'DT_TractorGun':     ('CANNON',  dict(Damage=34000, ReloadDelay=55)),
+    'DT_FirecrackerGround': ('GRENADE', dict(Damage=8000)),
+    'DT_TractorGun':     ('CANNON',  dict(Damage=36000, ReloadDelay=55)),
     'DT_GiantEgg':       ('ARTY',    dict(Damage=45000, ReloadDelay=130, Range='30c0')),
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
     'DT_CopterDroppings': ('MG',     dict(Damage=5800, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
-    'DT_PluckedChicken': ('ARTY',    dict(Damage=90000, ReloadDelay=250, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
-    'DT_GlideChicken':   ('ARTY',    dict(Damage=180000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
+    'DT_PluckedChicken': ('ARTY',    dict(Damage=70000, ReloadDelay=300, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
+    'DT_GlideChicken':   ('ARTY',    dict(Damage=140000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
     'DT_CriminalFlak':   ('FLAK',    dict(Damage=26000, ReloadDelay=45, Burst=4, BurstDelays=5, Range='9c0', WH='MissileAP_Heavy')),  # 1.7.1: anti-air missiles
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
-    'RD_Sling':          ('SMALL',   dict(Damage=5000, ReloadDelay=20, Range='5c0')),
+    'RD_Sling':          ('SMALL',   dict(Damage=4700, ReloadDelay=20, Range='5c0')),
     'RD_AcornVolley':    ('SMALL',   dict(Damage=2300, ReloadDelay=15)),
     'RD_DrillBite':      ('AT',      dict(Damage=24000, ReloadDelay=40, Range='3c0')),
     'RD_Whistle':        ('GRENADE', dict(Damage=60000, ReloadDelay=60, Spread='1c0')),
@@ -54,8 +54,8 @@ WEAPONS = {
     'RD_WalnutBomb':     ('ARTY',    dict(Damage=48000, ReloadDelay=70)),
     'RD_HazelnutSpit':   ('CANNON',  dict(Damage=24000, ReloadDelay=50)),
     # ---- 1.7 new units (their full weapons are in new17-weapons.yaml)
-    'DT_FireworkRocket': ('AT',      dict(Damage=20000)),
-    'DT_RocketPod':      ('MISSILE', dict(Damage=13000)),
+    'DT_FireworkRocket': ('AT',      dict(Damage=22000)),
+    'DT_RocketPod':      ('MISSILE', dict(Damage=15000)),
     'RD_LogThrow':       ('AT',      dict(Damage=26000)),
     'RD_NutFlak':        ('FLAK',    dict(Damage=14000)),
     'RD_PineBolt':       ('FLAK',    dict(Damage=12000)),
@@ -84,7 +84,7 @@ ACTORS = {
     'dt_eggcatapult':    {'Health.HP': 40000, 'Armor.Type': 'Medium'},
     'dt_criminal':       {'Health.HP': 500000, 'Armor.Type': 'Superheavy'},
     'dt_chickcopter':    {'Health.HP': 50000, 'Armor.Type': 'Helicopter'},
-    'dt_chickcannon':    {'Health.HP': 90000, 'Armor.Type': 'Heroic'},
+    'dt_chickcannon':    {'Health.HP': 70000, 'Armor.Type': 'Heroic'},
     'dt_kite':           {'Health.HP': 22000, 'Armor.Type': 'Helicopter'},
     # Rodent infantry
     'rd_scout':          {'Health.HP': 10000, 'Armor.Type': 'Flak'},
