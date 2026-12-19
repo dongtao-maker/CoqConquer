@@ -35,7 +35,7 @@ WEAPONS = {
     'DT_FirecrackerAA':  ('FLAK',    dict(Damage=11000)),
     'DT_FirecrackerGround': ('GRENADE', dict(Damage=8000)),
     'DT_TractorGun':     ('CANNON',  dict(Damage=36000, ReloadDelay=55)),
-    'DT_GiantEgg':       ('ARTY',    dict(Damage=45000, ReloadDelay=130, Range='30c0')),
+    'DT_GiantEgg':       ('ARTY',    dict(Damage=40000, ReloadDelay=130, Range='30c0')),
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
     'DT_CopterDroppings': ('MG',     dict(Damage=5800, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
@@ -44,14 +44,14 @@ WEAPONS = {
     'DT_CriminalFlak':   ('FLAK',    dict(Damage=26000, ReloadDelay=45, Burst=4, BurstDelays=5, Range='9c0', WH='MissileAP_Heavy')),  # 1.7.1: anti-air missiles
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
-    'RD_Sling':          ('SMALL',   dict(Damage=4700, ReloadDelay=20, Range='5c0')),
+    'RD_Sling':          ('SMALL',   dict(Damage=4300, ReloadDelay=20, Range='5c0')),
     'RD_AcornVolley':    ('SMALL',   dict(Damage=2300, ReloadDelay=15)),
     'RD_DrillBite':      ('AT',      dict(Damage=24000, ReloadDelay=40, Range='3c0')),
     'RD_Whistle':        ('GRENADE', dict(Damage=60000, ReloadDelay=60, Spread='1c0')),
     'RD_StumpGun':       ('CANNON',  dict(Damage=23000, ReloadDelay=42, Range='5c512')),
     'RD_GiantPineCone':  ('ARTY',    dict(Damage=66000, ReloadDelay=100, Range='11c0')),
     'RD_AirAcorns':      ('MG',      dict(Damage=7500, ReloadDelay=10)),
-    'RD_WalnutBomb':     ('ARTY',    dict(Damage=48000, ReloadDelay=70)),
+    'RD_WalnutBomb':     ('ARTY',    dict(Damage=54000, ReloadDelay=70)),
     'RD_HazelnutSpit':   ('CANNON',  dict(Damage=24000, ReloadDelay=50)),
     # ---- 1.7 new units (their full weapons are in new17-weapons.yaml)
     'DT_FireworkRocket': ('AT',      dict(Damage=22000)),
@@ -75,8 +75,8 @@ ACTORS = {
     'dt_dragonrooster':  {'Health.HP': 45000, 'Armor.Type': 'Plate'},
     'dt_motherhen':      {'Armor.Type': 'Flak'},
     'dt_farmer':         {'Armor.Type': 'Flak'},
-    'dt_dongtaorhlelas': {'Health.HP': 180000, 'Armor.Type': 'Heroic'},
-    'dt_schweppes':      {'Health.HP': 160000, 'Armor.Type': 'Heroic'},
+    'dt_dongtaorhlelas': {'Health.HP': 220000, 'Armor.Type': 'Heroic'},
+    'dt_schweppes':      {'Health.HP': 200000, 'Armor.Type': 'Heroic'},
     # Dong Tao vehicles / aircraft
     'dt_scooter':        {'Health.HP': 32000, 'Armor.Type': 'Scout'},
     'dt_firecrackerlauncher': {'Health.HP': 40000, 'Armor.Type': 'Light'},
@@ -103,7 +103,7 @@ ACTORS = {
     # defences
     'rd_perch':          {'Armament.Weapon': 'RD_PerchVolley'},
     'rd_beaver':         {'Health.HP': 24000},
-    'rd_nutflak':        {'Health.HP': 38000, 'Valued.Cost': 600},
+    'rd_nutflak':        {'Health.HP': 45000, 'Valued.Cost': 600},
     'dt_rocketrooster':  {'Health.HP': 22000},
     'dt_ricetruck': {'Health.HP': 120000},
     'dt_rocketcart': {'Health.HP': 45000},
