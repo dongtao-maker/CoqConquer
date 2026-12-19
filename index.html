@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coq et Conquer">
+<meta name="theme-color" content="#2b1d0e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Coq et Conquer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar" class="glass">
+    <button id="btn-menu" class="ico" aria-label="Menu"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <span id="clock">00:00</span>
+    <button id="btn-base" class="ico" aria-label="Base"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+  </div>
+  <div id="groups" class="glass">
+    <button id="btn-all" class="grp wide">Tous</button>
+    <button class="grp" data-g="1">1</button>
+    <button class="grp" data-g="2">2</button>
+    <button class="grp" data-g="3">3</button>
+  </div>
+  <div id="powers"></div>
+  <div id="selbar" class="glass hidden">
+    <div id="sel-icons"></div>
+    <div id="sel-btns">
+      <button id="btn-amove" class="act"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6-9 9-6-6z"/></svg><span>Attaque</span></button>
+      <button id="btn-stop" class="act"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Stop</span></button>
+      <button id="btn-deploy" class="act hidden"><svg viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span>Déployer</span></button>
+      <button id="btn-repair" class="act hidden"><svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg><span>Réparer</span></button>
+      <button id="btn-sell" class="act hidden"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5c0-1.2 5-1.6 5 .3 0 2.1-5 1.4-5 3.8 0 1.6 5 1.6 5 .1"/></svg><span>Vendre</span></button>
+      <button id="btn-desel" class="act"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Fermer</span></button>
+    </div>
+  </div>
+  <div id="side-handle" aria-label="Panneau">›</div>
+  <aside id="side">
+    <div id="radar"><canvas id="mini"></canvas></div>
+    <div id="eco">
+      <div id="money">0</div>
+      <div id="power"><div id="pw-bar"><div id="pw-fill"></div><div id="pw-use"></div></div><span id="pw-txt">0</span></div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="base" class="on" aria-label="Bâtiments"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><i></i></button>
+      <button data-tab="def" aria-label="Défenses"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><i></i></button>
+      <button data-tab="inf" aria-label="Fantassins"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8z"/></svg><i></i></button>
+      <button data-tab="veh" aria-label="Véhicules"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="7" rx="2"/><path d="M7 10V7h8l2 3"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg><i></i></button>
+      <button data-tab="air" aria-label="Aviation"><svg viewBox="0 0 24 24"><path d="M12 2l2 7 8 4v2l-8-2-1 6 3 2v1l-4-1-4 1v-1l3-2-1-6-8 2v-2l8-4z"/></svg><i></i></button>
+    </nav>
+    <div id="tab-name">Bâtiments</div>
+    <div id="items"></div>
+    <div id="hint"></div>
+  </aside>
+  <div id="placebar" class="hidden"><button id="btn-place-ok">Poser</button><button id="btn-place-cancel">Annuler</button></div>
+  <div id="toast"></div>
+</div>
+
+<div id="title" class="screen demo">
+  <div class="card">
+    <div class="brand"><img src="icon-192.png" alt=""><div><h1>Coq et Conquer</h1><p class="sub">Đông Tảo contre la Ligue des Rongeurs</p></div></div>
+    <div class="field"><span class="lbl">Ton camp</span>
+      <div class="seg">
+        <button class="pick on" data-fac="dt"><img src="assets/icon/dt_chicken.png" alt="">Đông Tảo</button>
+        <button class="pick" data-fac="rd"><img src="assets/icon/rd_guard.png" alt="">Rongeurs</button>
+      </div>
+    </div>
+    <div class="field"><span class="lbl">Ordinateur</span>
+      <div class="seg">
+        <button class="diff" data-d="0">Facile</button>
+        <button class="diff on" data-d="1">Normal</button>
+        <button class="diff" data-d="2">Difficile</button>
+      </div>
+    </div>
+    <div class="cta">
+      <button id="btn-play" class="big primary">Jouer contre l'ordinateur</button>
+      <button id="btn-multi" class="big">Jouer avec un ami</button>
+    </div>
+    <div class="foot"><button id="btn-help" class="link">Comment jouer</button><span id="ver"></span><p id="loading">Chargement…</p></div>
+  </div>
+</div>
+
+<div id="help" class="screen hidden"><div class="card">
+  <h2>Comment jouer</h2>
+  <ul>
+    <li>Glisse un doigt pour te déplacer sur la carte, pince avec deux doigts pour zoomer.</li>
+    <li>Touche une de tes unités pour la choisir. Garde le doigt appuyé puis glisse pour en encadrer plusieurs.</li>
+    <li>Touche le sol pour les envoyer, touche un ennemi pour l'attaquer.</li>
+    <li>« ⚔ Attaque » : la prochaine destination se fera en attaquant tout ce qui croise la route.</li>
+    <li>Touche un bâtiment dans l'onglet Base pour le construire. Quand il affiche « PRÊT », fais glisser son icône sur la carte, près de ta base, et lâche-le à l'endroit voulu (la case verte veut dire que c'est possible).</li>
+    <li>Les charrettes ramassent le riz (ou les glands) et le rapportent au grenier : c'est ton argent.</li>
+    <li>Garde assez de moulins pour l'énergie, sinon tout se construit deux fois plus lentement.</li>
+    <li>Fermier ou marmotte sapeuse : touche un bâtiment ennemi pour le capturer, ou un des tiens abîmé pour le réparer.</li>
+    <li>Camion rizière et Tronc-bélier transportent 5 fantassins : choisis des fantassins puis touche le véhicule. « Déployer » les fait descendre, et transforme aussi la charrette du chef en nouvelle base.</li>
+    <li>Les bâtiments spéciaux donnent des pouvoirs (boutons sous « Tous ») : touche le bouton quand la jauge est pleine, puis la carte.</li>
+    <li>Pour gagner, détruis tous les bâtiments ennemis.</li>
+    <li>Pour jouer avec un ami : l'un choisit « Créer une partie » et donne le code à 4 lettres, l'autre choisit « Rejoindre » et le tape. Ça marche entre Android et iPhone, à condition d'avoir Internet. Celui qui crée la partie doit garder le jeu ouvert à l'écran.</li>
+  </ul>
+  <button id="btn-help-close" class="big">Compris</button>
+</div></div>
+
+<div id="mp" class="screen hidden"><div class="card">
+  <h2>Jouer avec un ami</h2>
+  <p class="sub">Chacun sur son téléphone, connectés à Internet (le Wi-Fi marche le mieux). Ton camp est celui choisi sur l'écran d'accueil.</p>
+  <div class="row">
+    <button id="btn-host" class="big">Créer une partie</button>
+  </div>
+  <div id="mp-code" class="code hidden"></div>
+  <div class="row">
+    <input id="mp-input" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+    <button id="btn-join" class="big">Rejoindre</button>
+  </div>
+  <p id="mp-status"></p>
+  <button id="btn-mp-back" class="link">Retour</button>
+</div></div>
+
+<div id="pause" class="screen hidden"><div class="card">
+  <h2>Pause</h2>
+  <button id="btn-resume" class="big">Reprendre</button>
+  <button id="btn-sound" class="big">Son : oui</button>
+  <button id="btn-quit" class="big">Quitter la partie</button>
+</div></div>
+
+<div id="end" class="screen hidden"><div class="card">
+  <h2 id="end-title"></h2>
+  <p id="end-text"></p>
+  <button id="btn-again" class="big">Rejouer</button>
+</div></div>
+
+<script src="assets/meta.js"></script>
+<script src="assets/stats.js"></script>
+<script src="version.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
