@@ -130,6 +130,23 @@ WorldLoaded = function()
 			if g then Trigger.OnRemovedFromWorld(g, function() print("tick " .. DateTime.GameTime .. " glider 2 gone, cannon hp " .. (c.IsDead and 0 or c.Health)) end) end
 		end)
 	end)
+	-- 1.7.1: Criminal Dong Tao shoots a helicopter by itself; egg rain falls on a building
+	Trigger.AfterDelay(1400, function()
+		local cr = Actor.Create("dt_criminal", true, { Owner = c.Owner, Location = CPos.New(c.Location.X + 2, c.Location.Y + 3) })
+		local h = Actor.Create("ra1_soviets_hindattackhelicopter", true, { Owner = t2.Owner, Location = CPos.New(c.Location.X + 9, c.Location.Y + 3) })
+		h.Stop()
+		Trigger.OnDamaged(h, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " HELI damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+		Trigger.OnKilled(h, function() print("tick " .. DateTime.GameTime .. " HELI destroyed") end)
+		print("tick " .. DateTime.GameTime .. " criminal hp " .. cr.Health .. " / heli spawned")
+		local al = Actor.Create("dt_altar", true, { Owner = c.Owner, Location = CPos.New(c.Location.X - 6, c.Location.Y - 4) })
+		local t5 = Actor.Create("ra1_powerplant", true, { Owner = t2.Owner, Location = CPos.New(c.Location.X + 12, c.Location.Y - 6) })
+		Trigger.OnDamaged(t5, function(self, attacker, dmg) print("tick " .. DateTime.GameTime .. " EGGRAIN target damaged by " .. attacker.Type .. " (" .. dmg .. ")") end)
+		Trigger.AfterDelay(60, function()
+			Camera.Position = t5.CenterPosition
+			al.ActivateNukePower(t5.Location)
+			print("tick " .. DateTime.GameTime .. " egg rain launched")
+		end)
+	end)
 	Trigger.AfterDelay(2900, function() print("tick " .. DateTime.GameTime .. " tank " .. (t2.IsDead and "dead" or tostring(t2.Location)) .. ", cannon hp " .. c.Health) end)
 	Trigger.AfterDelay(2400, function() print("tick " .. DateTime.GameTime .. " END cannon at " .. tostring(c.Location) .. " hp " .. c.Health) end)
 end

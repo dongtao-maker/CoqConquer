@@ -48,9 +48,35 @@ coq_heromask:
 		Filename: skulliconoverlay.shp
 		Offset: -5,-10
 		Scale: 1.6
+
+# 1.7.1: egg rain (superweapon) with its own eggs and splats instead of the atomic bomb
+dt_eggbomb:
+	Defaults:
+		Filename: coq_sprites|dt_eggbomb.png
+		Length: 4
+		Tick: 80
+		ZOffset: 1023
+	up:
+	down:
+	idle:
+
+dt_eggsplat:
+	Defaults:
+		ZOffset: 511
+		Tick: 60
+	big:
+		Filename: coq_sprites|dt_eggsplat_big.png
+		Length: 14
+	small:
+		Filename: coq_sprites|dt_eggsplat_small.png
+		Length: 10
+
+dt_eggrain_icon:
+	icon:
+		Filename: coq_icons|dt_eggrain_icon.png
 ''')
 open(OUT + '/yaml/sequences.yaml', 'w', encoding='utf-8').write('\n'.join(seq))
-for _d, _t in (('units', 'sprites'), ('buildings', 'sprites'), ('icons', 'icons')):
+for _d, _t in (('units', 'sprites'), ('buildings', 'sprites'), ('fx', 'sprites'), ('icons', 'icons')):
     for f in glob.glob('/home/claude/art/new17/%s/*.png' % _d):
         shutil.copy2(f, OUT + '/files/%s/' % _t)
 
@@ -453,6 +479,12 @@ t = re.sub(r'(actor-dt-eggcatapult =\n    \.name = Catapulte à œufs\n    \.des
         Il lui faut des yeux : une tour à Đông Tảo ou des éclaireurs.
           Fort contre : bâtiments, infanterie
           Faible contre : tout ce qui l'approche
+''', t, count=1)
+t = re.sub(r'(actor-dt-criminal =\n    \.name = Criminal Dong Tao\n    \.description =\n)(?:        .*\n)+', r'''\g<1>        Char lourd géant, comme le Mammouth soviétique.
+        Double canon, roquettes et missiles antiaériens,
+        il abat les avions et hélicoptères tout seul. Se répare tout seul.
+          Fort contre : véhicules, infanterie, aviation
+          Faible contre : rien de spécial, mais il est lent
 ''', t, count=1)
 open(OUT + '/translations/en.ftl', 'w', encoding='utf-8').write(t)
 import subprocess

@@ -141,3 +141,63 @@ DT_FirecrackerTowerGround:
 		RangeLimit: 17c0
 		Speed: 320
 		Inaccuracy: 512
+
+# 1.7.1: the Criminal Dong Tao gets real anti-air missiles (air only), fired from the side pods
+DT_CriminalFlak:
+	Inherits: DT_CriminalTusk
+	ValidTargets: Air
+	Warhead@MissileAP_Heavy: AreaDamage
+		ValidTargets: Air
+
+# 1.7.1: egg rain = one giant egg splat in the middle, then three waves of eggs raining around it
+EggRain:
+	Warhead@2Eff: CreateEffect
+		Image: dt_eggsplat
+		Explosions: big
+		ImpactSounds: coq_eggrain.wav
+	Warhead@4Rain: FireCluster
+		Weapon: EggRainEgg
+		RandomClusterCount: 10
+		Dimensions: 9,9
+		Footprint: xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxx_xxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx
+	Warhead@5Rain: FireCluster
+		Weapon: EggRainEgg
+		RandomClusterCount: 10
+		Dimensions: 9,9
+		Footprint: xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxx_xxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx
+		Delay: 12
+	Warhead@6Rain: FireCluster
+		Weapon: EggRainEgg
+		RandomClusterCount: 10
+		Dimensions: 9,9
+		Footprint: xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxx_xxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx
+		Delay: 24
+
+EggRainEgg:
+	ValidTargets: Ground, Water, Air, Trees
+	Projectile: Bullet
+		Speed: 150
+		LaunchAngle: 230
+		Blockable: false
+		Shadow: true
+		Image: dt_eggbomb
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Ground, Water, Air, Trees
+		Spread: 768
+		Damage: 15000
+		Falloff: 100, 50, 0
+		Versus:
+			None: 100
+			Wood: 100
+			Light: 60
+			Heavy: 40
+			Concrete: 70
+			Medium: 50
+			Superheavy: 32
+			Brick: 70
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Image: dt_eggsplat
+		Explosions: small
+		ImpactSounds: coq_eggsplat.wav
+		ValidTargets: Ground, Water, Air, Trees

@@ -313,3 +313,25 @@ dt_firecracker:
 		Weapon: DT_FirecrackerTowerGround
 		LocalOffset: 520,100,450, 520,-150,450
 		MuzzleSequence: muzzle
+
+# 1.7.1: Criminal Dong Tao shoots aircraft on its own (anti-air missiles + targets air)
+dt_criminal:
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Infantry, Vehicle, Monster, Creep, Water, Air, Defense
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: Infantry, Vehicle, Monster, Creep, Water, Air, Structure, Defense, Ground
+	Armament@AA:
+		Name: secondary
+		Weapon: DT_CriminalFlak
+		LocalOffset: -85,384,340, -85,-384,340
+		LocalYaw: -100,100
+		Recoil: 43
+		MuzzleSequence: muzzle
+
+# 1.7.1: egg rain shows a falling giant egg and its own icon (no more atomic bomb)
+dt_altar:
+	NukePower:
+		MissileImage: dt_eggbomb
+		IconImage: dt_eggrain_icon
+		Icons:
+			1: icon
