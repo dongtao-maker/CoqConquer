@@ -21,9 +21,9 @@ PROFILES = json.load(open('/home/claude/cameo-port/extras/versus_profiles.json')
 WEAPONS = {
     # ---- Dong Tao infantry
     'DT_ChickPeck':      ('SMALL',   dict(Damage=2400, ReloadDelay=20, Range='2c0')),
-    'DT_LegKick':        ('SMALL',   dict(Damage=5800, ReloadDelay=22, Range='4c512')),
+    'DT_LegKick':        ('SMALL',   dict(Damage=5400, ReloadDelay=22, Range='4c512')),
     'DT_Droppings':      ('SMALL',   dict(Damage=5600, ReloadDelay=20)),
-    'DT_BoiledEgg':      ('GRENADE', dict(Damage=17500, ReloadDelay=48)),
+    'DT_BoiledEgg':      ('GRENADE', dict(Damage=16500, ReloadDelay=48)),
     'DT_DragonStomp':    ('AT',      dict(Damage=28000, ReloadDelay=45, Range='4c0')),
     'DT_TaoStomp':       ('GRENADE', dict(Damage=80000, ReloadDelay=60)),
     'DT_TaoPeck':        ('FLAK',    dict(Damage=50000, ReloadDelay=40)),
@@ -45,10 +45,10 @@ WEAPONS = {
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
     'RD_Sling':          ('SMALL',   dict(Damage=4300, ReloadDelay=20, Range='5c0')),
-    'RD_AcornVolley':    ('SMALL',   dict(Damage=2100, ReloadDelay=15)),
+    'RD_AcornVolley':    ('SMALL',   dict(Damage=2200, ReloadDelay=15)),
     'RD_DrillBite':      ('AT',      dict(Damage=24000, ReloadDelay=40, Range='3c0')),
     'RD_Whistle':        ('GRENADE', dict(Damage=60000, ReloadDelay=60, Spread='1c0')),
-    'RD_StumpGun':       ('CANNON',  dict(Damage=21000, ReloadDelay=42, Range='5c512')),
+    'RD_StumpGun':       ('CANNON',  dict(Damage=22000, ReloadDelay=42, Range='5c512')),
     'RD_GiantPineCone':  ('ARTY',    dict(Damage=66000, ReloadDelay=100, Range='11c0')),
     'RD_AirAcorns':      ('MG',      dict(Damage=7500, ReloadDelay=10)),
     'RD_WalnutBomb':     ('ARTY',    dict(Damage=54000, ReloadDelay=70)),
@@ -88,9 +88,9 @@ ACTORS = {
     'dt_kite':           {'Health.HP': 22000, 'Armor.Type': 'Helicopter'},
     # Rodent infantry
     'rd_scout':          {'Health.HP': 10000, 'Armor.Type': 'Flak'},
-    'rd_guard':          {'Health.HP': 19000, 'Armor.Type': 'Flak'},
+    'rd_guard':          {'Health.HP': 20000, 'Armor.Type': 'Flak'},
     'rd_acorn':          {'Health.HP': 18000, 'Armor.Type': 'Flak'},
-    'rd_driller':        {'Health.HP': 38000, 'Armor.Type': 'Plate'},
+    'rd_driller':        {'Health.HP': 42000, 'Armor.Type': 'Plate'},
     'rd_herbalist':      {'Armor.Type': 'Flak'},
     'rd_sapper':         {'Armor.Type': 'Flak'},
     'rd_greatwhistler':  {'Health.HP': 170000, 'Armor.Type': 'Heroic'},
