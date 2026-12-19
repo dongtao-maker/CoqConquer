@@ -106,7 +106,7 @@ ACTORS = {
     'rd_nutflak':        {'Health.HP': 45000, 'Valued.Cost': 600},
     'dt_rocketrooster':  {'Health.HP': 22000},
     'dt_ricetruck': {'Health.HP': 120000},
-    'dt_rocketcart': {'Health.HP': 45000},
+    'dt_rocketcart': {'Health.HP': 172000, 'Armor.Type': 'Heavy', 'Valued.Cost': 1450, 'Mobile.Speed': 66, 'Mobile.TurnSpeed': 14, 'Mobile.Locomotor': 'tracked', 'RevealsShroud.Range': '6c0', 'Buildable.BuildDurationModifier': 50, 'Armament.Weapon': 'ra1_soviets_heavytank_105mm', 'Armament.LocalOffset': '300,85,500, 300,-85,500', 'Armament.Recoil': 64, 'Armament.RecoilRecovery': 38},  # 1.8: exactly the Soviet heavy tank (stats and 105 mm cannon)
     'dt_nest': {'Health.HP': 60000},
     'rd_pinetower': {'Health.HP': 60000, 'Armor.Type': 'Concrete'},
     'dt_mortar': {'Health.HP': 85000},

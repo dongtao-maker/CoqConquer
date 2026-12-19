@@ -65,7 +65,7 @@ VARIANTS = [
   ('dt_grenadier2', 'dt_grenadier', "Grenadier d'élite", "Grenadier aguerri : plus solide, lance ses œufs durs 25 % plus vite.", 25000, 260),
   ('dt_rocketrooster2', 'dt_rocketrooster', "Coq-fusée d'élite", "Coq-fusée aguerri : plus solide, tire ses fusées 25 % plus vite.", 30000, 560),
   ('dt_scooter2', 'dt_scooter', "Scooter de course", "Scooter renforcé : plus solide, mitrailleuse 25 % plus rapide.", 44000, 620),
-  ('dt_tractor2', 'dt_tractor', "Tracteur blindé", "Tracteur à plaques d'acier : plus solide, tire 25 % plus vite.", 170000, 1600),
+  ('dt_tractor2', 'dt_tractor', "Tracteur de guerre", "Tracteur à plaques d'acier : plus solide, tire 25 % plus vite.", 170000, 1600),
   ('dt_chickcopter2', 'dt_chickcopter', "Poulicoptère de combat", "Poulicoptère renforcé : plus solide, largue 25 % plus vite.", 68000, 1000),
   ('dt_eggcatapult2', 'dt_eggcatapult', "Trébuchet à œufs", "Catapulte géante : plus solide, tire 25 % plus vite.", 55000, 1250),
   ('rd_guard2', 'rd_guard', "Garde d'élite", "Garde aguerri : plus solide, tire à la fronde 25 % plus vite.", 27000, 150),
@@ -84,7 +84,7 @@ PROMOS = {
   ('dt_promo_rocketrooster2', "Coq-fusée d'élite", "Débloque le Coq-fusée d'élite.", 'dt_rocketrooster', 'dt_promo_grenadier2', ('unlock', 'dt_rocketrooster2')),
   ('dt_promo_bamboo', "Bambou renforcé", "Véhicules et aviation Đông Tảo : 20 % de dégâts en moins.", 'dt_ricetruck', None, (VEH, DMG)),
   ('dt_promo_scooter2', "Scooter de course", "Débloque le Scooter de course.", 'dt_scooter', 'dt_promo_bamboo', ('unlock', 'dt_scooter2')),
-  ('dt_promo_tractor2', "Tracteur blindé", "Débloque le Tracteur blindé.", 'dt_tractor', 'dt_promo_scooter2', ('unlock', 'dt_tractor2')),
+  ('dt_promo_tractor2', "Tracteur de guerre", "Débloque le Tracteur de guerre.", 'dt_tractor', 'dt_promo_scooter2', ('unlock', 'dt_tractor2')),
   ('dt_promo_grain', "Grain magique", "Toutes les unités Đông Tảo se soignent lentement hors combat.", 'dt_motherhen', None, (ALL, HEAL)),
   ('dt_promo_chickcopter2', "Poulicoptère de combat", "Débloque le Poulicoptère de combat.", 'dt_chickcopter', 'dt_promo_grain', ('unlock', 'dt_chickcopter2')),
   ('dt_promo_eggcatapult2', "Trébuchet à œufs", "Débloque le Trébuchet à œufs.", 'dt_eggcatapult', 'dt_promo_chickcopter2', ('unlock', 'dt_eggcatapult2')),
@@ -109,7 +109,7 @@ ORDER = [
  'dt_chick', 'dt_grenadier', 'dt_grenadier2', 'dt_chicken', 'dt_dragonrooster', 'dt_rocketrooster', 'dt_rocketrooster2',
  'dt_farmer', 'dt_motherhen', 'dt_schweppes', 'dt_dongtaorhlelas',
  # Dong Tao vehicles
- 'dt_scooter', 'dt_scooter2', 'dt_ricetruck', 'dt_tractor', 'dt_tractor2', 'dt_criminal', 'dt_rocketcart',
+ 'dt_scooter', 'dt_scooter2', 'dt_ricetruck', 'dt_tractor', 'dt_tractor2', 'dt_rocketcart', 'dt_criminal',
  'dt_firecrackerlauncher', 'dt_eggcatapult', 'dt_eggcatapult2', 'dt_harv', 'dt_mcv',
  # Dong Tao aircraft
  'dt_kite', 'dt_chickcopter', 'dt_chickcopter2', 'dt_chickcannon',
@@ -232,8 +232,18 @@ seq = open(f'{OUT}/yaml/sequences.yaml', encoding='utf-8').read()
 extra = []
 for vid, base, *_ in VARIANTS:
     m = re.search(r'^%s:\n((?:\t.*\n|\n)*?)(?=^\S)' % re.escape(base), seq, re.M)
-    block = m.group(1).replace('Scale: 2\n', 'Scale: 2.3\n').replace(f'coq_icons|{base}.png', f'coq_icons|{vid}.png')
+    import os, shutil
+    art = f'/home/claude/art/mk2/units/{vid}.png'
+    if os.path.exists(art):
+        shutil.copy(art, f'{OUT}/files/sprites/{vid}.png')
+        block = m.group(1).replace(f'coq_sprites|{base}.png', f'coq_sprites|{vid}.png')
+    else:
+        block = m.group(1).replace('Scale: 2\n', 'Scale: 2.3\n')
+    block = block.replace(f'coq_icons|{base}.png', f'coq_icons|{vid}.png')
     extra.append(f'{vid}:\n' + block.rstrip('\n') + '\n\n')
+    if os.path.exists(f'/home/claude/art/mk2/icons/{vid}.png'):
+        shutil.copy(f'/home/claude/art/mk2/icons/{vid}.png', f'{OUT}/files/icons/{vid}.png')
+        continue
     ic = Image.open(f'{OUT}/files/icons/{base}.png').convert('RGBA')
     d = ImageDraw.Draw(ic)
     w, h = ic.size
