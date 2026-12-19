@@ -335,3 +335,10 @@ dt_altar:
 		IconImage: dt_eggrain_icon
 		Icons:
 			1: icon
+
+# 1.8: the kite is an aircraft: built at the airfield (aircraft tab), not at the vehicle factory
+dt_kite:
+	Buildable:
+		Queue: Aircraft, RAAircraft
+		BuildPaletteOrder: 10
+		Prerequisites: ~aircraft.dongtao
