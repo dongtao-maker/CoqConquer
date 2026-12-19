@@ -84,3 +84,10 @@ Sur téléphone, un joueur crée la partie et donne son code de 4 lettres. L'aut
 
 </details>
 """)
+
+# What changed in this version: packaging/changelog/<tag>.md, shown after the install steps
+import os
+_cl = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'changelog', tag + '.md')
+if os.path.exists(_cl):
+    print('\n## Quoi de neuf dans la ' + tag + '\n')
+    print(open(_cl, encoding='utf-8').read().strip())
