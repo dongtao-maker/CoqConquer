@@ -27,7 +27,7 @@ WEAPONS = {
     'DT_DragonStomp':    ('AT',      dict(Damage=28000, ReloadDelay=45, Range='4c0')),
     'DT_TaoStomp':       ('GRENADE', dict(Damage=80000, ReloadDelay=60)),
     'DT_TaoPeck':        ('FLAK',    dict(Damage=50000, ReloadDelay=40)),
-    'DT_Gobble':         ('SMALL',   dict(Damage=38000, ReloadDelay=40)),
+    'DT_Gobble':         ('SMALL',   dict(Damage=46000, ReloadDelay=40)),
     'DT_TurkeyPeck':     ('AT',      dict(Damage=16000, ReloadDelay=20)),
     # ---- Dong Tao vehicles / aircraft / defences
     'DT_ScooterMG':      ('MG',      dict(Damage=4500, ReloadDelay=14, Burst=3, BurstDelays=3)),
@@ -35,7 +35,7 @@ WEAPONS = {
     'DT_FirecrackerAA':  ('FLAK',    dict(Damage=11000)),
     'DT_FirecrackerGround': ('GRENADE', dict(Damage=8000)),
     'DT_TractorGun':     ('CANNON',  dict(Damage=36000, ReloadDelay=55)),
-    'DT_GiantEgg':       ('ARTY',    dict(Damage=40000, ReloadDelay=130, Range='30c0')),
+    'DT_GiantEgg':       ('ARTY',    dict(Damage=40000, ReloadDelay=150, Range='30c0')),
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
     'DT_CopterDroppings': ('MG',     dict(Damage=5800, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
@@ -45,10 +45,10 @@ WEAPONS = {
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
     'RD_Sling':          ('SMALL',   dict(Damage=4300, ReloadDelay=20, Range='5c0')),
-    'RD_AcornVolley':    ('SMALL',   dict(Damage=2300, ReloadDelay=15)),
+    'RD_AcornVolley':    ('SMALL',   dict(Damage=2100, ReloadDelay=15)),
     'RD_DrillBite':      ('AT',      dict(Damage=24000, ReloadDelay=40, Range='3c0')),
     'RD_Whistle':        ('GRENADE', dict(Damage=60000, ReloadDelay=60, Spread='1c0')),
-    'RD_StumpGun':       ('CANNON',  dict(Damage=23000, ReloadDelay=42, Range='5c512')),
+    'RD_StumpGun':       ('CANNON',  dict(Damage=21000, ReloadDelay=42, Range='5c512')),
     'RD_GiantPineCone':  ('ARTY',    dict(Damage=66000, ReloadDelay=100, Range='11c0')),
     'RD_AirAcorns':      ('MG',      dict(Damage=7500, ReloadDelay=10)),
     'RD_WalnutBomb':     ('ARTY',    dict(Damage=54000, ReloadDelay=70)),
@@ -80,7 +80,7 @@ ACTORS = {
     # Dong Tao vehicles / aircraft
     'dt_scooter':        {'Health.HP': 32000, 'Armor.Type': 'Scout'},
     'dt_firecrackerlauncher': {'Health.HP': 40000, 'Armor.Type': 'Light'},
-    'dt_tractor':        {'Health.HP': 110000, 'Armor.Type': 'Heavy'},
+    'dt_tractor':        {'Health.HP': 125000, 'Armor.Type': 'Heavy'},
     'dt_eggcatapult':    {'Health.HP': 40000, 'Armor.Type': 'Medium'},
     'dt_criminal':       {'Health.HP': 500000, 'Armor.Type': 'Superheavy'},
     'dt_chickcopter':    {'Health.HP': 50000, 'Armor.Type': 'Helicopter'},
@@ -88,7 +88,7 @@ ACTORS = {
     'dt_kite':           {'Health.HP': 22000, 'Armor.Type': 'Helicopter'},
     # Rodent infantry
     'rd_scout':          {'Health.HP': 10000, 'Armor.Type': 'Flak'},
-    'rd_guard':          {'Health.HP': 22000, 'Armor.Type': 'Flak'},
+    'rd_guard':          {'Health.HP': 19000, 'Armor.Type': 'Flak'},
     'rd_acorn':          {'Health.HP': 18000, 'Armor.Type': 'Flak'},
     'rd_driller':        {'Health.HP': 38000, 'Armor.Type': 'Plate'},
     'rd_herbalist':      {'Armor.Type': 'Flak'},
