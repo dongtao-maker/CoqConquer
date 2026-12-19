@@ -23,7 +23,7 @@ WEAPONS = {
     'DT_ChickPeck':      ('SMALL',   dict(Damage=2400, ReloadDelay=20, Range='2c0')),
     'DT_LegKick':        ('SMALL',   dict(Damage=5800, ReloadDelay=22, Range='4c512')),
     'DT_Droppings':      ('SMALL',   dict(Damage=5600, ReloadDelay=20)),
-    'DT_BoiledEgg':      ('GRENADE', dict(Damage=21000, ReloadDelay=48)),
+    'DT_BoiledEgg':      ('GRENADE', dict(Damage=19000, ReloadDelay=48)),
     'DT_DragonStomp':    ('AT',      dict(Damage=24000, ReloadDelay=45, Range='3c0')),
     'DT_TaoStomp':       ('GRENADE', dict(Damage=80000, ReloadDelay=60)),
     'DT_TaoPeck':        ('FLAK',    dict(Damage=50000, ReloadDelay=40)),
@@ -35,29 +35,29 @@ WEAPONS = {
     'DT_FirecrackerAA':  ('FLAK',    dict(Damage=11000)),
     'DT_FirecrackerGround': ('GRENADE', dict(Damage=7200)),
     'DT_TractorGun':     ('CANNON',  dict(Damage=34000, ReloadDelay=55)),
-    'DT_GiantEgg':       ('ARTY',    dict(Damage=60000, ReloadDelay=100, Range='30c0')),
+    'DT_GiantEgg':       ('ARTY',    dict(Damage=45000, ReloadDelay=130, Range='30c0')),
     'DT_Coconut':        ('CANNON',  dict(Damage=28000, ReloadDelay=50, Range='5c512')),
-    'DT_CopterDroppings': ('MG',     dict(Damage=7000, ReloadDelay=10)),
+    'DT_CopterDroppings': ('MG',     dict(Damage=5800, ReloadDelay=10)),
     'DT_EggBomb':        ('GRENADE', dict(Damage=16000)),
-    'DT_PluckedChicken': ('ARTY',    dict(Damage=120000, ReloadDelay=200, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
-    'DT_GlideChicken':   ('ARTY',    dict(Damage=240000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
+    'DT_PluckedChicken': ('ARTY',    dict(Damage=90000, ReloadDelay=250, Range='512c0', MinRange='3c0')),  # 1.7: short minimum range so it never shells itself; the cannon never chases (ChickenGlideLauncher.BlockChaseMoves), so no path-search crash
+    'DT_GlideChicken':   ('ARTY',    dict(Damage=180000)),  # glide launch (deploy): twice the catapult (hero, 1.7)
     'DT_CriminalFlak':   ('FLAK',    dict(Damage=26000, ReloadDelay=45, Burst=4, BurstDelays=5, Range='9c0', WH='MissileAP_Heavy')),  # 1.7.1: anti-air missiles
     'DT_CriminalCannon': (None,      dict(Damage=24000, ReloadDelay=95, Burst=2, BurstDelays=8, WH='CannonHE_Medium')),
     # ---- Rodents
-    'RD_Sling':          ('SMALL',   dict(Damage=4600, ReloadDelay=20, Range='5c0')),
+    'RD_Sling':          ('SMALL',   dict(Damage=5000, ReloadDelay=20, Range='5c0')),
     'RD_AcornVolley':    ('SMALL',   dict(Damage=2300, ReloadDelay=15)),
-    'RD_DrillBite':      ('AT',      dict(Damage=21000, ReloadDelay=40, Range='3c0')),
+    'RD_DrillBite':      ('AT',      dict(Damage=24000, ReloadDelay=40, Range='3c0')),
     'RD_Whistle':        ('GRENADE', dict(Damage=60000, ReloadDelay=60, Spread='1c0')),
-    'RD_StumpGun':       ('CANNON',  dict(Damage=19500, ReloadDelay=42, Range='5c512')),
+    'RD_StumpGun':       ('CANNON',  dict(Damage=23000, ReloadDelay=42, Range='5c512')),
     'RD_GiantPineCone':  ('ARTY',    dict(Damage=66000, ReloadDelay=100, Range='11c0')),
-    'RD_AirAcorns':      ('MG',      dict(Damage=6500, ReloadDelay=10)),
-    'RD_WalnutBomb':     ('ARTY',    dict(Damage=43000, ReloadDelay=70)),
+    'RD_AirAcorns':      ('MG',      dict(Damage=7500, ReloadDelay=10)),
+    'RD_WalnutBomb':     ('ARTY',    dict(Damage=48000, ReloadDelay=70)),
     'RD_HazelnutSpit':   ('CANNON',  dict(Damage=24000, ReloadDelay=50)),
     # ---- 1.7 new units (their full weapons are in new17-weapons.yaml)
-    'DT_FireworkRocket': ('AT',      dict(Damage=23000)),
-    'DT_RocketPod':      ('MISSILE', dict(Damage=15000)),
-    'RD_LogThrow':       ('AT',      dict(Damage=23000)),
-    'RD_NutFlak':        ('FLAK',    dict(Damage=11000)),
+    'DT_FireworkRocket': ('AT',      dict(Damage=20000)),
+    'DT_RocketPod':      ('MISSILE', dict(Damage=13000)),
+    'RD_LogThrow':       ('AT',      dict(Damage=26000)),
+    'RD_NutFlak':        ('FLAK',    dict(Damage=14000)),
     'RD_PineBolt':       ('FLAK',    dict(Damage=12000)),
     'RD_PineConeAT':     ('AT',      dict(Damage=34000, ReloadDelay=45, Range='7c0')),
 }
@@ -102,7 +102,7 @@ ACTORS = {
     'rd_squadron':       {'Health.HP': 50000, 'Armor.Type': 'Helicopter'},
     # defences
     'rd_perch':          {'Armament.Weapon': 'RD_PerchVolley'},
-    'rd_beaver':         {'Health.HP': 21000},
+    'rd_beaver':         {'Health.HP': 24000},
     'rd_nutflak':        {'Health.HP': 38000, 'Valued.Cost': 600},
     'dt_rocketrooster':  {'Health.HP': 22000},
     'dt_ricetruck': {'Health.HP': 120000},
