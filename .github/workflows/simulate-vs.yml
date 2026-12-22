@@ -1,0 +1,87 @@
+name: Simulations contre chaque faction Cameo
+
+# Headless AI-vs-AI games: Dong Tao / Rodents against EVERY faction of the Random Tournament list.
+# Runs on a push to a branch named simvs/... or by hand.
+on:
+  push:
+    branches: [ 'simvs/**' ]
+    paths: [ 'cameo/**', '.github/workflows/simulate-vs.yml' ]
+  workflow_dispatch:
+    inputs:
+      games:
+        description: 'Parties par duel'
+        default: '4'
+      bot:
+        description: 'IA (medium = normale)'
+        default: 'medium'
+
+permissions:
+  contents: read
+
+jobs:
+  game:
+    name: ${{ matrix.faction }} vs ${{ matrix.enemy }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        faction: [ dongtao, rodents ]
+        enemy: [ td_gdi, td_nod, ra1_allies, ra1_soviets, japan, ts_gdi, ts_nod, forgotten, cabal, ra2_allies, ra2_soviets, yuri, asianalliance, steelconsortium, latinsyndicate, naxis, schwarzermond, futuretech, ixian, ordos, terran, zerg, protoss, wc2_humans, wc2_orcs, tkm ]
+    steps:
+      - name: Clone Repository
+        uses: actions/checkout@v6
+
+      - name: Clone Cameo (tested version)
+        uses: actions/checkout@v6
+        with:
+          repository: cameo-mod/Cameo-mod
+          ref: 208f57b6677a20a40a15fdf323eaea224b60ab4d
+          path: cameo-src
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache engine
+        uses: actions/cache@v4
+        with:
+          path: cameo-src/engine
+          key: cameo-engine-f47bf432-sim-v1
+
+      - name: Add Dong Tao and Rodents to Cameo
+        run: bash cameo/prepare-cameo.sh cameo-src
+
+      - name: Build (with Cameo match logs)
+        working-directory: cameo-src
+        run: |
+          make engine
+          dotnet build CameoMod.sln -c Release -p:TargetPlatform=linux-x64 -p:CameoDevLogging=true -v q -nologo
+          dotnet build OpenRA.Mods.Cameo.Dev/OpenRA.Mods.Cameo.Dev.csproj -c Release -p:TargetPlatform=linux-x64 -p:CameoDevLogging=true -v q -nologo || echo "dev build failed"
+          ls engine/bin | grep -E "Null|Cameo" || true
+          if [ -f engine/bin/OpenRA.Mods.Cameo.Dev.dll ]; then
+            ln -sfn "$PWD/mods/cameo" engine/mods/cameo
+            python3 -I -B tools/ai/generate_cameo_dev_manifest.py mods/cameo engine/mods/cameo-dev/mod.yaml || rm -rf engine/mods/cameo-dev
+          fi
+
+      - name: Play
+        env:
+          SIM_SEED: ${{ github.run_id }}
+          SIM_ENEMY: ${{ matrix.enemy }}
+          SIM_WALL: '1500'
+        run: |
+          for g in $(seq 1 ${{ inputs.games || '4' }}); do
+            python3 cameo/sim/run_sims.py cameo-src out ${{ matrix.faction }} $g ${{ inputs.bot || 'medium' }} || true
+          done
+          rm -f cameo-src/engine/mods/cameo
+
+      - name: Save result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-${{ matrix.faction }}-${{ matrix.enemy }}
+          path: |
+            out/result-*.json
+            out/support-*/Logs/*.jsonl
+          if-no-files-found: ignore

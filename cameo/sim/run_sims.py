@@ -23,6 +23,13 @@ RTF = [f.strip() for f in re.search(r'RandomTournament:.*?RandomFactionMembers: 
 rng = random.Random(f'{faction}-{game}-{os.environ.get("SIM_SEED", "1")}')
 usable = [f for f in RTF if (H.starting_unit_group(f, 'light') or H.starting_unit_group(f, 'none') or (None,))[0]]
 enemy = rng.choice(usable)  # the harness cannot pre-place a faction with no light/none start group
+if os.environ.get('SIM_ENEMY'):  # a chosen Cameo faction instead of a random one
+    enemy = os.environ['SIM_ENEMY']
+    if enemy not in usable:
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f'result-{faction}-{game:02d}.json').write_text(json.dumps(
+            {'faction': faction, 'game': game, 'enemy': enemy, 'result': 'skipped'}), encoding='utf-8')
+        print('skipped: the harness cannot start', enemy); sys.exit(0)
 ours_first = game % 2 == 0
 a, b = (faction, enemy) if ours_first else (enemy, faction)
 variant = f'sim_{faction}_{game:02d}'
