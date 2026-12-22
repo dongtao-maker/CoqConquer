@@ -4,8 +4,8 @@ Writes yaml/balance18-weapons.yaml and yaml/balance18-rules.yaml (loaded last) i
 import re, sys, os
 PACK = sys.argv[1]
 W = {  # weapon: damage (the warhead that carries Damage is found in the earlier files)
-    'DT_CriminalFlak': 21000, 'DT_CriminalCannon': 21000, 'DT_GiantEgg': 34000,
-    'DT_BoiledEgg': 15000, 'DT_LegKick': 5000, 'DT_PluckedChicken': 60000,
+    'DT_CriminalFlak': 23500, 'DT_CriminalCannon': 22500, 'DT_GiantEgg': 37000,
+    'DT_BoiledEgg': 16000, 'DT_LegKick': 5200, 'DT_PluckedChicken': 65000, 'DT_CopterDroppings': 6600,
     'RD_LogThrow': 30000, 'RD_DrillBite': 28000, 'RD_PineConeAT': 40000, 'RD_HazelnutSpit': 28000,
 }
 A = {  # actor: {Trait.Field: value}
